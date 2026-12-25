@@ -126,6 +126,14 @@ dependencies {
 // configuration (lint, R8, compiler tooling) and resolves hundreds of build-tool POMs
 // that gradle/verification-metadata.xml rightly doesn't cover. Plugin 3.x builds the
 // app's own (direct) SBOM first and aggregates it; both are written as JSON only.
+// Without these the SBOM names its root component "app", version "unspecified".
+tasks.withType<org.cyclonedx.gradle.BaseCyclonedxTask>().configureEach {
+    componentGroup = "com.sysadmindoc"
+    componentName = "GuitarTuner"
+    componentVersion = android.defaultConfig.versionName
+    projectType = org.cyclonedx.model.Component.Type.APPLICATION
+}
+
 tasks.cyclonedxDirectBom {
     includeConfigs = listOf("releaseRuntimeClasspath")
     xmlOutput.convention(null as RegularFile?)
