@@ -6,6 +6,8 @@
     <string name="status_listening">聴き取り中</string>
     <string name="status_mic_silent">マイクは有効ですが、音が届いていません</string>
     <string name="status_mic_stolen">別のアプリがマイクを使用しています</string>
+    <string name="status_mic_failed">マイクを使用できません</string>
+    <string name="status_mic_stopped">マイクが停止しました</string>
     <string name="status_frozen">最後の音を保持中</string>
     <string name="status_input_clipping">入力がクリッピングしています</string>
     <string name="status_high_noise">周囲のノイズが大きいです</string>

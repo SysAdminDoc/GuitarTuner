@@ -6,6 +6,8 @@
     <string name="status_listening">正在聆听</string>
     <string name="status_mic_silent">麦克风已开启，但未收到声音</string>
     <string name="status_mic_stolen">其他应用正在使用麦克风</string>
+    <string name="status_mic_failed">麦克风不可用</string>
+    <string name="status_mic_stopped">麦克风已停止</string>
     <string name="status_frozen">保持最后一个音</string>
     <string name="status_input_clipping">输入信号过载</string>
     <string name="status_high_noise">背景噪音较高</string>

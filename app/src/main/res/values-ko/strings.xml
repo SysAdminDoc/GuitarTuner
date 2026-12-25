@@ -6,6 +6,8 @@
     <string name="status_listening">듣는 중</string>
     <string name="status_mic_silent">마이크는 열려 있지만 소리가 감지되지 않습니다</string>
     <string name="status_mic_stolen">다른 앱에서 마이크를 사용 중입니다</string>
+    <string name="status_mic_failed">마이크를 사용할 수 없음</string>
+    <string name="status_mic_stopped">마이크 중지됨</string>
     <string name="status_frozen">마지막 음 유지 중</string>
     <string name="status_input_clipping">입력이 클리핑되고 있습니다</string>
     <string name="status_high_noise">배경 소음이 높습니다</string>

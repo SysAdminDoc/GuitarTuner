@@ -6,6 +6,8 @@
     <string name="status_listening">Hört zu</string>
     <string name="status_mic_silent">Mikro offen, aber es kommt kein Ton an</string>
     <string name="status_mic_stolen">Eine andere App nutzt das Mikrofon</string>
+    <string name="status_mic_failed">Mikrofon nicht verfügbar</string>
+    <string name="status_mic_stopped">Mikrofon gestoppt</string>
     <string name="status_frozen">Letzte Note wird gehalten</string>
     <string name="status_input_clipping">Eingang übersteuert</string>
     <string name="status_high_noise">Hintergrundgeräusch ist hoch</string>
@@ -65,7 +67,7 @@
     <string name="section_tuning_helper">Stimmung wählen, bevor das Hören startet.</string>
     <string name="section_mode_helper">Auto erkennt die nächstgelegene Saite. Geführt geht Saite für Saite. Chromatisch zeigt jede Note.</string>
     <string name="section_defaults">Verhalten</string>
-    <string name="section_defaults_helper">Was der Tuner beim Öffnen und während des Stimmens macht.</string>
+    <string name="section_defaults_helper">Was der Stimmer beim Öffnen und während des Stimmens macht.</string>
     <string name="section_precision">Präzision</string>
     <string name="section_precision_helper">Kalibrierung und Erkennung nur bei Bedarf fein einstellen.</string>
     <string name="section_input_device">Mikrofon</string>
@@ -292,7 +294,7 @@
     <string name="favorite_is_current">%1$s ist dein Favorit</string>
     <string name="action_set_favorite_named">%1$s als Favorit festlegen</string>
     <string name="section_feedback">Rückmeldung</string>
-    <string name="section_feedback_helper">Wie dir der Tuner zeigt, dass eine Saite stimmt.</string>
+    <string name="section_feedback_helper">Wie dir der Stimmer zeigt, dass eine Saite stimmt.</string>
     <string name="section_display">Darstellung</string>
     <string name="section_display_helper">Wie Noten und die Anzeige aussehen.</string>
     <string name="setting_accidentals">Kreuz oder b</string>
@@ -300,7 +302,7 @@
     <string name="setting_a4_fine_helper">Verschiebt A4 in Zehntel-Hertz-Schritten, passend zu einem Klavier oder einer Aufnahme.</string>
     <string name="action_measure_a4_helper">Spiele beim Hören ein A (5. Bund auf der hohen E-Saite) und tippe hier.</string>
     <string name="setting_cents_tolerance_helper">Wie nah eine Saite sein muss, damit sie als gestimmt gilt. Kleiner ist strenger.</string>
-    <string name="setting_noise_gate_helper">Alles, was leiser ist, ignoriert der Tuner. Erhöhe den Wert, wenn Raumgeräusche die Nadel bewegen, und vergleiche ihn mit dem Eingangswert auf dem Hauptbildschirm.</string>
+    <string name="setting_noise_gate_helper">Alles, was leiser ist, ignoriert der Stimmer. Erhöhe den Wert, wenn Raumgeräusche die Nadel bewegen, und vergleiche ihn mit dem Eingangswert auf dem Hauptbildschirm.</string>
     <string name="export_disabled_helper">Erstelle zuerst eine eigene Stimmung, dann kannst du sie exportieren.</string>
     <string name="stretch_mode_helper">Neue Saiten dehnen sich noch und werden tiefer. Dieser Modus führt dich durch mehrere Stimmdurchläufe, bis sie die Tonhöhe halten.</string>
     <string name="a4_measured">A4 auf %1$s gesetzt</string>

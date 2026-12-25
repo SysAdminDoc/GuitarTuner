@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -407,6 +408,9 @@ private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(104.dp)
+                // The bands are drawn past both ends so they scroll in smoothly. The clip keeps
+                // them inside the meter instead of running over the panel's border.
+                .clip(ChipShape)
                 .semantics {
                     contentDescription = accessibility.contentDescription
                     stateDescription = accessibility.stateDescription

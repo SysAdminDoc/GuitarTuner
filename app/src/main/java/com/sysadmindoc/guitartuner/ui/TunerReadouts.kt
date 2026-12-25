@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
+import com.sysadmindoc.guitartuner.audio.AudioError
 import com.sysadmindoc.guitartuner.audio.TunerSessionState
 import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.settings.PegTurnDirection
@@ -93,7 +94,11 @@ internal fun FrequencyReadout(
     }
 
     val guidanceColor by animateColorAsState(
-        targetValue = statusColor(measurement.status),
+        targetValue = if (state.audioError != null) {
+            MaterialTheme.colorScheme.error
+        } else {
+            statusColor(measurement.status)
+        },
         animationSpec = tween(StateChangeMillis),
         label = "guidanceColor",
     )
@@ -341,6 +346,11 @@ private fun guidanceLabel(
 ): String {
     if (!hasAudioPermission && permissionPermanentlyDenied) return stringResource(R.string.guidance_open_settings)
     if (!hasAudioPermission) return stringResource(R.string.guidance_allow_mic)
+    when (state.audioError) {
+        AudioError.MicInitFailed -> return stringResource(R.string.error_mic_init)
+        AudioError.CaptureStopped -> return stringResource(R.string.error_capture_stopped)
+        null -> Unit
+    }
     if (!state.isListening) return stringResource(R.string.guidance_start_listening)
     if (state.micStolen) {
         return stringResource(R.string.guidance_mic_stolen)

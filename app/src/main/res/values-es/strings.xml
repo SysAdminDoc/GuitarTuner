@@ -6,6 +6,8 @@
     <string name="status_listening">Escuchando</string>
     <string name="status_mic_silent">El micrófono está abierto pero no llega sonido</string>
     <string name="status_mic_stolen">Otra app está usando el micrófono</string>
+    <string name="status_mic_failed">Micrófono no disponible</string>
+    <string name="status_mic_stopped">Micrófono detenido</string>
     <string name="status_frozen">Manteniendo la última nota</string>
     <string name="status_input_clipping">La entrada está saturada</string>
     <string name="status_high_noise">El ruido de fondo es alto</string>

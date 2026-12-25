@@ -6,8 +6,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -16,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -27,6 +32,8 @@ import com.sysadmindoc.guitartuner.audio.TunerSessionState
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
+
+private val StatusDotSize = 8.dp
 
 @Composable
 internal fun TunerHeader(
@@ -49,19 +56,24 @@ internal fun TunerHeader(
             animationSpec = tween(StateChangeMillis),
             label = "statusDot",
         )
+        val statusStyle = MaterialTheme.typography.bodyMedium
+        // Centered on the first line, so a message that wraps doesn't leave the dot floating
+        // between its lines.
+        val dotTop = with(LocalDensity.current) { (statusStyle.lineHeight.toDp() - StatusDotSize) / 2 }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
         ) {
             // The text beside it says the same thing, so the dot stays out of TalkBack.
             Box(
                 modifier = Modifier
-                    .size(8.dp)
+                    .padding(top = dotTop)
+                    .size(StatusDotSize)
                     .background(color = dotColor, shape = RoundedCornerShape(2.dp)),
             )
             Text(
                 text = statusText(state, hasAudioPermission),
-                style = MaterialTheme.typography.bodyMedium,
+                style = statusStyle,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
@@ -95,21 +107,28 @@ internal fun TunerActionButtons(
         else -> TunerIcons.Mic
     }
     if (state.isListening) {
+        // Same height even when one label wraps at a large font size.
         Row(
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             PrimaryButton(
                 text = primaryLabel,
                 onClick = onPrimaryAction,
                 icon = primaryIcon,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
             )
             SecondaryButton(
                 text = stringResource(R.string.action_fullscreen),
                 onClick = onFullscreen,
                 icon = TunerIcons.Fullscreen,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
             )
         }
     } else {
@@ -124,8 +143,9 @@ internal fun TunerActionButtons(
 
 @Composable
 private fun audioErrorText(error: AudioError): String = when (error) {
-    AudioError.MicInitFailed -> stringResource(R.string.error_mic_init)
-    AudioError.CaptureStopped -> stringResource(R.string.error_capture_stopped)
+    // Short here. The meter's guidance line carries the full message with what to do.
+    AudioError.MicInitFailed -> stringResource(R.string.status_mic_failed)
+    AudioError.CaptureStopped -> stringResource(R.string.status_mic_stopped)
 }
 
 @Composable
