@@ -210,4 +210,8 @@
     <string name="session_dismiss">OK</string>
     <string name="action_undo">Rückgängig</string>
     <string name="file_import_undone">Import rückgängig gemacht. Deine vorherigen Stimmungen sind wieder da.</string>
+    <string name="instrument_guitar">Gitarre</string>
+    <string name="instrument_bass">Bass</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="instrument_custom">Eigene Stimmungen</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -37,6 +38,7 @@ import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.settings.StartupTuningMode
 import com.sysadmindoc.guitartuner.settings.ThemeMode
 import com.sysadmindoc.guitartuner.tuning.GuitarString
+import com.sysadmindoc.guitartuner.tuning.Instrument
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 
@@ -330,21 +332,35 @@ internal fun TuningChoiceGrid(
     activeTuning: TuningDefinition,
     onTuningSelected: (TuningDefinition) -> Unit,
 ) {
-    for (row in tunings.chunked(2)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            for (tuning in row) {
-                TuningChoiceButton(
-                    tuning = tuning,
-                    selected = tuning.id == activeTuning.id,
-                    onClick = { onTuningSelected(tuning) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            if (row.size == 1) {
-                Spacer(modifier = Modifier.weight(1f))
+    val groups = listOf(
+        R.string.instrument_guitar to tunings.filter { it.isBuiltIn && it.instrument == Instrument.Guitar },
+        R.string.instrument_bass to tunings.filter { it.isBuiltIn && it.instrument == Instrument.Bass },
+        R.string.instrument_ukulele to tunings.filter { it.isBuiltIn && it.instrument == Instrument.Ukulele },
+        R.string.instrument_custom to tunings.filterNot { it.isBuiltIn },
+    )
+    for ((titleRes, group) in groups.filter { it.second.isNotEmpty() }) {
+        Text(
+            text = stringResource(titleRes),
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        for (row in group.chunked(2)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                for (tuning in row) {
+                    TuningChoiceButton(
+                        tuning = tuning,
+                        selected = tuning.id == activeTuning.id,
+                        onClick = { onTuningSelected(tuning) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                if (row.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
             }
         }
     }

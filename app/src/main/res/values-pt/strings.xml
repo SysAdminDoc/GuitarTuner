@@ -210,4 +210,8 @@
     <string name="session_dismiss">OK</string>
     <string name="action_undo">Desfazer</string>
     <string name="file_import_undone">Importação desfeita. Suas afinações anteriores voltaram.</string>
+    <string name="instrument_guitar">Guitarra</string>
+    <string name="instrument_bass">Baixo</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="instrument_custom">Suas afinações</string>
 </resources>

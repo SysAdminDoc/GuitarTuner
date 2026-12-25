@@ -210,4 +210,8 @@
     <string name="session_dismiss">确定</string>
     <string name="action_undo">撤销</string>
     <string name="file_import_undone">已撤销导入，之前的调弦已恢复。</string>
+    <string name="instrument_guitar">吉他</string>
+    <string name="instrument_bass">贝斯</string>
+    <string name="instrument_ukulele">尤克里里</string>
+    <string name="instrument_custom">自定义调弦</string>
 </resources>

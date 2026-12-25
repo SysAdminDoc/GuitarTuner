@@ -20,7 +20,11 @@ data class TuningDefinition(
     val isBuiltIn: Boolean,
     val minFrequencyHz: Double = 70.0,
     val maxFrequencyHz: Double = 450.0,
+    val instrument: Instrument = Instrument.Guitar,
 )
+
+/** What a built-in tuning is for. The picker groups presets by it. */
+enum class Instrument { Guitar, Bass, Ukulele }
 
 object GuitarTunings {
     const val StandardId = "standard"
@@ -112,6 +116,7 @@ object GuitarTunings {
         isBuiltIn = true,
         minFrequencyHz = 35.0,
         maxFrequencyHz = 200.0,
+        instrument = Instrument.Bass,
     )
 
     val ukuleleStandard: TuningDefinition = TuningDefinition(
@@ -126,16 +131,107 @@ object GuitarTunings {
         isBuiltIn = true,
         minFrequencyHz = 200.0,
         maxFrequencyHz = 520.0,
+        instrument = Instrument.Ukulele,
+    )
+
+    // The presets below carry a "preset_" id. Custom tunings pick their own ids, and a plain
+    // id like "open_d" could already belong to one a user saved before these existed.
+    val fullStepDown: TuningDefinition = preset(
+        "preset_full_step_down", "Full step down", Instrument.Guitar,
+        "D2" to 73.42, "G2" to 98.00, "C3" to 130.81, "F3" to 174.61, "A3" to 220.00, "D4" to 293.66,
+    )
+
+    val dropC: TuningDefinition = preset(
+        "preset_drop_c", "Drop C", Instrument.Guitar,
+        "C2" to 65.41, "G2" to 98.00, "C3" to 130.81, "F3" to 174.61, "A3" to 220.00, "D4" to 293.66,
+    )
+
+    val doubleDropD: TuningDefinition = preset(
+        "preset_double_drop_d", "Double drop D", Instrument.Guitar,
+        "D2" to 73.42, "A2" to 110.00, "D3" to 146.83, "G3" to 196.00, "B3" to 246.94, "D4" to 293.66,
+    )
+
+    val openD: TuningDefinition = preset(
+        "preset_open_d", "Open D", Instrument.Guitar,
+        "D2" to 73.42, "A2" to 110.00, "D3" to 146.83, "F#3" to 185.00, "A3" to 220.00, "D4" to 293.66,
+    )
+
+    val openE: TuningDefinition = preset(
+        "preset_open_e", "Open E", Instrument.Guitar,
+        "E2" to 82.41, "B2" to 123.47, "E3" to 164.81, "G#3" to 207.65, "B3" to 246.94, "E4" to 329.63,
+    )
+
+    val openA: TuningDefinition = preset(
+        "preset_open_a", "Open A", Instrument.Guitar,
+        "E2" to 82.41, "A2" to 110.00, "E3" to 164.81, "A3" to 220.00, "C#4" to 277.18, "E4" to 329.63,
+    )
+
+    val sevenStringStandard: TuningDefinition = preset(
+        "preset_seven_string", "7-string standard", Instrument.Guitar,
+        "B1" to 61.74, "E2" to 82.41, "A2" to 110.00, "D3" to 146.83, "G3" to 196.00, "B3" to 246.94,
+        "E4" to 329.63,
+    )
+
+    val bassFiveString: TuningDefinition = preset(
+        "preset_bass_five_string", "5-string bass", Instrument.Bass,
+        "B0" to 30.87, "E1" to 41.20, "A1" to 55.00, "D2" to 73.42, "G2" to 98.00,
+    )
+
+    val bassDropD: TuningDefinition = preset(
+        "preset_bass_drop_d", "Drop D bass", Instrument.Bass,
+        "D1" to 36.71, "A1" to 55.00, "D2" to 73.42, "G2" to 98.00,
+    )
+
+    val ukuleleBaritone: TuningDefinition = preset(
+        "preset_ukulele_baritone", "Baritone ukulele", Instrument.Ukulele,
+        "D3" to 146.83, "G3" to 196.00, "B3" to 246.94, "E4" to 329.63,
     )
 
     val builtIns: List<TuningDefinition> = listOf(
         standard,
         halfStepDown,
+        fullStepDown,
         dropD,
+        dropC,
+        doubleDropD,
         openG,
+        openD,
+        openE,
+        openA,
         dadgad,
+        sevenStringStandard,
         bassStandard,
+        bassFiveString,
+        bassDropD,
         ukuleleStandard,
+        ukuleleBaritone,
+    )
+
+    /**
+     * A built-in tuning from its notes, lowest string first. Strings are numbered the usual
+     * way, with 1 as the highest, and each one is named after its note.
+     */
+    private fun preset(
+        id: String,
+        name: String,
+        instrument: Instrument,
+        vararg notes: Pair<String, Double>,
+    ): TuningDefinition = TuningDefinition(
+        id = id,
+        name = name,
+        strings = notes.mapIndexed { index, (pitch, frequencyHz) ->
+            GuitarString(
+                stringNumber = notes.size - index,
+                name = pitch.dropLastWhile { it.isDigit() },
+                scientificPitch = pitch,
+                frequencyHz = frequencyHz,
+            )
+        },
+        isBuiltIn = true,
+        // The bass range matches Bass standard. The catalog widens it where a string needs more.
+        minFrequencyHz = if (instrument == Instrument.Bass) 35.0 else 70.0,
+        maxFrequencyHz = if (instrument == Instrument.Bass) 200.0 else 450.0,
+        instrument = instrument,
     )
 
     fun catalog(

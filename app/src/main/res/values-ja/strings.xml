@@ -210,4 +210,8 @@
     <string name="session_dismiss">OK</string>
     <string name="action_undo">元に戻す</string>
     <string name="file_import_undone">インポートを取り消しました。以前のチューニングに戻りました。</string>
+    <string name="instrument_guitar">ギター</string>
+    <string name="instrument_bass">ベース</string>
+    <string name="instrument_ukulele">ウクレレ</string>
+    <string name="instrument_custom">カスタムチューニング</string>
 </resources>

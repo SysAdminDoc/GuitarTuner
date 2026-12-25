@@ -210,4 +210,8 @@
     <string name="session_dismiss">OK</string>
     <string name="action_undo">Annuler</string>
     <string name="file_import_undone">Import annulé. Tes accordages précédents sont de retour.</string>
+    <string name="instrument_guitar">Guitare</string>
+    <string name="instrument_bass">Basse</string>
+    <string name="instrument_ukulele">Ukulélé</string>
+    <string name="instrument_custom">Tes accordages</string>
 </resources>

@@ -28,13 +28,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P2
 
-- [ ] (P2) More built-in tunings
-  Why: seven presets is thin. Requests for common tunings are among the most discussed in other tuners' trackers, and commercial apps charge for them.
-  Evidence: `tuning/StandardGuitarTuning.kt`, https://github.com/thetwom/Tuner/issues/77, https://github.com/rohankhayech/Choona, https://github.com/rohankhayech/Choona/issues/65, https://support.yousician.com/hc/en-us/articles/48504694872209-Frequently-Asked-Questions-GuitarTuna, https://github.com/brianhorn/Tunerly/issues/41
-  Touches: `tuning/StandardGuitarTuning.kt`, `ui/TunerModeSettings.kt` (tuning grid), README.md.
-  Acceptance: presets exist for full step down, Drop C, Double drop D, Open D, Open E, Open A, 7-string standard, 5-string bass, Drop D bass and baritone ukulele. The picker groups them by instrument. A unit test checks every preset's frequency against its note name at A4 = 440 within 0.05 Hz.
-  Complexity: M
-
 - [ ] (P2) Per-string cents offsets on custom tunings
   Why: players who sweeten a tuning want a few cents per string. The paid Android strobe app sells fixed presets and its buyers ask for their own.
   Evidence: https://www.petersontuners.com/products/strobeAndroid/, https://github.com/ChrisRSnow/SkipjackTuner, https://github.com/thetwom/Tuner/issues/19, `tuning/CustomTuningJsonCodec.kt`

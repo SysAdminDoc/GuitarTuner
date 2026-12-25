@@ -210,4 +210,8 @@
     <string name="session_dismiss">OK</string>
     <string name="action_undo">실행 취소</string>
     <string name="file_import_undone">가져오기를 취소했습니다. 이전 튜닝으로 되돌렸습니다.</string>
+    <string name="instrument_guitar">기타</string>
+    <string name="instrument_bass">베이스</string>
+    <string name="instrument_ukulele">우쿨렐레</string>
+    <string name="instrument_custom">사용자 지정 튜닝</string>
 </resources>

@@ -20,11 +20,21 @@ class GuitarTuningsTest {
             listOf(
                 GuitarTunings.StandardId,
                 GuitarTunings.HalfStepDownId,
+                "preset_full_step_down",
                 GuitarTunings.DropDId,
+                "preset_drop_c",
+                "preset_double_drop_d",
                 GuitarTunings.OpenGId,
+                "preset_open_d",
+                "preset_open_e",
+                "preset_open_a",
                 GuitarTunings.DadgadId,
+                "preset_seven_string",
                 GuitarTunings.BassStandardId,
+                "preset_bass_five_string",
+                "preset_bass_drop_d",
                 GuitarTunings.UkuleleStandardId,
+                "preset_ukulele_baritone",
                 "custom",
             ),
             ids,
@@ -62,6 +72,26 @@ class GuitarTuningsTest {
         val calibrated = GuitarTunings.catalog(listOf(custom), a4Hz = 438.0).find("custom")
 
         assertEquals(73.42 * 438.0 / 440.0, calibrated.strings.first().frequencyHz, 0.0001)
+    }
+
+    @Test
+    fun everyBuiltInStringSitsOnTheNoteItIsNamedAfter() {
+        val semitonesAboveC = mapOf("C" to 0, "D" to 2, "E" to 4, "F" to 5, "G" to 7, "A" to 9, "B" to 11)
+        for (tuning in GuitarTunings.builtIns) {
+            for (string in tuning.strings) {
+                val pitch = string.scientificPitch
+                val octave = pitch.takeLastWhile { it.isDigit() }.toInt()
+                val accidental = when (pitch.drop(1).dropLastWhile { it.isDigit() }) {
+                    "#" -> 1
+                    "b" -> -1
+                    else -> 0
+                }
+                val midiNote = 12 * (octave + 1) + semitonesAboveC.getValue(pitch.take(1)) + accidental
+                val expectedHz = 440.0 * 2.0.pow((midiNote - 69) / 12.0)
+
+                assertEquals("${tuning.id} $pitch", expectedHz, string.frequencyHz, 0.05)
+            }
+        }
     }
 
     @Test
