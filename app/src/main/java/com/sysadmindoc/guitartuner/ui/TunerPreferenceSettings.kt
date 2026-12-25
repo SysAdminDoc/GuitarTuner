@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -386,13 +387,14 @@ private fun Context.installedVersionName(): String {
 private fun TuningFileMessageBanner(message: TuningFileMessage?, onUndoImport: () -> Unit) {
     if (message == null) return
     val resources = LocalContext.current.resources
+    // LocalConfiguration recomposes the banner when the phone's language changes.
+    val locale = LocalConfiguration.current.locales[0]
     val text = when (message) {
         is TuningFileMessage.Imported -> stringResource(R.string.file_imported_tunings, message.count)
         TuningFileMessage.ImportUndone -> stringResource(R.string.file_import_undone)
         is TuningFileMessage.Exported -> stringResource(R.string.file_exported_tunings, message.count)
         TuningFileMessage.NoCustomTunings -> stringResource(R.string.file_no_custom_tunings)
         is TuningFileMessage.ImportFailed -> {
-            val locale = resources.configuration.locales[0]
             @Suppress("LocalContextGetResourceValueCall")
             val lines = message.problems.map { problem ->
                 describeImportProblem(problem, locale) { id, args -> resources.getString(id, *args) }
