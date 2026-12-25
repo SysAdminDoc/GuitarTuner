@@ -308,7 +308,6 @@
     <string name="intonation_progress">第 %1$d 步，共 %2$d 步</string>
     <string name="editor_id_helper">小写字母、数字、_ 和 -。保存后无法更改。</string>
     <string name="editor_id_locked">调弦保存后 ID 不会再变。</string>
-    <string name="editor_error_summary">检查标红的字段，然后再次保存。</string>
     <string name="tuning_deleted">已删除 %1$s</string>
     <plurals name="file_imported_tunings">
         <item quantity="other">已导入 %1$d 个自定义调弦</item>

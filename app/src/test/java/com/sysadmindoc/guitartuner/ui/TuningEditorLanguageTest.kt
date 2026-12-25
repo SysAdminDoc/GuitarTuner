@@ -1,6 +1,8 @@
 package com.sysadmindoc.guitartuner.ui
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -37,7 +39,8 @@ class TuningEditorLanguageTest {
 
         compose.onNodeWithText("Stimmung speichern").performScrollTo().performClick()
 
-        compose.onNodeWithText("Die ID braucht mindestens 2 Zeichen.").assertExists()
+        // Once under the ID field, once above Save where the field may be scrolled out of sight.
+        compose.onAllNodesWithText("Die ID braucht mindestens 2 Zeichen.").assertCountEquals(2)
     }
 
     @Test
@@ -70,6 +73,7 @@ class TuningEditorLanguageTest {
         compose.onNodeWithText("82.41").performScrollTo().performTextReplacement("5")
         compose.onNodeWithText("Stimmung speichern").performScrollTo().performClick()
 
-        compose.onNodeWithText("Saite 6: Name, Tonhöhe und Frequenz prüfen (20 bis 1.400 Hz).").assertExists()
+        // On the card and again above Save.
+        compose.onAllNodesWithText("Saite 6: Name, Tonhöhe und Frequenz prüfen (20 bis 1.400 Hz).").assertCountEquals(2)
     }
 }

@@ -308,7 +308,6 @@
     <string name="intonation_progress">%2$d 중 %1$d단계</string>
     <string name="editor_id_helper">영문 소문자, 숫자, _, -. 저장한 뒤에는 바꿀 수 없습니다.</string>
     <string name="editor_id_locked">튜닝을 저장하면 ID는 바뀌지 않습니다.</string>
-    <string name="editor_error_summary">빨간색으로 표시된 칸을 확인한 뒤 다시 저장하세요.</string>
     <string name="tuning_deleted">%1$s 삭제됨</string>
     <plurals name="file_imported_tunings">
         <item quantity="other">사용자 지정 튜닝 %1$d개를 가져왔습니다</item>

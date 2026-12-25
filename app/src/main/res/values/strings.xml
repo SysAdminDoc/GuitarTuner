@@ -308,7 +308,6 @@
     <string name="intonation_progress">Step %1$d of %2$d</string>
     <string name="editor_id_helper">Lowercase letters, numbers, _ and -. It can\'t change after you save.</string>
     <string name="editor_id_locked">The ID stays the same once a tuning is saved.</string>
-    <string name="editor_error_summary">Check the field marked in red, then save again.</string>
     <string name="tuning_deleted">Deleted %1$s</string>
     <plurals name="file_imported_tunings">
         <item quantity="one">Imported %1$d custom tuning</item>

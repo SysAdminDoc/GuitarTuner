@@ -30,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -286,16 +285,11 @@ internal fun TuningEditorScreen(
                     }
                 }
                 if (current != null) {
-                    // The field with the problem may be scrolled out of sight, so a line above
-                    // Save points to it, and TalkBack reads the specific message with it.
-                    val summary = stringResource(R.string.editor_error_summary)
-                    val spoken = "${current.message()} $summary"
+                    // The field with the problem may be scrolled out of sight, so the line above
+                    // Save repeats its message, which names the string and what to fix.
                     Text(
-                        text = summary,
-                        modifier = Modifier.semantics {
-                            liveRegion = LiveRegionMode.Polite
-                            contentDescription = spoken
-                        },
+                        text = current.message(),
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                     )

@@ -308,7 +308,6 @@
     <string name="intonation_progress">ステップ %1$d / %2$d</string>
     <string name="editor_id_helper">小文字の英字、数字、_、-。保存後は変更できません。</string>
     <string name="editor_id_locked">保存したチューニングのIDは変わりません。</string>
-    <string name="editor_error_summary">赤く表示された項目を確認して、もう一度保存してください。</string>
     <string name="tuning_deleted">%1$sを削除しました</string>
     <plurals name="file_imported_tunings">
         <item quantity="other">%1$d件のカスタムチューニングをインポートしました</item>

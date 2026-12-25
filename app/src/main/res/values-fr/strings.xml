@@ -308,7 +308,6 @@
     <string name="intonation_progress">Étape %1$d sur %2$d</string>
     <string name="editor_id_helper">Minuscules, chiffres, _ et -. Impossible à changer après l\'enregistrement.</string>
     <string name="editor_id_locked">L\'ID ne change plus une fois l\'accordage enregistré.</string>
-    <string name="editor_error_summary">Vérifie le champ en rouge, puis enregistre à nouveau.</string>
     <string name="tuning_deleted">%1$s supprimé</string>
     <plurals name="file_imported_tunings">
         <item quantity="one">%1$d accordage personnalisé importé</item>

@@ -308,7 +308,6 @@
     <string name="intonation_progress">Schritt %1$d von %2$d</string>
     <string name="editor_id_helper">Kleinbuchstaben, Ziffern, _ und -. Nach dem Speichern nicht mehr änderbar.</string>
     <string name="editor_id_locked">Die ID bleibt gleich, sobald eine Stimmung gespeichert ist.</string>
-    <string name="editor_error_summary">Prüfe das rot markierte Feld und speichere dann erneut.</string>
     <string name="tuning_deleted">%1$s gelöscht</string>
     <plurals name="file_imported_tunings">
         <item quantity="one">%1$d eigene Stimmung importiert</item>

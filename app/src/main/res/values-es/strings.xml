@@ -308,7 +308,6 @@
     <string name="intonation_progress">Paso %1$d de %2$d</string>
     <string name="editor_id_helper">Minúsculas, números, _ y -. No se puede cambiar después de guardar.</string>
     <string name="editor_id_locked">El ID no cambia una vez guardada la afinación.</string>
-    <string name="editor_error_summary">Revisa el campo marcado en rojo y vuelve a guardar.</string>
     <string name="tuning_deleted">%1$s eliminada</string>
     <plurals name="file_imported_tunings">
         <item quantity="one">Se importó %1$d afinación personalizada</item>

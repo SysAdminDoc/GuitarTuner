@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- When a tuning won't save, the line above Save names the string and what to fix, like "String 6: check the name, pitch and frequency (20 to 1,400 Hz)." It used to say only "Check the field marked in red", and that field could be scrolled out of sight.
+
 ## GuitarTuner v0.3.0 - 2026-12-25
 
 - Every screen got a design pass. Buttons, chips and panels share one set of corner sizes and borders, the main buttons carry icons, readings use even-width digits so they don't jitter, and colors fade between states instead of jumping.
