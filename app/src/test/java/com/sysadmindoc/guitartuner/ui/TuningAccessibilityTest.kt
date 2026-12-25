@@ -50,15 +50,16 @@ class TuningAccessibilityTest {
 
         assertEquals("Guitar tuning meter", info.contentDescription)
         assertEquals("string 6, Low E, E2, tune up, 10 cents flat", info.stateDescription)
-        assertEquals(-12.4f, info.progressCents)
+        assertEquals(-10f, info.progressCents)
     }
 
     @Test
     fun usesStableBucketsForSmallFrameToFrameJitter() {
-        val first = accessibilityForCents(-12.1).stateDescription
-        val second = accessibilityForCents(-12.4).stateDescription
+        val first = accessibilityForCents(-12.1)
+        val second = accessibilityForCents(-12.4)
 
-        assertEquals(first, second)
+        assertEquals(first.stateDescription, second.stateDescription)
+        assertEquals(first.progressCents, second.progressCents)
     }
 
     @Test

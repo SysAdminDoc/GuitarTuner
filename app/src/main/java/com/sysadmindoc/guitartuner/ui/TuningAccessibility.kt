@@ -23,7 +23,9 @@ fun tuningMeterAccessibility(
     noteNaming: NoteNaming = NoteNaming.Scientific,
 ): TuningAccessibilityInfo {
     val cents = measurement.cents
-    val progress = (cents ?: 0.0).coerceIn(-50.0, 50.0).toFloat()
+    // Bucketed like the spoken state: a raw per-frame value changes the semantics node on every
+    // audio frame, which floods screen readers and stalls accessibility services.
+    val progress = bucketCents(cents ?: 0.0).coerceIn(-50, 50).toFloat()
     val target = measurement.target
     val stringLabel = target?.let {
         getString(R.string.a11y_string_label, arrayOf<Any>(it.stringNumber, it.localizedName(getString), it.pitchLabel(noteNaming)))
