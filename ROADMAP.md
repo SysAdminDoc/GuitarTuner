@@ -28,20 +28,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P2
 
-- [ ] (P2) Target Android 17 (API 37)
-  Why: API 37 is final and the app compiles and targets 36. None of the changes for apps targeting 37 touch it: the manifest sets no orientation limits and audio only plays while the app is on screen.
-  Evidence: `app/build.gradle.kts`, https://developer.android.com/about/versions/17/behavior-changes-17, https://developer.android.com/about/versions/17/changes/bg-audio, https://developer.android.com/build/releases/about-agp
-  Touches: `app/build.gradle.kts`, `gradle/verification-metadata.xml`.
-  Acceptance: `compileSdk` and `targetSdk` are 37, the strict build and the unit tests pass, and the reference tone and spoken feedback still play on an Android 17 device or emulator.
-  Complexity: S
-
-- [ ] (P2) The build stack is several releases behind
-  Why: AGP 9.2.1, Kotlin 2.3.21 and Compose BOM 2026.05.01 are each two or more stable releases old.
-  Evidence: `build.gradle.kts`, `app/build.gradle.kts`, https://developer.android.com/build/releases/agp-9-5-0-release-notes, https://developer.android.com/develop/ui/compose/bom/bom-mapping, https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/maven-metadata.xml
-  Touches: `build.gradle.kts`, `app/build.gradle.kts`, `gradle/verification-metadata.xml`.
-  Acceptance: AGP, Kotlin, the Compose BOM, activity, lifecycle, datastore, serialization and the CycloneDX plugin are on their newest stable versions, and `check assembleRelease :app:cyclonedxBom` passes with strict checksums.
-  Complexity: M
-
 ### P3
 
 - [ ] (P3) Sharp or flat spelling
