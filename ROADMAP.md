@@ -35,13 +35,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: the frame length follows the lowest string in play, 8,192 or more when it sits below 50 Hz. Synthesized 41.20 Hz and 30.87 Hz string tones with a second harmonic louder than the fundamental read within 2 cents. Guitar and ukulele tunings keep the 4,096 frame.
   Complexity: M
 
-- [ ] (P2) Stopping the tuner can leave the screen saying it's still listening
-  Why: `stop()` clears `isListening` on the caller's thread while the capture thread sets it back to true after each read, and both use read-then-copy on the state flow. A read that returns just after the stop wins.
-  Evidence: `audio/AudioCaptureController.kt` lines 90 to 100, 231 to 235, 289 to 294, 337 to 342.
-  Touches: `audio/AudioCaptureController.kt`.
-  Acceptance: a test whose fake reader delivers one more buffer after `stop()` ends with `isListening` false, and every state write goes through `update {}`.
-  Complexity: S
-
 - [ ] (P2) Importing a tuning file wipes the tunings already saved
   Why: import replaces the whole stored list with the file's contents. There's no merge and no way back.
   Evidence: `settings/CustomTuningRepository.kt` lines 65 to 73.

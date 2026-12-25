@@ -29,6 +29,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -73,9 +74,7 @@ class AudioCaptureController(
     @Synchronized
     fun start() {
         if (captureJob?.isActive == true) return
-        _state.value = _state.value.copy(
-            isListening = true,
-        )
+        _state.update { it.copy(isListening = true) }
         val job = scope.launch(dispatcher) {
             runCaptureLoop()
         }
@@ -96,18 +95,28 @@ class AudioCaptureController(
         measurementSmoother.reset()
         measurementFreeze.reset()
         phaseRefiner.reset()
-        _state.value = _state.value.copy(isListening = false, micStolen = false)
+        _state.update { it.copy(isListening = false, micStolen = false) }
+    }
+
+    /**
+     * Writes from the capture thread. A read that was already in flight when [stop] ran
+     * returns afterwards, and its result must not bring the session back.
+     */
+    private inline fun updateWhileListening(transform: (TunerSessionState) -> TunerSessionState) {
+        _state.update { current -> if (current.isListening) transform(current) else current }
     }
 
     fun notePermissionDenied() {
-        _state.value = TunerSessionState(
-            isListening = false,
-            permissionError = true,
-        )
+        _state.update {
+            TunerSessionState(
+                isListening = false,
+                permissionError = true,
+            )
+        }
     }
 
     fun clearPermissionError() {
-        _state.value = _state.value.copy(permissionError = false)
+        _state.update { it.copy(permissionError = false) }
     }
 
     fun setTuning(strings: List<GuitarString>, minFrequencyHz: Double = 70.0, maxFrequencyHz: Double = 450.0) {
@@ -136,9 +145,7 @@ class AudioCaptureController(
         pitchDetector = YinPitchDetector(
             pitchDetector.config.copy(silenceRms = rms),
         )
-        _state.value = _state.value.copy(
-            inputLevel = _state.value.inputLevel.copy(silenceThreshold = rms),
-        )
+        _state.update { it.copy(inputLevel = it.inputLevel.copy(silenceThreshold = rms)) }
     }
 
     fun setA4Hz(hz: Double) {
@@ -181,10 +188,12 @@ class AudioCaptureController(
                 buildAudioRecord(excludedSources)
             } catch (_: RuntimeException) {
                 if (!captureContext.isActive) return
-                _state.value = TunerSessionState(
-                    isListening = false,
-                    audioError = AudioError.MicInitFailed,
-                )
+                _state.update {
+                    TunerSessionState(
+                        isListening = false,
+                        audioError = AudioError.MicInitFailed,
+                    )
+                }
                 return
             }
             activeRecord = recorder
@@ -194,15 +203,16 @@ class AudioCaptureController(
                 recorder.startRecording()
                 val recorderSampleRate = recorder.sampleRate.takeIf { it > 0 } ?: PreferredSampleRate
                 val sourceLabel = recorder.audioSource.audioSourceLabel()
-                _state.value = _state.value.copy(
-                    isListening = true,
-                    inputLevel = AudioInputLevel(
-                        sourceLabel = sourceLabel,
-                        sampleRateHz = recorderSampleRate,
-                        silenceThreshold = pitchDetector.config.silenceRms,
-                    ),
-                    audioError = null,
-                )
+                updateWhileListening {
+                    it.copy(
+                        inputLevel = AudioInputLevel(
+                            sourceLabel = sourceLabel,
+                            sampleRateHz = recorderSampleRate,
+                            silenceThreshold = pitchDetector.config.silenceRms,
+                        ),
+                        audioError = null,
+                    )
+                }
                 Log.i(
                     LogTag,
                     "Started microphone capture source=$sourceLabel sampleRate=$recorderSampleRate bufferFrames=${recorder.bufferSizeInFrames}",
@@ -214,11 +224,13 @@ class AudioCaptureController(
                 }
             } catch (_: RuntimeException) {
                 if (!captureContext.isActive) return
-                _state.value = TunerSessionState(
-                    isListening = false,
-                    pitchEstimate = _state.value.pitchEstimate.copy(status = SignalStatus.Unstable),
-                    audioError = AudioError.CaptureStopped,
-                )
+                _state.update {
+                    TunerSessionState(
+                        isListening = false,
+                        pitchEstimate = it.pitchEstimate.copy(status = SignalStatus.Unstable),
+                        audioError = AudioError.CaptureStopped,
+                    )
+                }
                 return
             } finally {
                 recorder.safeStop()
@@ -230,7 +242,7 @@ class AudioCaptureController(
 
             if (!retryWithNextSource) {
                 if (captureContext.isActive) {
-                    _state.value = _state.value.copy(isListening = false)
+                    _state.update { it.copy(isListening = false) }
                 }
                 return
             }
@@ -286,12 +298,14 @@ class AudioCaptureController(
 
             val micStolen = hadLiveAudio && consecutiveZeroReads >= StolenMicZeroReads
 
-            _state.value = _state.value.copy(
-                isListening = true,
-                inputLevel = inputLevel,
-                micStolen = micStolen,
-                audioError = null,
-            )
+            updateWhileListening {
+                it.copy(
+                    // The noise gate can change between the read above and this write.
+                    inputLevel = inputLevel.copy(silenceThreshold = it.inputLevel.silenceThreshold),
+                    micStolen = micStolen,
+                    audioError = null,
+                )
+            }
 
             for (index in 0 until read) {
                 frameBuffer[frameFill] = readBuffer[index] / Short.MAX_VALUE.toFloat()
@@ -334,12 +348,13 @@ class AudioCaptureController(
             measurement = measurement,
             enabled = freeze,
         )
-        _state.value = _state.value.copy(
-            isListening = true,
-            isFrozen = measurementFrame.isFrozen,
-            pitchEstimate = measurementFrame.pitchEstimate,
-            measurement = measurementFrame.measurement,
-        )
+        updateWhileListening {
+            it.copy(
+                isFrozen = measurementFrame.isFrozen,
+                pitchEstimate = measurementFrame.pitchEstimate,
+                measurement = measurementFrame.measurement,
+            )
+        }
     }
 
     @SuppressLint("MissingPermission")
