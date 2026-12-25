@@ -79,13 +79,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: with the setting on, the tuner shows over the lock screen while it's the foreground app. The setting is off by default.
   Complexity: S
 
-- [ ] (P3) Ask Android whether capture is silenced
-  Why: a stolen microphone is inferred from 88 silent reads in a row, close to two seconds. Android reports it directly from API 29.
-  Evidence: `audio/AudioCaptureController.kt` (`StolenMicZeroReads`), https://developer.android.com/reference/android/media/AudioRecordingConfiguration, https://developer.android.com/media/platform/sharing-audio-input
-  Touches: `audio/AudioCaptureController.kt`.
-  Acceptance: on API 29 and newer the warning follows `isClientSilenced()` through a recording callback, and the silent-read count stays as the fallback below API 29.
-  Complexity: S
-
 - [ ] (P3) Local crash log
   Why: there's no record of a crash that a user could attach to a report, and nothing leaves the phone today. A log kept on the phone keeps it that way.
   Evidence: no uncaught exception handler under `app/src/main` (grep, 2026-12-25).

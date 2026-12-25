@@ -7,6 +7,7 @@ import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
+import android.media.AudioRecordingConfiguration
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.AudioEffect
@@ -14,6 +15,7 @@ import android.media.audiofx.AutomaticGainControl
 import android.media.audiofx.NoiseSuppressor
 import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import com.sysadmindoc.guitartuner.R
 import com.sysadmindoc.guitartuner.pitch.PhaseRefiner
 import com.sysadmindoc.guitartuner.pitch.PitchDetectorConfig
@@ -86,6 +88,11 @@ class AudioCaptureController(
 
     @Volatile
     private var preferredDeviceId: Int? = null
+
+    // What Android says about our recording on API 29 and newer: true while another app holds
+    // the microphone and we only get silence. Null when Android hasn't said, or can't.
+    @Volatile
+    private var silencedByAndroid: Boolean? = null
 
     private val measurementFreeze = MeasurementFreeze()
     private val measurementSmoother = StableMeasurementSmoother()
@@ -262,10 +269,12 @@ class AudioCaptureController(
             }
             activeRecord = recorder
             var retryWithNextSource = false
+            var silencingWatch: AudioManager.AudioRecordingCallback? = null
 
             try {
                 switchOffVoiceProcessing(recorder)
                 recorder.startRecording()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) silencingWatch = watchSilencing(recorder)
                 val recorderSampleRate = recorder.sampleRate.takeIf { it > 0 } ?: PreferredSampleRate
                 val sourceLabel = recorder.audioSource.audioSourceLabel()
                 updateWhileListening {
@@ -298,6 +307,8 @@ class AudioCaptureController(
                 }
                 return
             } finally {
+                silencingWatch?.let { audioManager?.unregisterAudioRecordingCallback(it) }
+                silencedByAndroid = null
                 releaseVoiceEffects()
                 recorder.safeStop()
                 recorder.safeRelease()
@@ -313,6 +324,26 @@ class AudioCaptureController(
                 return
             }
         }
+    }
+
+    /** Follows Android's own word on whether this recording is silenced. Returns the callback to unregister. */
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private fun watchSilencing(recorder: AudioRecord): AudioManager.AudioRecordingCallback? {
+        val manager = audioManager ?: return null
+        val session = recorder.audioSessionId
+        fun follow(configs: List<AudioRecordingConfiguration>) {
+            configs.firstOrNull { it.clientAudioSessionId == session }?.let {
+                silencedByAndroid = it.isClientSilenced
+            }
+        }
+        val callback = object : AudioManager.AudioRecordingCallback() {
+            override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>) {
+                follow(configs)
+            }
+        }
+        manager.registerAudioRecordingCallback(callback, null)
+        follow(manager.activeRecordingConfigurations)
+        return callback
     }
 
     private suspend fun captureReadLoop(
@@ -357,12 +388,14 @@ class AudioCaptureController(
             if (!startupHasAudio && startupReads <= StartupCheckReads) {
                 if (!isZeroRead) {
                     startupHasAudio = true
-                } else if (startupReads == StartupCheckReads) {
+                } else if (startupReads == StartupCheckReads && silencedByAndroid != true) {
+                    // Zeros from a source nobody else holds: try the next source.
                     return true
                 }
             }
 
-            val micStolen = hadLiveAudio && consecutiveZeroReads >= StolenMicZeroReads
+            // Below API 29, or before Android has said anything, a long run of silent reads stands in.
+            val micStolen = silencedByAndroid ?: (hadLiveAudio && consecutiveZeroReads >= StolenMicZeroReads)
 
             updateWhileListening {
                 it.copy(
