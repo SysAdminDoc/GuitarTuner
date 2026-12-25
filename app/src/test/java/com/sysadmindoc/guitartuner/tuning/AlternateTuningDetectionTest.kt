@@ -167,6 +167,25 @@ class AlternateTuningDetectionTest {
         assertEquals("Eb2", measurement.target?.scientificPitch)
     }
 
+    @Test
+    fun standardWithACapoAtFretSixHearsTheHighString() {
+        val tuning = GuitarTunings.catalog(emptyList(), capoFret = 6).find(GuitarTunings.StandardId)
+        val detector = YinPitchDetector(
+            PitchDetectorConfig(
+                minFrequencyHz = tuning.minFrequencyHz,
+                maxFrequencyHz = tuning.maxFrequencyHz,
+            ),
+        )
+        val analyzer = TuningAnalyzer(tuning.strings)
+        val signal = guitarLikeSignal(466.16, secondHarmonicLevel = 0.10)
+        val estimate = detector.detect(signal, SampleRate)
+        val measurement = analyzer.analyze(estimate)
+
+        assertEquals(SignalStatus.Detected, estimate.status)
+        assertEquals(TuningStatus.InTune, measurement.status)
+        assertEquals(1, measurement.target?.stringNumber)
+    }
+
     private fun guitarLikeSignal(
         frequencyHz: Double,
         secondHarmonicLevel: Double,

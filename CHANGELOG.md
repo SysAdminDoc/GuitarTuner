@@ -10,6 +10,7 @@
 - Solfege note names now show on phones. With Solfege selected, the phone layout kept writing E2 while tablets wrote Mi2. The meter, fullscreen view, guided string buttons, session summary, screen reader labels and spoken feedback all follow the setting now.
 - The tuning editor's error messages follow the phone's language. They were English only.
 - The tuning editor accepts a frequency typed with a comma, like 82,41. German, Spanish, French and Portuguese keypads type a comma, and the editor used to reject it.
+- The tuner now hears strings that a capo, the A4 setting or a custom tuning moves out of the usual range. With a capo at fret 6 the high E sits at 466 Hz, above the old 450 Hz limit, so it never registered. A custom string below 70 Hz had the same problem, and a Drop D low string more than a little flat went unheard.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

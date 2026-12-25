@@ -26,13 +26,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P1
 
-- [ ] (P1) The detector's search range ignores the capo, A4 and custom tunings
-  Why: the range handed to the detector is a per-tuning constant (70 to 450 Hz by default). A capo at fret 6 puts high E at 466 Hz, a ukulele capo at fret 3 puts A at 523 Hz against a 520 Hz ceiling, and a custom string at 61.7 Hz is accepted by the editor but can never be heard.
-  Evidence: `tuning/StandardGuitarTuning.kt` (`TuningDefinition` defaults, `withCapo`, `withA4Calibration`), `MainActivity.kt:101`, https://github.com/rohankhayech/Choona/issues/74, https://codeberg.org/thetwom/Tuner/issues/32
-  Touches: `tuning/StandardGuitarTuning.kt`, `MainActivity.kt`, `audio/AudioCaptureController.kt` (`setTuning`), `pitch/YinPitchDetector.kt` config.
-  Acceptance: a unit test walks every built-in tuning at capo 0 to 12 and A4 400 to 480 and finds each string target inside the range given to the detector with at least 300 cents to spare on both sides. A custom tuning with a 61.74 Hz string gets a floor below it. A synthesized 466.16 Hz tone reads as string 1 of Standard with the capo at 6.
-  Complexity: M
-
 - [ ] (P1) Gradle 9.5.1 is inside the range of twelve published advisories
   Why: two critical and ten high advisories from 2026 cover the wrapper's version, and the wrapper downloads its distribution without a checksum.
   Evidence: `gradle/wrapper/gradle-wrapper.properties`, https://github.com/gradle/gradle/security/advisories/GHSA-586q-8676-p43g, https://github.com/gradle/gradle/security/advisories/GHSA-3cfg-jpcr-gfp3, https://services.gradle.org/versions/current, https://docs.gradle.org/current/userguide/gradle_wrapper.html

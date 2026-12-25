@@ -32,6 +32,11 @@ object GuitarTunings {
     const val UkuleleStandardId = "ukulele_standard"
     private const val ReferenceA4Hz = 440.0
 
+    // A string can read 300 cents flat before the meter gives up, and the too-tight warning
+    // runs to 450 cents sharp. Both margins sit a little past those limits.
+    private val FlatMarginRatio = 2.0.pow(-400.0 / 1200.0)
+    private val SharpMarginRatio = 2.0.pow(500.0 / 1200.0)
+
     val standard: TuningDefinition = TuningDefinition(
         id = StandardId,
         name = "Standard",
@@ -141,8 +146,25 @@ object GuitarTunings {
         TuningCatalog(
             (builtIns + customTunings.filterNot { custom ->
                 builtIns.any { builtIn -> builtIn.id == custom.id }
-            }).map { tuning -> tuning.withA4Calibration(a4Hz).withCapo(capoFret) },
+            }).map { tuning ->
+                tuning.withA4Calibration(a4Hz).withCapo(capoFret).withRangeCoveringStrings()
+            },
         )
+
+    /**
+     * The capo, the A4 setting and custom tunings all move the strings, so the detector's
+     * search range has to move with them. It only ever gets wider than the tuning's own range.
+     */
+    private fun TuningDefinition.withRangeCoveringStrings(): TuningDefinition {
+        if (strings.isEmpty()) return this
+        val floor = strings.minOf { it.frequencyHz } * FlatMarginRatio
+        val ceiling = strings.maxOf { it.frequencyHz } * SharpMarginRatio
+        if (floor >= minFrequencyHz && ceiling <= maxFrequencyHz) return this
+        return copy(
+            minFrequencyHz = minOf(minFrequencyHz, floor),
+            maxFrequencyHz = maxOf(maxFrequencyHz, ceiling),
+        )
+    }
 
     private fun TuningDefinition.withCapo(fret: Int): TuningDefinition {
         if (fret <= 0) return this

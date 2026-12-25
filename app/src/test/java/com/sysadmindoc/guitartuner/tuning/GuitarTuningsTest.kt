@@ -1,6 +1,8 @@
 package com.sysadmindoc.guitartuner.tuning
 
+import kotlin.math.pow
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GuitarTuningsTest {
@@ -60,6 +62,47 @@ class GuitarTuningsTest {
         val calibrated = GuitarTunings.catalog(listOf(custom), a4Hz = 438.0).find("custom")
 
         assertEquals(73.42 * 438.0 / 440.0, calibrated.strings.first().frequencyHz, 0.0001)
+    }
+
+    @Test
+    fun detectionRangeCoversEveryStringAtAnyCapoAndCalibration() {
+        val threeSemitones = 2.0.pow(300.0 / 1200.0)
+        for (capo in 0..12) {
+            for (a4 in listOf(400.0, 415.0, 432.0, 440.0, 466.0, 480.0)) {
+                for (tuning in GuitarTunings.catalog(emptyList(), a4Hz = a4, capoFret = capo).tunings) {
+                    for (string in tuning.strings) {
+                        val where = "${tuning.id} capo $capo A4 $a4 string ${string.stringNumber}"
+                        assertTrue(
+                            "$where: floor ${tuning.minFrequencyHz} for ${string.frequencyHz}",
+                            tuning.minFrequencyHz <= string.frequencyHz / threeSemitones,
+                        )
+                        assertTrue(
+                            "$where: ceiling ${tuning.maxFrequencyHz} for ${string.frequencyHz}",
+                            tuning.maxFrequencyHz >= string.frequencyHz * threeSemitones,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun customTuningWithALowStringGetsAFloorBelowIt() {
+        val custom = TuningDefinition(
+            id = "custom",
+            name = "Custom",
+            strings = listOf(
+                GuitarString(stringNumber = 7, name = "B", scientificPitch = "B1", frequencyHz = 61.74),
+            ) + StandardGuitarTuning.strings,
+            isBuiltIn = false,
+        )
+
+        val inPlay = GuitarTunings.catalog(listOf(custom)).find("custom")
+
+        assertTrue(
+            "floor ${inPlay.minFrequencyHz}",
+            inPlay.minFrequencyHz <= 61.74 / 2.0.pow(300.0 / 1200.0),
+        )
     }
 
     private fun TuningDefinition.string(stringNumber: Int): GuitarString =
