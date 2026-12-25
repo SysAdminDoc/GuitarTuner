@@ -83,7 +83,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
     val tuningCatalog = remember(customTunings, preferences.a4Hz, preferences.capoFret) {
         GuitarTunings.catalog(customTunings, preferences.a4Hz, preferences.capoFret)
     }
-    val inputDevices = remember(controller) { controller.availableInputDevices() }
+    val inputDevices by controller.inputDevices.collectAsStateWithLifecycle()
     val startupTuningId = preferences.startupTuningId()
     val activeTuning = remember(tuningCatalog, vm.selectedTuningId, startupTuningId) {
         tuningCatalog.find(vm.selectedTuningId ?: startupTuningId)
@@ -107,6 +107,17 @@ private fun TunerRoute(quickTune: Boolean = false) {
 
     LaunchedEffect(activeTuning.id, vm.tuningMode, vm.guidedStringNumber) {
         vm.updateTargetSelection()
+    }
+
+    LaunchedEffect(inputDevices) {
+        // An unplugged microphone can't stay selected, and a restored choice has to reach the recorder.
+        val selected = vm.selectedDeviceId
+        if (selected != null && inputDevices.none { it.id == selected }) {
+            vm.selectedDeviceId = null
+            controller.setPreferredDevice(null)
+        } else {
+            controller.setPreferredDevice(selected)
+        }
     }
 
     LaunchedEffect(preferences.a4Hz) {

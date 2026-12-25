@@ -28,13 +28,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P2
 
-- [ ] (P2) Microphones plugged in after launch never appear in the input list
-  Why: the list is read once per controller, and choosing a device while listening does nothing until the next start.
-  Evidence: `MainActivity.kt:86`, `audio/AudioCaptureController.kt` lines 164 to 166, https://developer.android.com/reference/android/media/AudioDeviceCallback, https://github.com/rohankhayech/Choona/issues/78
-  Touches: `MainActivity.kt`, `audio/AudioCaptureController.kt`.
-  Acceptance: a Robolectric test adds an input device after the screen is up and sees it in the list, removes it and sees it go. Picking a device while listening restarts capture on it.
-  Complexity: S
-
 - [ ] (P2) Phone voice processing stays on when the raw source isn't available
   Why: on phones without the UNPROCESSED source the app records from MIC or VOICE_RECOGNITION with gain control and noise suppression left as the phone set them. Noise suppression is reported to remove low notes.
   Evidence: `audio/AudioCaptureController.kt` lines 348 to 357, https://github.com/Marukiee/GuitarTuner, https://github.com/billthefarmer/tuner/issues/39, https://developer.android.com/reference/android/media/audiofx/NoiseSuppressor, https://developer.android.com/reference/android/media/audiofx/AutomaticGainControl

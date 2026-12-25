@@ -2,6 +2,7 @@ package com.sysadmindoc.guitartuner.audio
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioManager
@@ -89,6 +90,25 @@ class AudioCaptureController(
 
     @Volatile
     private var activeRecord: AudioRecord? = null
+
+    private val _inputDevices = MutableStateFlow(availableInputDevices())
+
+    /** The microphones Android offers right now. Follows devices being plugged in and removed. */
+    val inputDevices: StateFlow<List<InputDeviceInfo>> = _inputDevices.asStateFlow()
+
+    private val deviceCallback = object : AudioDeviceCallback() {
+        override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) {
+            _inputDevices.value = availableInputDevices()
+        }
+
+        override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) {
+            _inputDevices.value = availableInputDevices()
+        }
+    }
+
+    init {
+        audioManager?.registerAudioDeviceCallback(deviceCallback, null)
+    }
 
     @Synchronized
     fun start() {
@@ -188,11 +208,19 @@ class AudioCaptureController(
         freezeAfterDecay = enabled
     }
 
+    @Synchronized
     fun setPreferredDevice(deviceId: Int?) {
+        if (preferredDeviceId == deviceId) return
         preferredDeviceId = deviceId
+        if (captureJob?.isActive == true) {
+            // A recorder takes its device when it's built, so a new choice needs a new recorder.
+            stop()
+            start()
+        }
     }
 
     override fun close() {
+        audioManager?.unregisterAudioDeviceCallback(deviceCallback)
         stop()
         activeRecord?.safeRelease()
         activeRecord = null

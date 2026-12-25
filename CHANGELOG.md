@@ -16,6 +16,7 @@
 - Reference tones for low strings have overtones, like a plucked string. A phone speaker can't play much of a bass or low E fundamental, so the old pure tone was hard to hear. Tones above 250 Hz sound the same as before.
 - Importing a tuning file adds its tunings to the ones you've saved. It used to replace the whole list. A tuning with the same id is updated, and the import message has an Undo button that brings the earlier list back.
 - Bass and other low tunings are measured over a longer stretch of sound, so the low E and B strings read steadier. A loud overtone on a low string no longer nudges single readings off by a few cents.
+- A microphone plugged in while the app is open shows up in the input list, and one you unplug leaves it. Picking a microphone while the tuner is listening switches to it right away.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 
