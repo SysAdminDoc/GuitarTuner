@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">튜닝하려면 마이크 접근을 허용하세요</string>
     <string name="guidance_open_settings">설정을 열고 이 앱의 마이크 접근을 허용하세요.</string>
     <string name="guidance_mic_stolen">다른 앱에서 마이크를 사용 중일 수 있습니다. 해당 앱을 닫고 다시 시도하세요.</string>
-    <string name="guidance_check_mic_input">휴대폰 가까이에서 치세요. 입력이 0이면 Android 마이크 접근 권한을 확인하세요.</string>
+    <string name="guidance_check_mic_input">휴대폰 가까이에서 줄 하나를 치세요. 입력이 0이면 마이크 권한을 확인하세요.</string>
     <string name="guidance_tune_up">음을 올리세요</string>
     <string name="guidance_tune_down">음을 내리세요</string>
     <string name="guidance_in_tune">튜닝 완료</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$s cents</string>
     <string name="confidence_value">%1$s 신뢰도</string>
     <string name="input_level_placeholder">입력 --</string>
-    <string name="input_level_value">마이크 %1$s / 피크 %2$s</string>
+    <string name="input_level_value">마이크 %1$s, 피크 %2$s</string>
     <string name="input_source_value">%1$s 소스, %2$d Hz</string>
     <string name="file_no_custom_tunings">내보낼 사용자 지정 튜닝이 없습니다</string>
     <string name="file_error_too_large">튜닝 파일은 512 KB 이하여야 합니다.</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">낮음</string>
     <string name="a11y_pitch_sharp">높음</string>
     <string name="device_builtin_mic">내장 마이크</string>
+    <string name="device_mic_bottom">하단 마이크</string>
+    <string name="device_mic_back">후면 마이크</string>
+    <string name="device_mic_top">상단 마이크</string>
     <string name="device_wired_headset">유선 헤드셋</string>
-    <string name="device_bluetooth_sco">Bluetooth SCO</string>
+    <string name="device_bluetooth_sco">블루투스 헤드셋</string>
     <string name="device_bluetooth_a2dp">Bluetooth A2DP</string>
     <string name="device_usb">USB 장치</string>
     <string name="device_usb_headset">USB 헤드셋</string>

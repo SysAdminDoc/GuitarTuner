@@ -593,13 +593,25 @@ class AudioCaptureController(
 
     fun availableInputDevices(): List<InputDeviceInfo> {
         val manager = audioManager ?: return emptyList()
-        return manager.getDevices(AudioManager.GET_DEVICES_INPUTS).map { device ->
-            InputDeviceInfo(
+        val devices = manager.getDevices(AudioManager.GET_DEVICES_INPUTS).map { device ->
+            RawInputDevice(
                 id = device.id,
-                label = device.productName.toString().ifBlank { deviceTypeLabel(device.type) },
-                type = deviceTypeLabel(device.type),
+                type = device.type,
+                productName = device.productName?.toString().orEmpty(),
+                address = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) device.address.orEmpty() else "",
             )
         }
+        return inputDeviceChoices(devices, label = ::inputDeviceLabel, typeLabel = ::deviceTypeLabel)
+    }
+
+    private fun inputDeviceLabel(device: RawInputDevice): String {
+        if (device.type == AudioDeviceInfo.TYPE_BUILTIN_MIC) {
+            return context?.getString(builtInMicLabelRes(device.address)) ?: "Built-in mic"
+        }
+        // An external device's product name ("iRig HD 2") beats a generic type label, unless it's
+        // just the phone's own model name again.
+        val name = device.productName.trim()
+        return if (name.isNotEmpty() && !name.equals(Build.MODEL, ignoreCase = true)) name else deviceTypeLabel(device.type)
     }
 
     private fun applyPreferredDevice(recorder: AudioRecord) {
@@ -618,7 +630,7 @@ class AudioCaptureController(
         return when (type) {
             AudioDeviceInfo.TYPE_BUILTIN_MIC -> ctx?.getString(R.string.device_builtin_mic) ?: "Built-in mic"
             AudioDeviceInfo.TYPE_WIRED_HEADSET -> ctx?.getString(R.string.device_wired_headset) ?: "Wired headset"
-            AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> ctx?.getString(R.string.device_bluetooth_sco) ?: "Bluetooth SCO"
+            AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> ctx?.getString(R.string.device_bluetooth_sco) ?: "Bluetooth headset"
             AudioDeviceInfo.TYPE_BLUETOOTH_A2DP -> ctx?.getString(R.string.device_bluetooth_a2dp) ?: "Bluetooth A2DP"
             AudioDeviceInfo.TYPE_USB_DEVICE -> ctx?.getString(R.string.device_usb) ?: "USB device"
             AudioDeviceInfo.TYPE_USB_HEADSET -> ctx?.getString(R.string.device_usb_headset) ?: "USB headset"

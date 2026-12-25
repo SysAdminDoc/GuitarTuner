@@ -107,19 +107,24 @@ internal fun FrequencyReadout(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        val guidance = guidanceLabel(
+            state = state,
+            hasAudioPermission = hasAudioPermission,
+            permissionPermanentlyDenied = permissionPermanentlyDenied,
+            turnDirection = measurement.turnDirection(pegTurnDirections),
+            guidedTarget = guidedTarget,
+            noteNaming = noteNaming,
+            suggestHarmonic = searchingLowString && heardWithoutReading && searchedLongEnough,
+            wholeShiftSemitones = wholeShiftSemitones,
+        )
         Text(
-            text = guidanceLabel(
-                state = state,
-                hasAudioPermission = hasAudioPermission,
-                permissionPermanentlyDenied = permissionPermanentlyDenied,
-                turnDirection = measurement.turnDirection(pegTurnDirections),
-                guidedTarget = guidedTarget,
-                noteNaming = noteNaming,
-                suggestHarmonic = searchingLowString && heardWithoutReading && searchedLongEnough,
-                wholeShiftSemitones = wholeShiftSemitones,
-            ),
+            text = guidance.text,
             modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.headlineSmall,
+            style = if (guidance.isDirection) {
+                MaterialTheme.typography.headlineSmall
+            } else {
+                MaterialTheme.typography.titleMedium
+            },
             fontWeight = FontWeight.SemiBold,
             color = guidanceColor,
             textAlign = TextAlign.Center,
@@ -235,8 +240,11 @@ private fun InputLevelStrip(
     val rmsColor = MaterialTheme.colorScheme.primary
     val peakColor = MaterialTheme.colorScheme.tertiary
     val inputDescription = stringResource(R.string.metric_input)
+    // Whole percents only: the raw level changes on every audio frame, and passing it straight to
+    // semantics floods accessibility services with change events even in a silent room.
+    val rmsPercent = wholePercent(rms)
     val inputState = if (isListening) {
-        stringResource(R.string.input_level_value, formatLevelPercent(rms), formatLevelPercent(peak))
+        stringResource(R.string.input_level_value, "$rmsPercent%", "${wholePercent(peak)}%")
     } else {
         stringResource(R.string.input_level_placeholder)
     }
@@ -247,7 +255,7 @@ private fun InputLevelStrip(
             .semantics {
                 contentDescription = inputDescription
                 stateDescription = inputState
-                progressBarRangeInfo = ProgressBarRangeInfo(rms.coerceIn(0.0, 1.0).toFloat(), 0f..1f)
+                progressBarRangeInfo = ProgressBarRangeInfo(rmsPercent / 100f, 0f..1f)
             },
     ) {
         val trackHeight = 4.dp.toPx()
@@ -343,33 +351,35 @@ private fun guidanceLabel(
     noteNaming: NoteNaming,
     suggestHarmonic: Boolean = false,
     wholeShiftSemitones: Int? = null,
-): String {
-    if (!hasAudioPermission && permissionPermanentlyDenied) return stringResource(R.string.guidance_open_settings)
-    if (!hasAudioPermission) return stringResource(R.string.guidance_allow_mic)
+): Guidance {
+    if (!hasAudioPermission && permissionPermanentlyDenied) return Guidance.hint(stringResource(R.string.guidance_open_settings))
+    if (!hasAudioPermission) return Guidance.hint(stringResource(R.string.guidance_allow_mic))
     when (state.audioError) {
-        AudioError.MicInitFailed -> return stringResource(R.string.error_mic_init)
-        AudioError.CaptureStopped -> return stringResource(R.string.error_capture_stopped)
+        AudioError.MicInitFailed -> return Guidance.hint(stringResource(R.string.error_mic_init))
+        AudioError.CaptureStopped -> return Guidance.hint(stringResource(R.string.error_capture_stopped))
         null -> Unit
     }
-    if (!state.isListening) return stringResource(R.string.guidance_start_listening)
+    if (!state.isListening) return Guidance.hint(stringResource(R.string.guidance_start_listening))
     if (state.micStolen) {
-        return stringResource(R.string.guidance_mic_stolen)
+        return Guidance.hint(stringResource(R.string.guidance_mic_stolen))
     }
     if (
         state.inputLevel.isEffectivelySilent &&
         state.measurement.status == TuningStatus.WaitingForSignal
     ) {
-        return stringResource(R.string.guidance_check_mic_input)
+        return Guidance.hint(stringResource(R.string.guidance_check_mic_input))
     }
-    if (suggestHarmonic) return stringResource(R.string.guidance_try_harmonic)
+    if (suggestHarmonic) return Guidance.hint(stringResource(R.string.guidance_try_harmonic))
     if (wholeShiftSemitones != null && state.measurement.status in ShiftHintStatuses) {
         val size = kotlin.math.abs(wholeShiftSemitones)
-        return when {
-            wholeShiftSemitones < 0 && size == 1 -> stringResource(R.string.guidance_shift_low_one)
-            wholeShiftSemitones < 0 -> stringResource(R.string.guidance_shift_low_many, size)
-            size == 1 -> stringResource(R.string.guidance_shift_high_one)
-            else -> stringResource(R.string.guidance_shift_high_many, size)
-        }
+        return Guidance.hint(
+            when {
+                wholeShiftSemitones < 0 && size == 1 -> stringResource(R.string.guidance_shift_low_one)
+                wholeShiftSemitones < 0 -> stringResource(R.string.guidance_shift_low_many, size)
+                size == 1 -> stringResource(R.string.guidance_shift_high_one)
+                else -> stringResource(R.string.guidance_shift_high_many, size)
+            },
+        )
     }
 
     val status = state.measurement.status
@@ -385,7 +395,7 @@ private fun guidanceLabel(
         TuningStatus.InTune -> stringResource(R.string.guidance_in_tune)
         TuningStatus.Overshoot -> stringResource(R.string.guidance_overshoot)
     }
-    return if (
+    val text = if (
         turnDirection == null ||
         status != TuningStatus.TuneUp && status != TuningStatus.TuneDown && status != TuningStatus.Overshoot
     ) {
@@ -397,7 +407,26 @@ private fun guidanceLabel(
         }
         stringResource(R.string.guidance_with_turn, base, turnLabel)
     }
+    return Guidance(text, isDirection = status in DirectionStatuses)
 }
+
+/**
+ * What the tuner tells the player. Directions (tune up, tune down, in tune, stop) are a few words
+ * and get headline size; hints are full sentences, so they use a smaller style and stay on two
+ * lines instead of pushing the privacy row and readings down the screen.
+ */
+private class Guidance(val text: String, val isDirection: Boolean) {
+    companion object {
+        fun hint(text: String) = Guidance(text, isDirection = false)
+    }
+}
+
+private val DirectionStatuses = setOf(
+    TuningStatus.TuneUp,
+    TuningStatus.TuneDown,
+    TuningStatus.InTune,
+    TuningStatus.Overshoot,
+)
 
 private fun com.sysadmindoc.guitartuner.tuning.TuningMeasurement.turnDirection(
     pegTurnDirections: Map<Int, PegTurnDirection>,
@@ -442,6 +471,8 @@ internal fun formatPercent(value: Double): String =
 
 internal fun formatLevelPercent(value: Double): String =
     String.format(Locale.US, "%.1f%%", value.coerceIn(0.0, 1.0) * 100.0)
+
+private fun wholePercent(value: Double): Int = kotlin.math.round(value.coerceIn(0.0, 1.0) * 100.0).toInt()
 
 private val ReadingStatuses = setOf(
     TuningStatus.TuneUp,

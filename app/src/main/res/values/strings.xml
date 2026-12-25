@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">Allow microphone access to tune</string>
     <string name="guidance_open_settings">Open Settings and allow microphone access for this app.</string>
     <string name="guidance_mic_stolen">Another app may be using the microphone. Close it and try again.</string>
-    <string name="guidance_check_mic_input">Strum close to the phone. If Input stays at 0, check mic access in Android.</string>
+    <string name="guidance_check_mic_input">Strum one string near the phone. If Input stays at 0, check mic access.</string>
     <string name="guidance_tune_up">Tune up</string>
     <string name="guidance_tune_down">Tune down</string>
     <string name="guidance_in_tune">In tune</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$s cents</string>
     <string name="confidence_value">%1$s confidence</string>
     <string name="input_level_placeholder">Input --</string>
-    <string name="input_level_value">Mic %1$s / peak %2$s</string>
+    <string name="input_level_value">Mic %1$s, peak %2$s</string>
     <string name="input_source_value">%1$s source, %2$d Hz</string>
     <string name="file_no_custom_tunings">No custom tunings to export</string>
     <string name="file_error_too_large">Tuning files must be 512 KB or smaller.</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">flat</string>
     <string name="a11y_pitch_sharp">sharp</string>
     <string name="device_builtin_mic">Built-in mic</string>
+    <string name="device_mic_bottom">Bottom mic</string>
+    <string name="device_mic_back">Back mic</string>
+    <string name="device_mic_top">Top mic</string>
     <string name="device_wired_headset">Wired headset</string>
-    <string name="device_bluetooth_sco">Bluetooth SCO</string>
+    <string name="device_bluetooth_sco">Bluetooth headset</string>
     <string name="device_bluetooth_a2dp">Bluetooth A2DP</string>
     <string name="device_usb">USB device</string>
     <string name="device_usb_headset">USB headset</string>

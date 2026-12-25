@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">Permite acceso al micrófono para afinar</string>
     <string name="guidance_open_settings">Abre Ajustes y permite el acceso al micrófono para esta app.</string>
     <string name="guidance_mic_stolen">Otra app puede estar usando el micrófono. Ciérrala e intenta de nuevo.</string>
-    <string name="guidance_check_mic_input">Toca cerca del teléfono. Si Entrada sigue en 0, revisa el acceso al micrófono en Android.</string>
+    <string name="guidance_check_mic_input">Toca una cuerda cerca del teléfono. Si Entrada sigue en 0, revisa el acceso al micrófono.</string>
     <string name="guidance_tune_up">Sube la afinación</string>
     <string name="guidance_tune_down">Baja la afinación</string>
     <string name="guidance_in_tune">Afinada</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$s cents</string>
     <string name="confidence_value">%1$s confianza</string>
     <string name="input_level_placeholder">Entrada --</string>
-    <string name="input_level_value">Mic %1$s / pico %2$s</string>
+    <string name="input_level_value">Mic %1$s, pico %2$s</string>
     <string name="input_source_value">Fuente %1$s, %2$d Hz</string>
     <string name="file_no_custom_tunings">No hay afinaciones personalizadas para exportar</string>
     <string name="file_error_too_large">Los archivos de afinación deben medir 512 KB o menos.</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">baja</string>
     <string name="a11y_pitch_sharp">alta</string>
     <string name="device_builtin_mic">Micrófono integrado</string>
+    <string name="device_mic_bottom">Micrófono inferior</string>
+    <string name="device_mic_back">Micrófono trasero</string>
+    <string name="device_mic_top">Micrófono superior</string>
     <string name="device_wired_headset">Auriculares con cable</string>
-    <string name="device_bluetooth_sco">Bluetooth SCO</string>
+    <string name="device_bluetooth_sco">Auriculares Bluetooth</string>
     <string name="device_bluetooth_a2dp">Bluetooth A2DP</string>
     <string name="device_usb">Dispositivo USB</string>
     <string name="device_usb_headset">Auriculares USB</string>

@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">Autorise l\'accès au micro pour accorder</string>
     <string name="guidance_open_settings">Ouvre les Réglages et autorise l\'accès au micro pour cette app.</string>
     <string name="guidance_mic_stolen">Une autre app utilise peut-être le micro. Ferme-la et réessaie.</string>
-    <string name="guidance_check_mic_input">Joue près du téléphone. Si Entrée reste à 0, vérifie l\'accès au micro dans Android.</string>
+    <string name="guidance_check_mic_input">Joue une corde près du téléphone. Si Entrée reste à 0, vérifie l\'accès au micro.</string>
     <string name="guidance_tune_up">Monte l\'accordage</string>
     <string name="guidance_tune_down">Baisse l\'accordage</string>
     <string name="guidance_in_tune">Accordé</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$s cents</string>
     <string name="confidence_value">%1$s confiance</string>
     <string name="input_level_placeholder">Entrée --</string>
-    <string name="input_level_value">Micro %1$s / crête %2$s</string>
+    <string name="input_level_value">Micro %1$s, crête %2$s</string>
     <string name="input_source_value">Source %1$s, %2$d Hz</string>
     <string name="file_no_custom_tunings">Aucun accordage personnalisé à exporter</string>
     <string name="file_error_too_large">Les fichiers d\'accordage doivent faire 512 Ko ou moins.</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">bas</string>
     <string name="a11y_pitch_sharp">haut</string>
     <string name="device_builtin_mic">Micro intégré</string>
+    <string name="device_mic_bottom">Micro du bas</string>
+    <string name="device_mic_back">Micro arrière</string>
+    <string name="device_mic_top">Micro du haut</string>
     <string name="device_wired_headset">Casque filaire</string>
-    <string name="device_bluetooth_sco">Bluetooth SCO</string>
+    <string name="device_bluetooth_sco">Casque Bluetooth</string>
     <string name="device_bluetooth_a2dp">Bluetooth A2DP</string>
     <string name="device_usb">Appareil USB</string>
     <string name="device_usb_headset">Casque USB</string>

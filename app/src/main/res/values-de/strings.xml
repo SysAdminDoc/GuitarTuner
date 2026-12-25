@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">Mikrofonzugriff zum Stimmen erlauben</string>
     <string name="guidance_open_settings">Einstellungen öffnen und Mikrofonzugriff für diese App erlauben.</string>
     <string name="guidance_mic_stolen">Eine andere App nutzt möglicherweise das Mikrofon. Schließe sie und versuche es erneut.</string>
-    <string name="guidance_check_mic_input">Nah am Telefon anschlagen. Bleibt Eingang bei 0, den Mikrofonzugriff in Android prüfen.</string>
+    <string name="guidance_check_mic_input">Eine Saite nah am Telefon anschlagen. Bleibt Eingang bei 0, Mikrofonzugriff prüfen.</string>
     <string name="guidance_tune_up">Höher stimmen</string>
     <string name="guidance_tune_down">Tiefer stimmen</string>
     <string name="guidance_in_tune">Gestimmt</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$s Cent</string>
     <string name="confidence_value">%1$s Vertrauen</string>
     <string name="input_level_placeholder">Eingang --</string>
-    <string name="input_level_value">Mikro %1$s / Spitze %2$s</string>
+    <string name="input_level_value">Mikro %1$s, Spitze %2$s</string>
     <string name="input_source_value">%1$s-Quelle, %2$d Hz</string>
     <string name="file_no_custom_tunings">Keine benutzerdefinierten Stimmungen zum Exportieren</string>
     <string name="file_error_too_large">Stimmungsdateien dürfen höchstens 512 KB groß sein.</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">tief</string>
     <string name="a11y_pitch_sharp">hoch</string>
     <string name="device_builtin_mic">Eingebautes Mikrofon</string>
+    <string name="device_mic_bottom">Unteres Mikrofon</string>
+    <string name="device_mic_back">Hinteres Mikrofon</string>
+    <string name="device_mic_top">Oberes Mikrofon</string>
     <string name="device_wired_headset">Kabel-Headset</string>
-    <string name="device_bluetooth_sco">Bluetooth SCO</string>
+    <string name="device_bluetooth_sco">Bluetooth-Headset</string>
     <string name="device_bluetooth_a2dp">Bluetooth A2DP</string>
     <string name="device_usb">USB-Gerät</string>
     <string name="device_usb_headset">USB-Headset</string>

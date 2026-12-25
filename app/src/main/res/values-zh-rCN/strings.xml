@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">请允许麦克风权限以进行调音</string>
     <string name="guidance_open_settings">打开设置并允许此应用使用麦克风。</string>
     <string name="guidance_mic_stolen">其他应用可能正在使用麦克风，请关闭后重试。</string>
-    <string name="guidance_check_mic_input">请靠近手机弹奏。如果输入一直为 0，请检查 Android 麦克风权限。</string>
+    <string name="guidance_check_mic_input">请靠近手机弹一根弦。如果输入一直为 0，请检查麦克风权限。</string>
     <string name="guidance_tune_up">调高</string>
     <string name="guidance_tune_down">调低</string>
     <string name="guidance_in_tune">已调准</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$s cents</string>
     <string name="confidence_value">%1$s 置信度</string>
     <string name="input_level_placeholder">输入 --</string>
-    <string name="input_level_value">麦克风 %1$s / 峰值 %2$s</string>
+    <string name="input_level_value">麦克风 %1$s，峰值 %2$s</string>
     <string name="input_source_value">%1$s 源，%2$d Hz</string>
     <string name="file_no_custom_tunings">没有可导出的自定义调弦</string>
     <string name="file_error_too_large">调弦文件不能超过 512 KB。</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">偏低</string>
     <string name="a11y_pitch_sharp">偏高</string>
     <string name="device_builtin_mic">内置麦克风</string>
+    <string name="device_mic_bottom">底部麦克风</string>
+    <string name="device_mic_back">背面麦克风</string>
+    <string name="device_mic_top">顶部麦克风</string>
     <string name="device_wired_headset">有线耳机</string>
-    <string name="device_bluetooth_sco">蓝牙 SCO</string>
+    <string name="device_bluetooth_sco">蓝牙耳机</string>
     <string name="device_bluetooth_a2dp">蓝牙 A2DP</string>
     <string name="device_usb">USB 设备</string>
     <string name="device_usb_headset">USB 耳机</string>

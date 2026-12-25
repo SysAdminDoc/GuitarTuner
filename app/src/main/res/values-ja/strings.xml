@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">チューニングにはマイクへのアクセスを許可してください</string>
     <string name="guidance_open_settings">設定を開き、このアプリのマイクへのアクセスを許可してください。</string>
     <string name="guidance_mic_stolen">別のアプリがマイクを使用している可能性があります。そのアプリを閉じてからもう一度お試しください。</string>
-    <string name="guidance_check_mic_input">スマートフォンの近くで弾いてください。入力が0のままの場合、Androidのマイク設定を確認してください。</string>
+    <string name="guidance_check_mic_input">スマートフォンの近くで弦を1本弾いてください。入力が0のままなら、マイクの許可を確認してください。</string>
     <string name="guidance_tune_up">音を上げる</string>
     <string name="guidance_tune_down">音を下げる</string>
     <string name="guidance_in_tune">チューニング完了</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$sセント</string>
     <string name="confidence_value">信頼度 %1$s</string>
     <string name="input_level_placeholder">入力 --</string>
-    <string name="input_level_value">マイク %1$s / ピーク %2$s</string>
+    <string name="input_level_value">マイク %1$s、ピーク %2$s</string>
     <string name="input_source_value">%1$sソース、%2$d Hz</string>
     <string name="file_no_custom_tunings">エクスポートするカスタムチューニングがありません</string>
     <string name="file_error_too_large">チューニングファイルは512 KB以下にしてください。</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">低い</string>
     <string name="a11y_pitch_sharp">高い</string>
     <string name="device_builtin_mic">内蔵マイク</string>
+    <string name="device_mic_bottom">下部マイク</string>
+    <string name="device_mic_back">背面マイク</string>
+    <string name="device_mic_top">上部マイク</string>
     <string name="device_wired_headset">有線ヘッドセット</string>
-    <string name="device_bluetooth_sco">Bluetooth SCO</string>
+    <string name="device_bluetooth_sco">Bluetoothヘッドセット</string>
     <string name="device_bluetooth_a2dp">Bluetooth A2DP</string>
     <string name="device_usb">USBデバイス</string>
     <string name="device_usb_headset">USBヘッドセット</string>

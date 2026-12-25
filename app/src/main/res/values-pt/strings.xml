@@ -26,7 +26,7 @@
     <string name="guidance_allow_mic">Permita o acesso ao microfone para afinar</string>
     <string name="guidance_open_settings">Abra as Configurações e permita o acesso ao microfone para este app.</string>
     <string name="guidance_mic_stolen">Outro app pode estar usando o microfone. Feche-o e tente novamente.</string>
-    <string name="guidance_check_mic_input">Toque perto do celular. Se Entrada ficar em 0, verifique o acesso ao microfone no Android.</string>
+    <string name="guidance_check_mic_input">Toque uma corda perto do celular. Se Entrada ficar em 0, verifique o acesso ao microfone.</string>
     <string name="guidance_tune_up">Suba a afinação</string>
     <string name="guidance_tune_down">Baixe a afinação</string>
     <string name="guidance_in_tune">Afinado</string>
@@ -113,7 +113,7 @@
     <string name="cents_value">%1$s cents</string>
     <string name="confidence_value">%1$s confiança</string>
     <string name="input_level_placeholder">Entrada --</string>
-    <string name="input_level_value">Mic %1$s / pico %2$s</string>
+    <string name="input_level_value">Mic %1$s, pico %2$s</string>
     <string name="input_source_value">Fonte %1$s, %2$d Hz</string>
     <string name="file_no_custom_tunings">Nenhuma afinação personalizada para exportar</string>
     <string name="file_error_too_large">Arquivos de afinação devem ter 512 KB ou menos.</string>
@@ -162,8 +162,11 @@
     <string name="a11y_pitch_flat">baixo</string>
     <string name="a11y_pitch_sharp">alto</string>
     <string name="device_builtin_mic">Microfone integrado</string>
+    <string name="device_mic_bottom">Microfone inferior</string>
+    <string name="device_mic_back">Microfone traseiro</string>
+    <string name="device_mic_top">Microfone superior</string>
     <string name="device_wired_headset">Fone com fio</string>
-    <string name="device_bluetooth_sco">Bluetooth SCO</string>
+    <string name="device_bluetooth_sco">Fone Bluetooth</string>
     <string name="device_bluetooth_a2dp">Bluetooth A2DP</string>
     <string name="device_usb">Dispositivo USB</string>
     <string name="device_usb_headset">Fone USB</string>
