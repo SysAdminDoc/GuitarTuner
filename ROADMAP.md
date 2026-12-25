@@ -44,13 +44,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: importing a file with a 5 Hz string on a German phone shows a German message that names the tuning and the string.
   Complexity: S
 
-- [ ] (P3) Custom strings stop at 500 Hz
-  Why: the editor and the JSON codec reject anything above 500 Hz, which rules out a mandolin or violin E5 at 659 Hz.
-  Evidence: `ui/TuningEditorScreen.kt`, `tuning/CustomTuningJsonCodec.kt`, https://github.com/rohankhayech/Choona/issues/72, https://codeberg.org/thetwom/Tuner/issues/39
-  Touches: `ui/TuningEditorScreen.kt`, `tuning/CustomTuningJsonCodec.kt`, strings in 8 locales, README.md.
-  Acceptance: a custom string up to 1,400 Hz saves, exports and imports, and a synthesized 659.26 Hz tone reads within 2 cents. Needs the detector range item first.
-  Complexity: S
-
 - [ ] (P3) Tick the strings already in tune in Auto mode
   Why: Guided mode keeps a result per string and Auto mode forgets each string as soon as the next one sounds.
   Evidence: `ui/TunerScreen.kt` (`sessionResults` is only written for the guided string), https://github.com/wanderwildwood/onsa/releases/tag/v0.1.59, https://github.com/guilhermefeitosa66/open-tuner

@@ -202,7 +202,7 @@
     <string name="editor_error_id_short">ID는 2자 이상이어야 합니다.</string>
     <string name="editor_error_name_required">이름을 입력하세요.</string>
     <string name="editor_error_builtin_id">이 ID는 기본 튜닝에서 이미 사용 중입니다.</string>
-    <string name="editor_error_string">%1$d번 줄: 이름, 음높이, 주파수(20~500 Hz)를 확인하세요.</string>
+    <string name="editor_error_string">%1$d번 줄: 이름, 음높이, 주파수(20~1,400 Hz)를 확인하세요.</string>
     <string name="action_create_tuning">사용자 정의 튜닝 만들기</string>
     <string name="action_edit_tuning">편집</string>
     <string name="session_complete">튜닝 완료</string>

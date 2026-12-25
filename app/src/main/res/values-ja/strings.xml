@@ -202,7 +202,7 @@
     <string name="editor_error_id_short">IDは2文字以上にしてください。</string>
     <string name="editor_error_name_required">名前を入力してください。</string>
     <string name="editor_error_builtin_id">そのIDは内蔵チューニングで使われています。</string>
-    <string name="editor_error_string">%1$d弦：名前、音高、周波数（20〜500 Hz）を確認してください。</string>
+    <string name="editor_error_string">%1$d弦：名前、音高、周波数（20〜1,400 Hz）を確認してください。</string>
     <string name="action_create_tuning">カスタムチューニングを作成</string>
     <string name="action_edit_tuning">編集</string>
     <string name="session_complete">チューニング完了</string>

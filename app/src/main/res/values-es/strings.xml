@@ -202,7 +202,7 @@
     <string name="editor_error_id_short">El ID necesita al menos 2 caracteres.</string>
     <string name="editor_error_name_required">Falta el nombre.</string>
     <string name="editor_error_builtin_id">Ese ID ya lo usa una afinación integrada.</string>
-    <string name="editor_error_string">Cuerda %1$d: revisa el nombre, el tono y la frecuencia (de 20 a 500 Hz).</string>
+    <string name="editor_error_string">Cuerda %1$d: revisa el nombre, el tono y la frecuencia (de 20 a 1400 Hz).</string>
     <string name="action_create_tuning">Crear afinación personalizada</string>
     <string name="action_edit_tuning">Editar</string>
     <string name="session_complete">Afinación completada</string>

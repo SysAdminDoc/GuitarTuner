@@ -202,7 +202,7 @@
     <string name="editor_error_id_short">ID 至少需要 2 个字符。</string>
     <string name="editor_error_name_required">请填写名称。</string>
     <string name="editor_error_builtin_id">该 ID 已被内置调弦使用。</string>
-    <string name="editor_error_string">第 %1$d 弦：请检查名称、音高和频率（20 至 500 Hz）。</string>
+    <string name="editor_error_string">第 %1$d 弦：请检查名称、音高和频率（20 至 1400 Hz）。</string>
     <string name="action_create_tuning">创建自定义调弦</string>
     <string name="action_edit_tuning">编辑</string>
     <string name="session_complete">调弦完成</string>

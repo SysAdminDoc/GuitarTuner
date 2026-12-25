@@ -156,8 +156,10 @@ object CustomTuningJsonCodec {
     private const val SupportedSchemaVersion = 1
     private const val MinStringCount = 1
     private const val MaxStringCount = 12
-    private const val MinFrequencyHz = 20.0
-    private const val MaxFrequencyHz = 500.0
+    const val MinFrequencyHz = 20.0
+
+    // High enough for a mandolin or violin E5 (659 Hz) and an octave past it.
+    const val MaxFrequencyHz = 1_400.0
     const val MinCentsOffset = -50.0
     const val MaxCentsOffset = 50.0
     private val IdPattern = Regex("[a-z0-9][a-z0-9_-]{1,48}")

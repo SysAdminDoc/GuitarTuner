@@ -202,7 +202,7 @@
     <string name="editor_error_id_short">The ID needs at least 2 characters.</string>
     <string name="editor_error_name_required">Give the tuning a name.</string>
     <string name="editor_error_builtin_id">That ID belongs to a built-in tuning.</string>
-    <string name="editor_error_string">String %1$d: check the name, pitch and frequency (20 to 500 Hz).</string>
+    <string name="editor_error_string">String %1$d: check the name, pitch and frequency (20 to 1,400 Hz).</string>
     <string name="action_create_tuning">Create custom tuning</string>
     <string name="action_edit_tuning">Edit</string>
     <string name="session_complete">Tuning complete</string>

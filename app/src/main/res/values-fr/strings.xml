@@ -202,7 +202,7 @@
     <string name="editor_error_id_short">L\'ID doit compter au moins 2 caractères.</string>
     <string name="editor_error_name_required">Il manque le nom.</string>
     <string name="editor_error_builtin_id">Cet ID est déjà pris par un accordage intégré.</string>
-    <string name="editor_error_string">Corde %1$d : vérifie le nom, la hauteur et la fréquence (20 à 500 Hz).</string>
+    <string name="editor_error_string">Corde %1$d : vérifie le nom, la hauteur et la fréquence (20 à 1 400 Hz).</string>
     <string name="action_create_tuning">Créer un accordage personnalisé</string>
     <string name="action_edit_tuning">Modifier</string>
     <string name="session_complete">Accordage terminé</string>

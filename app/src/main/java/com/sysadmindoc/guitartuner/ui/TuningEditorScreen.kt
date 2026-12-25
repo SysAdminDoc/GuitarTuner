@@ -92,7 +92,9 @@ internal fun TuningEditorScreen(
         val strings = stringEntries.mapIndexedNotNull { index, entry ->
             // Decimal keypads in German, Spanish, French and Portuguese type a comma.
             val freq = entry.frequency.trim().replace(',', '.').toDoubleOrNull()
-            if (entry.note.isBlank() || entry.pitch.isBlank() || freq == null || freq !in 20.0..500.0) {
+            if (entry.note.isBlank() || entry.pitch.isBlank() || freq == null ||
+                freq !in CustomTuningJsonCodec.MinFrequencyHz..CustomTuningJsonCodec.MaxFrequencyHz
+            ) {
                 error = EditorError(R.string.editor_error_string, stringNumber = index + 1)
                 return
             }
