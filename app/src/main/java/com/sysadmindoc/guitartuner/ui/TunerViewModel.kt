@@ -41,7 +41,12 @@ class TunerViewModel(
     }
 
     val tonePlayer = TonePlayer()
-    val spokenFeedback = SpokenFeedbackController(context)
+
+    // Cues get their own player so a reference tone and a cue never cut each other off.
+    val cuePlayer = TonePlayer()
+    val spokenFeedback = SpokenFeedbackController(context) { speaking ->
+        if (speaking) controller.readingHold.pause() else controller.readingHold.resume()
+    }
 
     var selectedTuningId: String?
         get() = savedState["selectedTuningId"]
@@ -74,6 +79,7 @@ class TunerViewModel(
     override fun onCleared() {
         controller.close()
         tonePlayer.stop()
+        cuePlayer.stop()
         spokenFeedback.close()
     }
 }

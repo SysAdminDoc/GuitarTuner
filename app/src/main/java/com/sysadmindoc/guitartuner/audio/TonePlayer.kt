@@ -63,21 +63,43 @@ class TonePlayer {
     @Volatile
     private var track: AudioTrack? = null
 
+    // Runs once when the current sound ends, fails to start or is cut off by stop().
+    private var onFinished: (() -> Unit)? = null
+
     val isPlaying: Boolean
         get() = track?.playState == AudioTrack.PLAYSTATE_PLAYING
 
     fun play(frequencyHz: Double) {
         stop()
         if (!isPlayableReferenceToneFrequency(frequencyHz)) return
+        playPcm(referenceToneSamples(frequencyHz), AudioAttributes.USAGE_MEDIA, AudioAttributes.CONTENT_TYPE_MUSIC)
+    }
 
-        val samples = referenceToneSamples(frequencyHz)
+    /** Plays a sound cue. [onFinished] runs exactly once, when it ends or can't play. */
+    fun playCue(cue: SoundCue, onFinished: () -> Unit) {
+        stop()
+        this.onFinished = onFinished
+        playPcm(
+            soundCueSamples(cue),
+            AudioAttributes.USAGE_ASSISTANCE_SONIFICATION,
+            AudioAttributes.CONTENT_TYPE_SONIFICATION,
+        )
+    }
+
+    private fun finish() {
+        val callback = onFinished
+        onFinished = null
+        callback?.invoke()
+    }
+
+    private fun playPcm(samples: ShortArray, usage: Int, contentType: Int) {
         val bufferSize = samples.size * Short.SIZE_BYTES
         val audioTrack = try {
             AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .setUsage(usage)
+                        .setContentType(contentType)
                         .build(),
                 )
                 .setAudioFormat(
@@ -91,11 +113,13 @@ class TonePlayer {
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
         } catch (_: RuntimeException) {
+            finish()
             return
         }
 
         if (audioTrack.state != AudioTrack.STATE_INITIALIZED) {
             try { audioTrack.release() } catch (_: RuntimeException) {}
+            finish()
             return
         }
 
@@ -103,7 +127,10 @@ class TonePlayer {
             override fun onMarkerReached(t: AudioTrack) {
                 try { t.stop() } catch (_: IllegalStateException) {}
                 try { t.release() } catch (_: RuntimeException) {}
-                if (track === t) track = null
+                if (track === t) {
+                    track = null
+                    finish()
+                }
             }
             override fun onPeriodicNotification(t: AudioTrack) {}
         })
@@ -113,6 +140,7 @@ class TonePlayer {
             if (written != samples.size) {
                 track = null
                 try { audioTrack.release() } catch (_: RuntimeException) {}
+                finish()
                 return
             }
             audioTrack.setNotificationMarkerPosition(samples.size)
@@ -120,6 +148,7 @@ class TonePlayer {
         } catch (_: RuntimeException) {
             track = null
             try { audioTrack.release() } catch (_: RuntimeException) {}
+            finish()
         }
     }
 
@@ -132,6 +161,7 @@ class TonePlayer {
             } catch (_: IllegalStateException) {}
             try { t.release() } catch (_: RuntimeException) {}
         }
+        finish()
     }
 
 }

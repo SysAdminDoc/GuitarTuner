@@ -37,6 +37,7 @@ data class StoredTunerPreferences(
     val hapticEnabled: Boolean = false,
     val autoAdvanceGuided: Boolean = true,
     val spokenFeedback: Boolean = false,
+    val soundCues: Boolean = false,
     val meterStyle: MeterStyle = MeterStyle.Normal,
     val a4Hz: Double = 440.0,
     val centsTolerance: Double = 5.0,

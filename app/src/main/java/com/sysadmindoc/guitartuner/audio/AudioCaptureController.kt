@@ -94,6 +94,9 @@ class AudioCaptureController(
     @Volatile
     private var silencedByAndroid: Boolean? = null
 
+    /** Paused while the app's own speech or sound cues play, so it never measures itself. */
+    val readingHold = ReadingHold()
+
     private val measurementFreeze = MeasurementFreeze()
     private val measurementSmoother = StableMeasurementSmoother()
     private val phaseRefiner = PhaseRefiner()
@@ -435,6 +438,12 @@ class AudioCaptureController(
     }
 
     private fun analyzeFrame(samples: FloatArray, sampleRate: Int) {
+        if (readingHold.isHolding()) {
+            // Whatever the microphone hears now is partly our own sound. Start clean after it.
+            phaseRefiner.reset()
+            measurementSmoother.reset()
+            return
+        }
         val detector = pitchDetector
         val analyzer = tuningAnalyzer
         val freeze = freezeAfterDecay

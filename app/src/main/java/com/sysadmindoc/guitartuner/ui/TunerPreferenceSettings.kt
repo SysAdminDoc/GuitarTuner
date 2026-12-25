@@ -49,6 +49,7 @@ internal fun DefaultsSection(
     onAccidentalsSelected: (Accidentals) -> Unit,
     onMeterStyleSelected: (MeterStyle) -> Unit,
     onShowOverLockScreenChanged: (Boolean) -> Unit = {},
+    onSoundCuesChanged: (Boolean) -> Unit = {},
 ) {
     SettingsSection(
         title = stringResource(R.string.section_defaults),
@@ -111,6 +112,12 @@ internal fun DefaultsSection(
             helper = stringResource(R.string.setting_spoken_feedback_helper),
             checked = preferences.spokenFeedback,
             onCheckedChange = onSpokenFeedbackChanged,
+        )
+        ToggleSettingRow(
+            label = stringResource(R.string.setting_sound_cues),
+            helper = stringResource(R.string.setting_sound_cues_helper),
+            checked = preferences.soundCues,
+            onCheckedChange = onSoundCuesChanged,
         )
         ToggleSettingRow(
             label = stringResource(R.string.setting_left_handed),

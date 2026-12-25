@@ -286,4 +286,6 @@
     <string name="action_record">Enregistrer</string>
     <string name="action_measure_again">Mesurer à nouveau</string>
     <string name="action_check_intonation">Vérifier l’octave</string>
+    <string name="setting_sound_cues">Signaux sonores</string>
+    <string name="setting_sound_cues_helper">Un bip grave quand la corde est trop basse, un bip aigu quand elle est trop haute, deux bips quand elle est juste. L’accordeur n’écoute pas pendant un bip ou une annonce vocale.</string>
 </resources>

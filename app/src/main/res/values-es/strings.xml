@@ -286,4 +286,6 @@
     <string name="action_record">Grabar</string>
     <string name="action_measure_again">Medir otra vez</string>
     <string name="action_check_intonation">Comprobar la octavación</string>
+    <string name="setting_sound_cues">Señales sonoras</string>
+    <string name="setting_sound_cues_helper">Un pitido grave si la cuerda está baja, uno agudo si está alta y dos si está afinada. El afinador deja de escuchar mientras suena un pitido o la voz.</string>
 </resources>

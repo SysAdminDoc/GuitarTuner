@@ -286,4 +286,6 @@
     <string name="action_record">기록</string>
     <string name="action_measure_again">다시 측정</string>
     <string name="action_check_intonation">인토네이션 확인</string>
+    <string name="setting_sound_cues">소리 신호</string>
+    <string name="setting_sound_cues_helper">줄이 낮으면 낮은 삐 소리 한 번, 높으면 높은 삐 소리 한 번, 맞으면 두 번 울립니다. 신호음이나 음성 안내가 나오는 동안에는 듣지 않습니다.</string>
 </resources>

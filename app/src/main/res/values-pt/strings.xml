@@ -286,4 +286,6 @@
     <string name="action_record">Gravar</string>
     <string name="action_measure_again">Medir de novo</string>
     <string name="action_check_intonation">Verificar a oitava</string>
+    <string name="setting_sound_cues">Sinais sonoros</string>
+    <string name="setting_sound_cues_helper">Um bipe grave quando a corda está baixa, um agudo quando está alta e dois quando está afinada. O afinador para de ouvir enquanto toca um bipe ou a voz.</string>
 </resources>

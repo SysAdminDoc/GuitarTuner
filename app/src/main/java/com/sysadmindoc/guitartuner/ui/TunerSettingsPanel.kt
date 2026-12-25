@@ -41,6 +41,7 @@ internal fun TunerSettingsPanel(
     onAccidentalsSelected: (com.sysadmindoc.guitartuner.settings.Accidentals) -> Unit = {},
     onShowOverLockScreenChanged: (Boolean) -> Unit = {},
     onCheckIntonation: () -> Unit = {},
+    onSoundCuesChanged: (Boolean) -> Unit = {},
     onMeterStyleSelected: (MeterStyle) -> Unit,
     onMeasureA4: () -> Unit,
     onA4CalibrationChanged: (Double) -> Unit,
@@ -96,6 +97,7 @@ internal fun TunerSettingsPanel(
             onAccidentalsSelected = onAccidentalsSelected,
             onMeterStyleSelected = onMeterStyleSelected,
             onShowOverLockScreenChanged = onShowOverLockScreenChanged,
+            onSoundCuesChanged = onSoundCuesChanged,
         )
         PrecisionSection(
             preferences = preferences,

@@ -57,6 +57,7 @@ class TunerPreferencesRepository(
                 accidentals = Accidentals.entries.firstOrNull { it.name == storedPreferences[AccidentalsKey] }
                     ?: Accidentals.Sharps,
                 showOverLockScreen = storedPreferences[ShowOverLockScreenKey] ?: false,
+                soundCues = storedPreferences[SoundCuesKey] ?: false,
             )
         }
 
@@ -148,6 +149,12 @@ class TunerPreferencesRepository(
         }
     }
 
+    suspend fun setSoundCues(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[SoundCuesKey] = enabled
+        }
+    }
+
     suspend fun setShowOverLockScreen(enabled: Boolean) {
         dataStore.edit { preferences ->
             preferences[ShowOverLockScreenKey] = enabled
@@ -216,6 +223,7 @@ class TunerPreferencesRepository(
         val NoteNamingKey = stringPreferencesKey("note_naming")
         val AccidentalsKey = stringPreferencesKey("accidentals")
         val ShowOverLockScreenKey = booleanPreferencesKey("show_over_lock_screen")
+        val SoundCuesKey = booleanPreferencesKey("sound_cues")
         val CapoFretKey = intPreferencesKey("capo_fret")
         const val MaxCapoFret = 12
     }

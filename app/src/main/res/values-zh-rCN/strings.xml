@@ -286,4 +286,6 @@
     <string name="action_record">记录</string>
     <string name="action_measure_again">重新测量</string>
     <string name="action_check_intonation">检查音准</string>
+    <string name="setting_sound_cues">提示音</string>
+    <string name="setting_sound_cues_helper">弦偏低时响一声低音，偏高时响一声高音，调准时响两声。播放提示音或语音时调音器暂停聆听。</string>
 </resources>

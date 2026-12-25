@@ -286,4 +286,6 @@
     <string name="action_record">記録</string>
     <string name="action_measure_again">もう一度測る</string>
     <string name="action_check_intonation">オクターブ調整をチェック</string>
+    <string name="setting_sound_cues">効果音で知らせる</string>
+    <string name="setting_sound_cues_helper">弦が低いと低いビープ1回、高いと高いビープ1回、合っているとビープ2回。ビープや音声案内の再生中は聞き取りを止めます。</string>
 </resources>

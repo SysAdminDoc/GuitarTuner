@@ -30,13 +30,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P3
 
-- [ ] (P3) Sound cues for tuning without the screen, and speech that stays out of the microphone
-  Why: spoken feedback plays while the microphone is open. Tuners built for blind players use short tones for flat, sharp and in tune, and pause detection while speech plays.
-  Evidence: `audio/SpokenFeedbackController.kt`, https://github.com/mmfarahmand/minituner, https://github.com/mmfarahmand/minituner/blob/HEAD/docs/accessibility.md, https://www.applevis.com/forum/app-development-programming/victoria-free-accessible-web-based-guitar-tuner, https://www.applevis.com/apps/ios/music/talking-tuner
-  Touches: `audio/SpokenFeedbackController.kt`, `audio/TonePlayer.kt`, `audio/AudioCaptureController.kt`, `settings/TunerSettings.kt`, strings in 8 locales.
-  Acceptance: an optional Sound cues setting plays one low tone for flat, one high tone for sharp and two for in tune. Readings taken while a cue or speech is playing, and for 400 ms after, are dropped.
-  Complexity: M
-
 - [ ] (P3) Strobe turned by measured phase
   Why: the strobe's speed comes from the detected cents, so the stripes carry the detector's noise. A strobe turned by the signal's phase stands still when the string is in tune.
   Evidence: `ui/TunerMeterPanel.kt:295`, `pitch/PhaseRefiner.kt`, https://github.com/dsego/strobe-tuner, https://en.wikipedia.org/w/index.php?title=Electronic_tuner&action=raw

@@ -36,6 +36,8 @@
 - When three different strings in a row read the same whole number of semitones off, the guidance line now says the whole guitar is that many semitones low or high, instead of telling you to fix each string.
 - New 12-string standard preset. Guided mode walks it course by course, low string before its octave, and Auto mode reads the octave strings as themselves (the octave G no longer passes for high E).
 - New intonation check (Check intonation, under Tuning). For each string you record the 12th-fret harmonic and then the fretted 12th, and it shows how many cents apart they are and whether to move the saddle toward or away from the neck.
+- New Sound cues setting for tuning without looking: one low beep for flat, one high beep for sharp, two beeps for in tune.
+- The tuner no longer hears its own voice. Readings are dropped while spoken feedback or a sound cue plays and for 400 ms after.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

@@ -86,6 +86,10 @@ class TunerStateHolder(
         scope.launch { preferencesRepository.setAccidentals(accidentals) }
     }
 
+    fun setSoundCues(enabled: Boolean) {
+        scope.launch { preferencesRepository.setSoundCues(enabled) }
+    }
+
     fun setShowOverLockScreen(enabled: Boolean) {
         scope.launch { preferencesRepository.setShowOverLockScreen(enabled) }
     }

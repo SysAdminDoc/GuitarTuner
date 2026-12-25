@@ -286,4 +286,6 @@
     <string name="action_record">Aufnehmen</string>
     <string name="action_measure_again">Erneut messen</string>
     <string name="action_check_intonation">Bundreinheit prüfen</string>
+    <string name="setting_sound_cues">Tonsignale</string>
+    <string name="setting_sound_cues_helper">Ein tiefer Piepton, wenn die Saite zu tief ist, ein hoher, wenn sie zu hoch ist, zwei, wenn sie stimmt. Während ein Ton oder die Sprachausgabe läuft, hört der Stimmer nicht zu.</string>
 </resources>

@@ -286,4 +286,6 @@
     <string name="action_record">Record</string>
     <string name="action_measure_again">Measure again</string>
     <string name="action_check_intonation">Check intonation</string>
+    <string name="setting_sound_cues">Sound cues</string>
+    <string name="setting_sound_cues_helper">One low beep when the string is flat, one high beep when it\'s sharp, two beeps when it\'s in tune. The tuner stops listening while a beep or spoken feedback plays.</string>
 </resources>

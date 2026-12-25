@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -18,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -27,6 +29,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sysadmindoc.guitartuner.audio.SoundCue
+import com.sysadmindoc.guitartuner.audio.soundCueFor
 import com.sysadmindoc.guitartuner.settings.Accidentals
 import com.sysadmindoc.guitartuner.settings.StoredTunerPreferences
 import com.sysadmindoc.guitartuner.tuning.GuitarTunings
@@ -70,6 +74,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
     val stateHolder = vm.stateHolder
     val tonePlayer = vm.tonePlayer
     val spokenFeedback = vm.spokenFeedback
+    val cuePlayer = vm.cuePlayer
 
     var showPrivacy by rememberSaveable { mutableStateOf(false) }
     var showIntonation by rememberSaveable { mutableStateOf(false) }
@@ -172,6 +177,22 @@ private fun TunerRoute(quickTune: Boolean = false) {
             else -> return@LaunchedEffect
         }
         spokenFeedback.speak(text)
+    }
+
+    var lastCue by remember { mutableStateOf<SoundCue?>(null) }
+    var lastCueAtMillis by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(state.measurement, preferences.soundCues, state.isListening) {
+        if (!preferences.soundCues || !state.isListening) {
+            lastCue = null
+            return@LaunchedEffect
+        }
+        val cue = soundCueFor(state.measurement.status) ?: return@LaunchedEffect
+        val now = SystemClock.uptimeMillis()
+        if (cue == lastCue && now - lastCueAtMillis < SameCueIntervalMillis) return@LaunchedEffect
+        lastCue = cue
+        lastCueAtMillis = now
+        controller.readingHold.pause()
+        cuePlayer.playCue(cue) { controller.readingHold.resume() }
     }
 
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -341,6 +362,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
                 onAccidentalsSelected = { spelling -> stateHolder.setAccidentals(spelling) },
                 onShowOverLockScreenChanged = { enabled -> stateHolder.setShowOverLockScreen(enabled) },
                 onCheckIntonation = { showIntonation = true },
+                onSoundCuesChanged = { enabled -> stateHolder.setSoundCues(enabled) },
                 onMeterStyleSelected = { style -> stateHolder.setMeterStyle(style) },
                 onMeasureA4 = {
                     val measured = TunerStateHolder.measureA4FromLive(
@@ -430,3 +452,6 @@ internal fun Activity.showOverLockScreen(enabled: Boolean) {
 
 /** An octave and a little more: the high E's 12th fret is 659 Hz. */
 private const val IntonationRangeFactor = 2.2
+
+/** The same cue repeats at most this often while the string stays where it is. */
+private const val SameCueIntervalMillis = 1_500L
