@@ -1,35 +1,48 @@
 package com.sysadmindoc.guitartuner.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -47,11 +60,131 @@ import com.sysadmindoc.guitartuner.tuning.StringRegister
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 import com.sysadmindoc.guitartuner.tuning.guidedOrder
+import com.sysadmindoc.guitartuner.ui.theme.tabularNumbers
 
+/** Panels, buttons and option tiles. */
 internal val PanelShape = RoundedCornerShape(8.dp)
+
+/** Small labels such as the Auto mode string chips. */
+internal val ChipShape = RoundedCornerShape(6.dp)
 internal val CompactButtonPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
 internal val MinTouchTarget = 48.dp
 internal val PanelBorderWidth = 1.dp
+internal val SelectedBorderWidth = 2.dp
+
+/** Color changes on taps and selections, quick enough to feel immediate. */
+internal const val StateChangeMillis = 160
+
+/** Icons drop out of buttons past this text scale so the label keeps the room it needs. */
+private const val ButtonIconMaxFontScale = 1.3f
+
+/** The one filled button on a screen: the action the screen exists for. */
+@Composable
+internal fun PrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null,
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.defaultMinSize(minHeight = MinTouchTarget),
+        enabled = enabled,
+        shape = PanelShape,
+        contentPadding = CompactButtonPadding,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+        ),
+    ) {
+        ButtonLabel(text, icon)
+    }
+}
+
+/**
+ * Every other button. The outline uses the theme's `outline` color, which clears 3:1 against the
+ * background in both themes. [destructive] turns it red for actions that remove something.
+ */
+@Composable
+internal fun SecondaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null,
+    destructive: Boolean = false,
+    contentDescription: String? = null,
+    contentPadding: PaddingValues = CompactButtonPadding,
+) {
+    val accent = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+    val borderColor = when {
+        !enabled -> MaterialTheme.colorScheme.outlineVariant
+        destructive -> MaterialTheme.colorScheme.error
+        else -> MaterialTheme.colorScheme.outline
+    }
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier
+            .defaultMinSize(minHeight = MinTouchTarget)
+            .then(
+                if (contentDescription != null) {
+                    Modifier.semantics { this.contentDescription = contentDescription }
+                } else {
+                    Modifier
+                },
+            ),
+        enabled = enabled,
+        shape = PanelShape,
+        contentPadding = contentPadding,
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = accent),
+        border = BorderStroke(PanelBorderWidth, borderColor),
+    ) {
+        ButtonLabel(text, icon, spokenElsewhere = contentDescription != null)
+    }
+}
+
+@Composable
+private fun RowScope.ButtonLabel(text: String, icon: ImageVector?, spokenElsewhere: Boolean = false) {
+    if (icon != null && LocalDensity.current.fontScale <= ButtonIconMaxFontScale) {
+        Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+    }
+    Text(
+        text = text,
+        modifier = if (spokenElsewhere) Modifier.clearAndSetSemantics {} else Modifier,
+        textAlign = TextAlign.Center,
+        maxLines = 2,
+    )
+}
+
+/** The title row of a full-page screen, with a back arrow that does what the system back does. */
+@Composable
+internal fun ScreenHeader(
+    title: String,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = onBack, modifier = Modifier.size(MinTouchTarget)) {
+            Icon(
+                imageVector = TunerIcons.Back,
+                contentDescription = stringResource(R.string.action_back),
+            )
+        }
+        Text(
+            text = title,
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium,
+        )
+    }
+}
 
 @Composable
 internal fun SettingsSection(
@@ -68,22 +201,67 @@ internal fun SettingsSection(
         border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 15.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = title,
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text = helper,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            content()
+        }
+    }
+}
+
+/** A label over a row of option tiles, so every choice says what it controls. */
+@Composable
+internal fun OptionGroup(
+    label: String,
+    modifier: Modifier = Modifier,
+    helper: String? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            content = content,
+        )
+        if (helper != null) {
             Text(
                 text = helper,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            content()
         }
     }
+}
+
+/** A short explanation under a control, such as why a button is turned off. */
+@Composable
+internal fun HelperText(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable
@@ -110,7 +288,7 @@ internal fun ToggleSettingRow(
             .semantics {
                 stateDescription = checkedState
             },
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(
@@ -127,12 +305,11 @@ internal fun ToggleSettingRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // The row reads the label and state already, so the box itself stays silent.
         Checkbox(
             checked = checked,
             onCheckedChange = null,
-            modifier = Modifier.semantics {
-                contentDescription = label
-            },
+            modifier = Modifier.clearAndSetSemantics {},
         )
     }
 }
@@ -147,44 +324,83 @@ internal fun NumericSettingRow(
     canIncrease: Boolean,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
+    helper: String? = null,
 ) {
-    Row(
+    val decreaseDescription = stringResource(R.string.a11y_decrease, label)
+    val increaseDescription = stringResource(R.string.a11y_increase, label)
+    // The helper runs full width under the row, so the label column isn't squeezed into a
+    // tall stack beside the stepper, and every stepper lines up in the same column.
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(
-            text = label,
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        OutlinedButton(
-            onClick = onDecrease,
-            enabled = canDecrease,
-            shape = PanelShape,
-            contentPadding = CompactButtonPadding,
-            modifier = Modifier.defaultMinSize(minWidth = MinTouchTarget, minHeight = MinTouchTarget),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(decreaseLabel)
+            Text(
+                text = label,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                StepButton(
+                    text = decreaseLabel,
+                    description = decreaseDescription,
+                    enabled = canDecrease,
+                    onClick = onDecrease,
+                )
+                Text(
+                    text = value,
+                    modifier = Modifier
+                        .widthIn(min = StepperValueWidth)
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                    style = MaterialTheme.typography.bodyLarge.tabularNumbers,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                )
+                StepButton(
+                    text = increaseLabel,
+                    description = increaseDescription,
+                    enabled = canIncrease,
+                    onClick = onIncrease,
+                )
+            }
         }
-        Text(
-            text = value,
-            modifier = Modifier.widthIn(min = 72.dp),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
-        )
-        OutlinedButton(
-            onClick = onIncrease,
-            enabled = canIncrease,
-            shape = PanelShape,
-            contentPadding = CompactButtonPadding,
-            modifier = Modifier.defaultMinSize(minWidth = MinTouchTarget, minHeight = MinTouchTarget),
-        ) {
-            Text(increaseLabel)
+        if (helper != null) {
+            HelperText(helper)
         }
     }
 }
 
+private val StepButtonWidth = MinTouchTarget
+private val StepperValueWidth = 88.dp
+
+@Composable
+private fun StepButton(
+    text: String,
+    description: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    SecondaryButton(
+        text = text,
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.defaultMinSize(minWidth = StepButtonWidth),
+        contentDescription = description,
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+    )
+}
+
+/**
+ * One choice in a group. Selected tiles fill with the accent, take a heavier border and bolder
+ * text, so the choice reads without relying on color alone.
+ */
 @Composable
 internal fun SelectableOptionButton(
     label: String,
@@ -198,36 +414,46 @@ internal fun SelectableOptionButton(
     } else {
         stringResource(R.string.state_not_selected)
     }
-    val semanticsModifier = modifier.semantics {
-        this.selected = selected
-        stateDescription = selectedState
-    }
-    if (selected) {
-        Button(
-            onClick = onClick,
-            modifier = semanticsModifier.defaultMinSize(minHeight = MinTouchTarget),
-            shape = PanelShape,
-            contentPadding = contentPadding,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            ),
-            border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.primary),
+    val colors = MaterialTheme.colorScheme
+    val containerColor by animateColorAsState(
+        targetValue = if (selected) colors.primaryContainer else colors.surfaceVariant,
+        animationSpec = tween(StateChangeMillis),
+        label = "optionContainer",
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) colors.onPrimaryContainer else colors.onSurface,
+        animationSpec = tween(StateChangeMillis),
+        label = "optionContent",
+    )
+    val borderColor by animateColorAsState(
+        targetValue = if (selected) colors.primary else colors.outlineVariant,
+        animationSpec = tween(StateChangeMillis),
+        label = "optionBorder",
+    )
+    Surface(
+        onClick = onClick,
+        modifier = modifier
+            .defaultMinSize(minHeight = MinTouchTarget)
+            .semantics {
+                this.selected = selected
+                stateDescription = selectedState
+            },
+        shape = PanelShape,
+        color = containerColor,
+        contentColor = contentColor,
+        border = BorderStroke(if (selected) SelectedBorderWidth else PanelBorderWidth, borderColor),
+    ) {
+        Box(
+            modifier = Modifier.padding(contentPadding),
+            contentAlignment = Alignment.Center,
         ) {
-            Text(label, maxLines = 2, textAlign = TextAlign.Center)
-        }
-    } else {
-        OutlinedButton(
-            onClick = onClick,
-            modifier = semanticsModifier.defaultMinSize(minHeight = MinTouchTarget),
-            shape = PanelShape,
-            contentPadding = contentPadding,
-            colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = MaterialTheme.colorScheme.onSurface,
-            ),
-            border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
-        ) {
-            Text(label, maxLines = 2, textAlign = TextAlign.Center)
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
@@ -239,13 +465,8 @@ internal fun TuningChoiceButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val label = if (tuning.isBuiltIn) {
-        tuning.localizedName()
-    } else {
-        stringResource(R.string.tuning_custom_suffix, tuning.name)
-    }
     SelectableOptionButton(
-        label = label,
+        label = tuning.localizedName(),
         selected = selected,
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
@@ -347,7 +568,9 @@ internal fun TuningChoiceGrid(
     for ((titleRes, group) in groups.filter { it.second.isNotEmpty() }) {
         Text(
             text = stringResource(titleRes),
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .semantics { heading() },
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -430,8 +653,10 @@ internal fun AutoTunedStrings(
     tunedStrings: Set<Int>,
     noteNaming: NoteNaming,
     modifier: Modifier = Modifier,
+    heardString: Int? = null,
 ) {
-    val resources = LocalContext.current.resources
+    val resources = LocalResources.current
+    val colors = MaterialTheme.colorScheme
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
@@ -439,30 +664,56 @@ internal fun AutoTunedStrings(
     ) {
         strings.guidedOrder().forEach { string ->
             val tuned = string.stringNumber in tunedStrings
-            @Suppress("LocalContextGetResourceValueCall")
             val description = autoStringDescription(string, tuned, noteNaming) { id, args ->
                 resources.getString(id, *args)
             }
+            // The string being heard right now stands out with a heavier outline, so the player
+            // can see which string the tuner locked onto before it's in tune.
+            val heard = string.stringNumber == heardString
+            val containerColor by animateColorAsState(
+                targetValue = if (tuned) colors.primaryContainer else colors.surfaceVariant,
+                animationSpec = tween(StateChangeMillis),
+                label = "chipContainer",
+            )
+            val borderColor by animateColorAsState(
+                targetValue = when {
+                    tuned -> colors.primary
+                    heard -> colors.onSurface
+                    else -> colors.outlineVariant
+                },
+                animationSpec = tween(StateChangeMillis),
+                label = "chipBorder",
+            )
             Surface(
                 modifier = Modifier.clearAndSetSemantics { contentDescription = description },
-                shape = RoundedCornerShape(50),
-                color = if (tuned) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceVariant
+                shape = ChipShape,
+                color = containerColor,
+                contentColor = when {
+                    tuned -> colors.onPrimaryContainer
+                    heard -> colors.onSurface
+                    else -> colors.onSurfaceVariant
                 },
-                contentColor = if (tuned) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
+                border = BorderStroke(if (heard) SelectedBorderWidth else PanelBorderWidth, borderColor),
             ) {
-                Text(
-                    text = if (tuned) "✓ ${string.pitchLabel(noteNaming)}" else string.pitchLabel(noteNaming),
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = if (tuned) FontWeight.SemiBold else FontWeight.Normal,
-                )
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (tuned) {
+                        Icon(
+                            imageVector = TunerIcons.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp),
+                            tint = colors.primary,
+                        )
+                    }
+                    Text(
+                        text = string.pitchLabel(noteNaming),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = if (tuned || heard) FontWeight.Bold else FontWeight.Medium,
+                    )
+                }
             }
         }
     }

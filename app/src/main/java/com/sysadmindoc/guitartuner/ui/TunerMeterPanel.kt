@@ -1,5 +1,10 @@
 package com.sysadmindoc.guitartuner.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +32,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -67,6 +74,8 @@ internal fun TunerMeterPanel(
     noteNaming: NoteNaming,
     meterStyle: MeterStyle = MeterStyle.Normal,
     tunedStrings: Set<Int> = emptySet(),
+    centsTolerance: Double = DefaultZoneCents,
+    onShowPrivacy: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val guidedTarget = if (tuningMode == TuningMode.Guided) {
@@ -110,13 +119,14 @@ internal fun TunerMeterPanel(
                     tunedStrings = tunedStrings,
                     noteNaming = noteNaming,
                     modifier = Modifier.fillMaxWidth(),
+                    heardString = state.measurement.target?.stringNumber,
                 )
             }
             when (meterStyle) {
-                MeterStyle.Normal -> CentsMeter(state, noteNaming)
+                MeterStyle.Normal -> CentsMeter(state, noteNaming, centsTolerance)
                 MeterStyle.Strobe -> StrobeMeter(state, noteNaming)
             }
-            PitchHistoryTimeline(state)
+            PitchHistoryTimeline(state, centsTolerance)
             FrequencyReadout(
                 state = state,
                 hasAudioPermission = hasAudioPermission,
@@ -126,7 +136,7 @@ internal fun TunerMeterPanel(
                 noteNaming = noteNaming,
                 wholeShiftSemitones = wholeShift,
             )
-            TrustSignal()
+            TrustSignal(onClick = onShowPrivacy)
         }
     }
 }
@@ -150,11 +160,20 @@ private fun TargetString(
         Text(
             text = tuningMode.label(),
             modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
             maxLines = 1,
+        )
+        // The placeholder dims so a heard note is the only bright thing in the panel.
+        val noteColor by animateColorAsState(
+            targetValue = if (displayPitch == null) {
+                MaterialTheme.colorScheme.outline
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+            animationSpec = tween(StateChangeMillis),
+            label = "noteColor",
         )
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val density = LocalDensity.current
@@ -164,6 +183,7 @@ private fun TargetString(
                 text = displayPitch ?: stringResource(R.string.target_auto_detect_short),
                 modifier = Modifier.fillMaxWidth(),
                 style = MaterialTheme.typography.displayLarge,
+                color = noteColor,
                 fontWeight = FontWeight.Bold,
                 fontSize = noteFontSize,
                 lineHeight = noteFontSize * 1.05f,
@@ -202,11 +222,10 @@ private fun TargetString(
 }
 
 @Composable
-private fun CentsMeter(state: TunerSessionState, noteNaming: NoteNaming) {
+private fun CentsMeter(state: TunerSessionState, noteNaming: NoteNaming, centsTolerance: Double) {
     val cents = state.measurement.cents
     val boundedCents = (cents ?: 0.0).coerceIn(-50.0, 50.0)
-    val resources = androidx.compose.ui.platform.LocalContext.current.resources
-    @Suppress("LocalContextGetResourceValueCall")
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val accessibility = tuningMeterAccessibility(
         measurement = state.measurement,
         getString = { resId, args ->
@@ -214,11 +233,33 @@ private fun CentsMeter(state: TunerSessionState, noteNaming: NoteNaming) {
         },
         noteNaming = noteNaming,
     )
+    val inTune = state.measurement.status == TuningStatus.InTune
     val trackColor = MaterialTheme.colorScheme.outlineVariant
     val centerColor = MaterialTheme.colorScheme.primary
-    val flatColor = MaterialTheme.colorScheme.primary
-    val sharpColor = MaterialTheme.colorScheme.tertiary
-    val markerColor = statusColor(state.measurement.status)
+    val tickColor = MaterialTheme.colorScheme.onSurfaceVariant
+    // The needle glides between readings instead of jumping 23 times a second, and fades out
+    // when there's nothing to point at so it never rests on "in tune" by accident.
+    val markerFraction by animateFloatAsState(
+        targetValue = (boundedCents / 50.0).toFloat(),
+        animationSpec = spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow),
+        label = "meterNeedle",
+    )
+    val markerAlpha by animateFloatAsState(
+        targetValue = if (cents == null) 0f else 1f,
+        animationSpec = tween(StateChangeMillis),
+        label = "meterNeedleAlpha",
+    )
+    val markerColor by animateColorAsState(
+        targetValue = statusColor(state.measurement.status),
+        animationSpec = tween(StateChangeMillis),
+        label = "meterNeedleColor",
+    )
+    val zoneAlpha by animateFloatAsState(
+        targetValue = if (inTune) 0.30f else 0.12f,
+        animationSpec = tween(StateChangeMillis),
+        label = "meterZone",
+    )
+    val zoneHalfFraction = (centsTolerance.coerceIn(1.0, 50.0) / 50.0).toFloat()
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -241,6 +282,15 @@ private fun CentsMeter(state: TunerSessionState, noteNaming: NoteNaming) {
                 val left = 16.dp.toPx()
                 val right = size.width - 16.dp.toPx()
                 val centerX = size.width / 2f
+                val halfWidth = (right - left) / 2f
+                // The in-tune zone is as wide as the cents tolerance, so you can see the target.
+                val zoneHalf = zoneHalfFraction * halfWidth
+                drawRoundRect(
+                    color = centerColor.copy(alpha = zoneAlpha),
+                    topLeft = Offset(centerX - zoneHalf, y - 34.dp.toPx()),
+                    size = Size(zoneHalf * 2f, 68.dp.toPx()),
+                    cornerRadius = CornerRadius(4.dp.toPx()),
+                )
                 drawLine(
                     color = trackColor,
                     start = Offset(left, y),
@@ -249,17 +299,13 @@ private fun CentsMeter(state: TunerSessionState, noteNaming: NoteNaming) {
                     cap = StrokeCap.Round,
                 )
                 for (tick in -50..50 step 5) {
+                    if (tick == 0) continue
                     val fraction = (tick + 50) / 100f
                     val x = left + fraction * (right - left)
                     val isMajor = tick % 10 == 0
-                    val tickHeight = if (isMajor) 28.dp.toPx() else 18.dp.toPx()
-                    val tickColor = when {
-                        tick < 0 -> flatColor
-                        tick > 0 -> sharpColor
-                        else -> centerColor
-                    }
+                    val tickHeight = if (isMajor) 26.dp.toPx() else 14.dp.toPx()
                     drawLine(
-                        color = tickColor.copy(alpha = if (isMajor) 0.9f else 0.56f),
+                        color = tickColor.copy(alpha = if (isMajor) 0.6f else 0.32f),
                         start = Offset(x, y - tickHeight / 2f),
                         end = Offset(x, y + tickHeight / 2f),
                         strokeWidth = if (isMajor) 2.dp.toPx() else 1.5.dp.toPx(),
@@ -273,37 +319,49 @@ private fun CentsMeter(state: TunerSessionState, noteNaming: NoteNaming) {
                     strokeWidth = 2.dp.toPx(),
                     cap = StrokeCap.Round,
                 )
-                val markerX = centerX + (boundedCents / 50.0).toFloat() * ((right - left) / 2f)
-                drawLine(
-                    color = markerColor,
-                    start = Offset(markerX, y - 31.dp.toPx()),
-                    end = Offset(markerX, y + 31.dp.toPx()),
-                    strokeWidth = 7.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
+                if (markerAlpha > 0f) {
+                    val markerX = centerX + markerFraction * halfWidth
+                    drawLine(
+                        color = markerColor.copy(alpha = markerColor.alpha * markerAlpha),
+                        start = Offset(markerX, y - 31.dp.toPx()),
+                        end = Offset(markerX, y + 31.dp.toPx()),
+                        strokeWidth = 7.dp.toPx(),
+                        cap = StrokeCap.Round,
+                    )
+                }
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = stringResource(R.string.meter_flat),
-                style = MaterialTheme.typography.labelMedium,
-                color = flatColor,
-            )
-            Text(
-                text = stringResource(R.string.meter_in_tune),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = stringResource(R.string.meter_sharp),
-                style = MaterialTheme.typography.labelMedium,
-                color = sharpColor,
-            )
-        }
+        MeterScaleLabels()
+    }
+}
+
+/** Flat and sharp stay neutral, so green on the meter only ever means in tune. */
+@Composable
+private fun MeterScaleLabels() {
+    // Three equal cells keep "In tune" under the center line whatever the side labels' widths.
+    Row(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(R.string.meter_flat),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Start,
+        )
+        Text(
+            text = stringResource(R.string.meter_in_tune),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = stringResource(R.string.meter_sharp),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.End,
+        )
     }
 }
 
@@ -317,8 +375,11 @@ private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
     // 23 frames a second the capture gives still move smoothly.
     val measuredTurns = rememberUpdatedState(state.strobeTurns)
     val shownTurns = remember { mutableDoubleStateOf(state.strobeTurns) }
-    val bandColor = statusColor(state.measurement.status)
-    val inTuneColor = MaterialTheme.colorScheme.primary
+    val bandColor by animateColorAsState(
+        targetValue = statusColor(state.measurement.status),
+        animationSpec = tween(StateChangeMillis),
+        label = "strobeBands",
+    )
 
     LaunchedEffect(hasDetection) {
         if (!hasDetection) return@LaunchedEffect
@@ -329,8 +390,7 @@ private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
         }
     }
 
-    val resources = androidx.compose.ui.platform.LocalContext.current.resources
-    @Suppress("LocalContextGetResourceValueCall")
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val accessibility = tuningMeterAccessibility(
         measurement = state.measurement,
         getString = { resId, args ->
@@ -368,39 +428,19 @@ private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
                     drawRect(
                         color = bandColor.copy(alpha = brightness * 0.7f),
                         topLeft = Offset(x, 0f),
-                        size = androidx.compose.ui.geometry.Size(bandWidth / 2f, size.height),
+                        size = Size(bandWidth / 2f, size.height),
                     )
                 }
             }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = stringResource(R.string.meter_flat),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Text(
-                text = stringResource(R.string.meter_in_tune),
-                style = MaterialTheme.typography.labelMedium,
-                color = inTuneColor,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = stringResource(R.string.meter_sharp),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.tertiary,
-            )
-        }
+        MeterScaleLabels()
     }
 }
 
 private const val StrobeEasing = 0.35
 
 @Composable
-private fun PitchHistoryTimeline(state: TunerSessionState) {
+private fun PitchHistoryTimeline(state: TunerSessionState, centsTolerance: Double) {
     val buffer = remember { FloatArray(HistoryMaxSamples) }
     val head = remember { mutableIntStateOf(0) }
     val count = remember { mutableIntStateOf(0) }
@@ -433,6 +473,8 @@ private fun PitchHistoryTimeline(state: TunerSessionState) {
 
     val lineColor = MaterialTheme.colorScheme.primary
     val zeroColor = MaterialTheme.colorScheme.outlineVariant
+    val zoneColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
+    val zoneFraction = (centsTolerance.coerceIn(1.0, 50.0) / 50.0).toFloat()
 
     val lastIndex = (head.intValue + count.intValue - 1) % HistoryMaxSamples
     val lastCents = buffer[lastIndex]
@@ -464,6 +506,12 @@ private fun PitchHistoryTimeline(state: TunerSessionState) {
         val width = right - left
         val height = bottom - top
 
+        val zoneHalf = zoneFraction * (height / 2f)
+        drawRect(
+            color = zoneColor,
+            topLeft = Offset(left, centerY - zoneHalf),
+            size = Size(width, zoneHalf * 2f),
+        )
         drawLine(
             color = zeroColor,
             start = Offset(left, centerY),
@@ -487,6 +535,9 @@ private fun PitchHistoryTimeline(state: TunerSessionState) {
 }
 
 private const val HistoryMaxSamples = 120
+
+/** The in-tune zone's half width when no tolerance is passed in, the app's default. */
+private const val DefaultZoneCents = 5.0
 
 /** Which string a reading belongs to and how many cents it sits from that string's target. */
 private fun shiftReading(measurement: TuningMeasurement, guidedTarget: GuitarString?): Pair<Int, Double>? {

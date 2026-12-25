@@ -5,14 +5,18 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color as AndroidColor
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -24,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -44,8 +49,10 @@ import com.sysadmindoc.guitartuner.ui.TuningEditorScreen
 import com.sysadmindoc.guitartuner.ui.TunerStateHolder
 import com.sysadmindoc.guitartuner.ui.TunerViewModel
 import com.sysadmindoc.guitartuner.ui.TuningFileMessage
+import com.sysadmindoc.guitartuner.ui.formatA4Hz
 import com.sysadmindoc.guitartuner.ui.pitchLabel
 import com.sysadmindoc.guitartuner.ui.theme.GuitarTunerTheme
+import com.sysadmindoc.guitartuner.ui.theme.isDark
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -69,6 +76,8 @@ class MainActivity : ComponentActivity() {
 private fun TunerRoute(quickTune: Boolean = false) {
     val vm: TunerViewModel = viewModel()
     val context = androidx.compose.ui.platform.LocalContext.current
+    // Follows language changes, unlike context.resources.
+    val appResources = androidx.compose.ui.platform.LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val controller = vm.controller
     val stateHolder = vm.stateHolder
@@ -157,8 +166,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
         controller.setNoiseGateRms(preferences.noiseGateRms)
     }
 
-    val ttsResources = context.resources
-    @Suppress("LocalContextGetResourceValueCall")
+    val ttsResources = appResources
     LaunchedEffect(state.measurement, preferences.spokenFeedback, preferences.noteNaming, state.isListening) {
         if (!preferences.spokenFeedback || !state.isListening) {
             spokenFeedback.stop()
@@ -287,6 +295,29 @@ private fun TunerRoute(quickTune: Boolean = false) {
         }
     }
 
+    // Status and navigation bar icons follow the app's own theme, not the phone's, so they stay
+    // readable when someone picks Light on a dark phone or the other way round.
+    val darkTheme = preferences.themeMode.isDark()
+    DisposableEffect(darkTheme, activity) {
+        val bars = if (darkTheme) {
+            SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+        }
+        activity?.enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+        onDispose {}
+    }
+
+    val requestMicrophone: () -> Unit = {
+        when (TunerStateHolder.determinePrimaryAction(hasAudioPermission, permanentlyDenied, false)) {
+            PrimaryAction.OpenSettings -> context.openAppSettings()
+            PrimaryAction.RequestPermission -> permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            PrimaryAction.Stop,
+            PrimaryAction.Start,
+            -> controller.start()
+        }
+    }
+
     GuitarTunerTheme(themeMode = preferences.themeMode) {
         if (showPrivacy) {
             PrivacyScreen(onBack = { showPrivacy = false })
@@ -299,8 +330,10 @@ private fun TunerRoute(quickTune: Boolean = false) {
                 strings = activeTuning.strings,
                 noteNaming = preferences.noteNaming,
                 onBack = { showIntonation = false },
+                onTurnOnMic = requestMicrophone,
             )
         } else if (showCreateEditor || editingTuning != null) {
+            val deletedMessage = editingTuning?.let { stringResource(R.string.tuning_deleted, it.name) }
             TuningEditorScreen(
                 existingTuning = editingTuning,
                 onSave = { tuning ->
@@ -312,6 +345,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
                     stateHolder.deleteTuning(id)
                     if (vm.selectedTuningId == id) vm.selectedTuningId = null
                     editingTuning = null
+                    if (deletedMessage != null) Toast.makeText(context, deletedMessage, Toast.LENGTH_SHORT).show()
                 } else null,
                 onBack = {
                     editingTuning = null
@@ -332,13 +366,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
                     when (TunerStateHolder.determinePrimaryAction(
                         hasAudioPermission, permanentlyDenied, state.isListening,
                     )) {
-                        PrimaryAction.OpenSettings -> {
-                            val intent = Intent(
-                                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                Uri.fromParts("package", context.packageName, null),
-                            )
-                            context.startActivity(intent)
-                        }
+                        PrimaryAction.OpenSettings -> context.openAppSettings()
                         PrimaryAction.RequestPermission ->
                             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                         PrimaryAction.Stop -> controller.stop()
@@ -368,7 +396,14 @@ private fun TunerRoute(quickTune: Boolean = false) {
                     val measured = TunerStateHolder.measureA4FromLive(
                         state.pitchEstimate.frequencyHz, state.pitchEstimate.confidence,
                     )
-                    if (measured != null) stateHolder.setA4Hz(measured)
+                    // A tap that finds no A says so, instead of doing nothing.
+                    val message = if (measured != null) {
+                        stateHolder.setA4Hz(measured)
+                        appResources.getString(R.string.a4_measured, formatA4Hz(measured))
+                    } else {
+                        appResources.getString(R.string.a4_measure_failed)
+                    }
+                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                 },
                 onA4CalibrationChanged = { a4Hz -> stateHolder.setA4Hz(a4Hz) },
                 onCentsToleranceChanged = { cents -> stateHolder.setCentsTolerance(cents) },
@@ -412,6 +447,16 @@ private fun TunerRoute(quickTune: Boolean = false) {
 
 private fun Context.hasAudioPermission(): Boolean =
     checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
+/** Android's page for this app, where a microphone permission that was refused for good can be turned back on. */
+private fun Context.openAppSettings() {
+    startActivity(
+        Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", packageName, null),
+        ),
+    )
+}
 
 private suspend fun Context.readTextFromUri(uri: Uri, maxChars: Int): String = withContext(Dispatchers.IO) {
     contentResolver.openInputStream(uri)?.bufferedReader().use { reader ->

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import android.os.Build
@@ -248,7 +249,6 @@ fun TunerScreen(
                                 permissionPermanentlyDenied = permissionPermanentlyDenied,
                                 onPrimaryAction = onPrimaryAction,
                                 onFullscreen = { fullscreenMode = true },
-                                onShowPrivacy = onShowPrivacy,
                             )
                             TunerMeterPanel(
                                 state = state,
@@ -261,6 +261,8 @@ fun TunerScreen(
                                 noteNaming = preferences.noteNaming,
                                 meterStyle = preferences.meterStyle,
                                 tunedStrings = autoTunedStrings,
+                                centsTolerance = preferences.centsTolerance,
+                                onShowPrivacy = onShowPrivacy,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             if (showSessionSummary) {
@@ -268,6 +270,7 @@ fun TunerScreen(
                                     strings = activeTuning.strings,
                                     results = sessionResults,
                                     noteNaming = preferences.noteNaming,
+                                    centsTolerance = preferences.centsTolerance,
                                     onDismiss = {
                                         showSessionSummary = false
                                         sessionResults = emptyMap()
@@ -335,6 +338,8 @@ fun TunerScreen(
                         noteNaming = preferences.noteNaming,
                         meterStyle = preferences.meterStyle,
                         tunedStrings = autoTunedStrings,
+                        centsTolerance = preferences.centsTolerance,
+                        onShowPrivacy = onShowPrivacy,
                         modifier = Modifier.fillMaxWidth(),
                     )
                     if (showSessionSummary) {
@@ -342,6 +347,7 @@ fun TunerScreen(
                             strings = activeTuning.strings,
                             results = sessionResults,
                             noteNaming = preferences.noteNaming,
+                            centsTolerance = preferences.centsTolerance,
                             onDismiss = {
                                 showSessionSummary = false
                                 sessionResults = emptyMap()
@@ -349,10 +355,6 @@ fun TunerScreen(
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
-                    PrivacyDetailsButton(
-                        onShowPrivacy = onShowPrivacy,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
                     TunerSettingsPanel(
                         activeTuning = activeTuning,
                         tunings = tunings,
@@ -408,7 +410,6 @@ fun TunerScreen(
                     permissionPermanentlyDenied = permissionPermanentlyDenied,
                     onPrimaryAction = onPrimaryAction,
                     onFullscreen = { fullscreenMode = true },
-                    onShowPrivacy = onShowPrivacy,
                 )
             }
         }
@@ -473,26 +474,26 @@ private fun BoxScope.MobileActionDock(
     permissionPermanentlyDenied: Boolean,
     onPrimaryAction: () -> Unit,
     onFullscreen: () -> Unit,
-    onShowPrivacy: () -> Unit,
 ) {
     Surface(
         modifier = Modifier
             .align(Alignment.BottomCenter)
             .fillMaxWidth(),
         color = MaterialTheme.colorScheme.background,
-        tonalElevation = 6.dp,
         shadowElevation = 8.dp,
     ) {
-        TunerActionButtons(
-            state = state,
-            hasAudioPermission = hasAudioPermission,
-            permissionPermanentlyDenied = permissionPermanentlyDenied,
-            onPrimaryAction = onPrimaryAction,
-            onFullscreen = onFullscreen,
-            onShowPrivacy = onShowPrivacy,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
-            showPrivacy = false,
-        )
+        Column {
+            // A shadow doesn't show on AMOLED black, so a hairline marks where the dock starts.
+            HorizontalDivider(thickness = PanelBorderWidth, color = MaterialTheme.colorScheme.outlineVariant)
+            TunerActionButtons(
+                state = state,
+                hasAudioPermission = hasAudioPermission,
+                permissionPermanentlyDenied = permissionPermanentlyDenied,
+                onPrimaryAction = onPrimaryAction,
+                onFullscreen = onFullscreen,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
+            )
+        }
     }
 }
 

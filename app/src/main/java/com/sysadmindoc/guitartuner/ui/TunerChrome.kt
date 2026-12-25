@@ -1,27 +1,24 @@
 package com.sysadmindoc.guitartuner.ui
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
@@ -40,29 +37,30 @@ internal fun TunerHeader(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
             text = stringResource(R.string.app_name),
+            modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.SemiBold,
         )
-        val currentStatus = statusText(state, hasAudioPermission)
+        val dotColor by animateColorAsState(
+            targetValue = statusAccentColor(state, hasAudioPermission),
+            animationSpec = tween(StateChangeMillis),
+            label = "statusDot",
+        )
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // The text beside it says the same thing, so the dot stays out of TalkBack.
             Box(
                 modifier = Modifier
                     .size(8.dp)
-                    .background(
-                        color = statusAccentColor(state, hasAudioPermission),
-                        shape = RoundedCornerShape(2.dp),
-                    )
-                    .semantics { contentDescription = currentStatus },
+                    .background(color = dotColor, shape = RoundedCornerShape(2.dp)),
             )
             Text(
-                text = currentStatus,
+                text = statusText(state, hasAudioPermission),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -87,99 +85,39 @@ internal fun TunerActionButtons(
     permissionPermanentlyDenied: Boolean,
     onPrimaryAction: () -> Unit,
     onFullscreen: () -> Unit,
-    onShowPrivacy: () -> Unit,
     modifier: Modifier = Modifier,
-    showPrivacy: Boolean = true,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = if (showPrivacy) 106.dp else MinTouchTarget),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        if (state.isListening) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Button(
-                    onClick = onPrimaryAction,
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = MinTouchTarget),
-                    shape = PanelShape,
-                    contentPadding = CompactButtonPadding,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary,
-                    ),
-                ) {
-                    Text(
-                        text = primaryActionLabel(state, hasAudioPermission, permissionPermanentlyDenied),
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                    )
-                }
-                OutlinedButton(
-                    onClick = onFullscreen,
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = MinTouchTarget),
-                    shape = PanelShape,
-                    contentPadding = CompactButtonPadding,
-                    border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_fullscreen),
-                        textAlign = TextAlign.Center,
-                        maxLines = 2,
-                    )
-                }
-            }
-        } else {
-            Button(
-                onClick = onPrimaryAction,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .defaultMinSize(minHeight = MinTouchTarget),
-                shape = PanelShape,
-                contentPadding = CompactButtonPadding,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-            ) {
-                Text(
-                    text = primaryActionLabel(state, hasAudioPermission, permissionPermanentlyDenied),
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                )
-            }
-        }
-        if (showPrivacy) {
-            PrivacyDetailsButton(onShowPrivacy = onShowPrivacy)
-        }
+    val primaryLabel = primaryActionLabel(state, hasAudioPermission, permissionPermanentlyDenied)
+    // Opening Android settings gets no mic icon, since the tap leaves the app.
+    val primaryIcon = when {
+        !hasAudioPermission && permissionPermanentlyDenied -> null
+        state.isListening -> TunerIcons.Stop
+        else -> TunerIcons.Mic
     }
-}
-
-@Composable
-internal fun PrivacyDetailsButton(
-    onShowPrivacy: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    OutlinedButton(
-        onClick = onShowPrivacy,
-        modifier = modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = MinTouchTarget),
-        shape = PanelShape,
-        contentPadding = CompactButtonPadding,
-        border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Text(
-            text = stringResource(R.string.action_privacy),
-            textAlign = TextAlign.Center,
-            maxLines = 2,
+    if (state.isListening) {
+        Row(
+            modifier = modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            PrimaryButton(
+                text = primaryLabel,
+                onClick = onPrimaryAction,
+                icon = primaryIcon,
+                modifier = Modifier.weight(1f),
+            )
+            SecondaryButton(
+                text = stringResource(R.string.action_fullscreen),
+                onClick = onFullscreen,
+                icon = TunerIcons.Fullscreen,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    } else {
+        PrimaryButton(
+            text = primaryLabel,
+            onClick = onPrimaryAction,
+            icon = primaryIcon,
+            modifier = modifier.fillMaxWidth(),
         )
     }
 }
@@ -223,11 +161,12 @@ private fun primaryActionLabel(
 @Composable
 private fun statusAccentColor(state: TunerSessionState, hasAudioPermission: Boolean) = when {
     !hasAudioPermission || state.audioError != null || state.micStolen -> MaterialTheme.colorScheme.error
+    !state.isListening -> MaterialTheme.colorScheme.outline
     state.measurement.status == TuningStatus.InTune -> MaterialTheme.colorScheme.primary
     state.measurement.status == TuningStatus.Overshoot -> MaterialTheme.colorScheme.error
     state.measurement.status == TuningStatus.TuneUp ||
         state.measurement.status == TuningStatus.TuneDown ||
         state.measurement.status == TuningStatus.SignalClipping ||
         state.measurement.status == TuningStatus.HighNoise -> MaterialTheme.colorScheme.tertiary
-    else -> MaterialTheme.colorScheme.onSurfaceVariant
+    else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
 }

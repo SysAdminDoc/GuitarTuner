@@ -1,13 +1,19 @@
 package com.sysadmindoc.guitartuner.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,11 +25,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
@@ -39,6 +47,7 @@ import com.sysadmindoc.guitartuner.settings.opposite
 import com.sysadmindoc.guitartuner.tuning.GuitarString
 import com.sysadmindoc.guitartuner.tuning.TuningDirection
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
+import com.sysadmindoc.guitartuner.ui.theme.tabularNumbers
 import java.util.Locale
 import kotlinx.coroutines.delay
 
@@ -83,6 +92,11 @@ internal fun FrequencyReadout(
         searchedLongEnough = true
     }
 
+    val guidanceColor by animateColorAsState(
+        targetValue = statusColor(measurement.status),
+        animationSpec = tween(StateChangeMillis),
+        label = "guidanceColor",
+    )
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -102,7 +116,7 @@ internal fun FrequencyReadout(
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.SemiBold,
-            color = statusColor(measurement.status),
+            color = guidanceColor,
             textAlign = TextAlign.Center,
         )
         ReadoutMetrics(
@@ -156,10 +170,10 @@ private fun ReadoutMetrics(
                 ?: stringResource(R.string.frequency_placeholder),
             modifier = Modifier.weight(1f),
         )
+        // The label already says cents, so the value is the bare number and stays on one line.
         ReadoutMetric(
             label = stringResource(R.string.metric_cents),
-            value = cents?.let { stringResource(R.string.cents_value, formatSignedOneDecimal(it)) }
-                ?: stringResource(R.string.cents_placeholder),
+            value = cents?.let { formatSignedOneDecimal(it) } ?: stringResource(R.string.value_placeholder),
             modifier = Modifier.weight(1f),
         )
         ReadoutMetric(
@@ -198,7 +212,7 @@ private fun ReadoutMetric(
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.tabularNumbers,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
@@ -233,16 +247,19 @@ private fun InputLevelStrip(
     ) {
         val trackHeight = 4.dp.toPx()
         val y = (size.height - trackHeight) / 2f
-        drawRect(
+        val radius = CornerRadius(trackHeight / 2f)
+        drawRoundRect(
             color = trackColor,
             topLeft = Offset(0f, y),
             size = Size(size.width, trackHeight),
+            cornerRadius = radius,
         )
         if (isListening) {
-            drawRect(
+            drawRoundRect(
                 color = rmsColor,
                 topLeft = Offset(0f, y),
                 size = Size(size.width * rms.coerceIn(0.0, 1.0).toFloat(), trackHeight),
+                cornerRadius = radius,
             )
             drawRect(
                 color = peakColor,
@@ -253,21 +270,48 @@ private fun InputLevelStrip(
     }
 }
 
+/** "Audio stays on this device", and the way into the privacy page. */
 @Composable
-internal fun TrustSignal() {
+internal fun TrustSignal(onClick: () -> Unit = {}) {
+    val detailsLabel = stringResource(R.string.action_privacy)
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = PanelShape,
         color = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Text(
-            text = stringResource(R.string.privacy_inline_note),
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-            style = MaterialTheme.typography.bodySmall,
-            textAlign = TextAlign.Center,
-        )
+        Row(
+            modifier = Modifier
+                .clickable(onClickLabel = detailsLabel, role = Role.Button, onClick = onClick)
+                .defaultMinSize(minHeight = MinTouchTarget)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = TunerIcons.Shield,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = stringResource(R.string.privacy_inline_note),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Text(
+                text = stringResource(R.string.action_privacy_short),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Icon(
+                imageVector = TunerIcons.ChevronRight,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
     }
 }
 
@@ -361,8 +405,9 @@ private fun com.sysadmindoc.guitartuner.tuning.TuningMeasurement.turnDirection(
 internal fun formatOneDecimal(value: Double): String =
     String.format(Locale.US, "%.1f", value)
 
+/** Signed with a real minus sign, which lines up with the plus sign in tabular figures. */
 internal fun formatSignedOneDecimal(value: Double): String =
-    String.format(Locale.US, "%+.1f", value)
+    String.format(Locale.US, "%+.1f", value).replace("-", MinusSign)
 
 internal fun formatA4Hz(value: Double): String =
     if (value == kotlin.math.floor(value)) String.format(Locale.US, "%.0f Hz", value)

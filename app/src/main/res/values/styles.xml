@@ -3,5 +3,7 @@
     <style name="Theme.GuitarTuner" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowNoTitle">true</item>
+        <!-- The launch frame matches the AMOLED theme instead of the platform's grey. -->
+        <item name="android:windowBackground">@android:color/black</item>
     </style>
 </resources>

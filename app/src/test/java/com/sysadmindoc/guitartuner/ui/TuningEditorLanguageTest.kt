@@ -56,4 +56,20 @@ class TuningEditorLanguageTest {
         val lowE = saved?.strings?.first { it.stringNumber == 6 }
         assertEquals(82.41, lowE?.frequencyHz ?: 0.0, 0.0001)
     }
+
+    @Test
+    fun aBadFrequencyNamesTheCardItIsOn() {
+        val mine = GuitarTunings.standard.copy(id = "my_tuning", name = "Meine", isBuiltIn = false)
+        compose.setContent {
+            GuitarTunerTheme {
+                TuningEditorScreen(existingTuning = mine, onSave = {}, onDelete = null, onBack = {})
+            }
+        }
+
+        // The low E sits on the card labeled "Saite 6", so the message has to say string 6.
+        compose.onNodeWithText("82.41").performScrollTo().performTextReplacement("5")
+        compose.onNodeWithText("Stimmung speichern").performScrollTo().performClick()
+
+        compose.onNodeWithText("Saite 6: Name, Tonhöhe und Frequenz prüfen (20 bis 1.400 Hz).").assertExists()
+    }
 }

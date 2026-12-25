@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,11 +24,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.CrashLog
 import com.sysadmindoc.guitartuner.R
@@ -50,54 +51,53 @@ fun PrivacyScreen(
                 .fillMaxSize()
                 .safeDrawingPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 22.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp),
+                .padding(start = 8.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text(
-                text = stringResource(R.string.privacy_title),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = stringResource(R.string.privacy_summary),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = PanelShape,
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
+            ScreenHeader(title = stringResource(R.string.privacy_title), onBack = onBack)
+            Column(
+                modifier = Modifier.padding(start = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                Text(
+                    text = stringResource(R.string.privacy_summary),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = PanelShape,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
                 ) {
-                    PrivacyPoint(
-                        title = stringResource(R.string.privacy_point_local_title),
-                        body = stringResource(R.string.privacy_point_local_body),
-                    )
-                    PrivacyPoint(
-                        title = stringResource(R.string.privacy_point_recordings_title),
-                        body = stringResource(R.string.privacy_point_recordings_body),
-                    )
-                    PrivacyPoint(
-                        title = stringResource(R.string.privacy_point_permissions_title),
-                        body = stringResource(R.string.privacy_point_permissions_body),
-                    )
-                    PrivacyPoint(
-                        title = stringResource(R.string.privacy_point_preferences_title),
-                        body = stringResource(R.string.privacy_point_preferences_body),
-                    )
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        PrivacyPoint(
+                            title = stringResource(R.string.privacy_point_local_title),
+                            body = stringResource(R.string.privacy_point_local_body),
+                        )
+                        PrivacyPoint(
+                            title = stringResource(R.string.privacy_point_recordings_title),
+                            body = stringResource(R.string.privacy_point_recordings_body),
+                        )
+                        PrivacyPoint(
+                            title = stringResource(R.string.privacy_point_permissions_title),
+                            body = stringResource(R.string.privacy_point_permissions_body),
+                        )
+                        PrivacyPoint(
+                            title = stringResource(R.string.privacy_point_preferences_title),
+                            body = stringResource(R.string.privacy_point_preferences_body),
+                        )
+                    }
                 }
-            }
-            CrashReportsPanel()
-            Button(
-                onClick = onBack,
-                modifier = Modifier.fillMaxWidth(),
-                shape = PanelShape,
-            ) {
-                Text(stringResource(R.string.privacy_done))
+                CrashReportsPanel()
+                PrimaryButton(
+                    text = stringResource(R.string.privacy_done),
+                    onClick = onBack,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }
@@ -116,7 +116,7 @@ private fun CrashReportsPanel() {
         border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(
-            modifier = Modifier.padding(18.dp),
+            modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             PrivacyPoint(
@@ -126,6 +126,7 @@ private fun CrashReportsPanel() {
                 } else {
                     stringResource(R.string.privacy_crash_kept, count)
                 },
+                icon = null,
             )
             if (count > 0) {
                 val shareTitle = stringResource(R.string.crash_reports_share_title)
@@ -135,7 +136,8 @@ private fun CrashReportsPanel() {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    OutlinedButton(
+                    SecondaryButton(
+                        text = stringResource(R.string.action_share_crash_reports),
                         onClick = {
                             val send = Intent(Intent.ACTION_SEND)
                                 .setType("text/plain")
@@ -147,21 +149,17 @@ private fun CrashReportsPanel() {
                             }
                         },
                         modifier = Modifier.weight(1f),
-                        shape = PanelShape,
-                    ) {
-                        Text(stringResource(R.string.action_share_crash_reports))
-                    }
-                    OutlinedButton(
+                    )
+                    SecondaryButton(
+                        text = stringResource(R.string.action_delete_crash_reports),
                         onClick = {
                             CrashLog.deleteAll(folder)
                             count = CrashLog.reports(folder).size
                             Toast.makeText(context, deleted, Toast.LENGTH_SHORT).show()
                         },
+                        destructive = true,
                         modifier = Modifier.weight(1f),
-                        shape = PanelShape,
-                    ) {
-                        Text(stringResource(R.string.action_delete_crash_reports))
-                    }
+                    )
                 }
             }
         }
@@ -172,20 +170,33 @@ private fun CrashReportsPanel() {
 private fun PrivacyPoint(
     title: String,
     body: String,
+    icon: ImageVector? = TunerIcons.Check,
 ) {
-    Column(
+    Row(
         modifier = Modifier.semantics(mergeDescendants = true) {},
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top,
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-        )
-        Text(
-            text = body,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(top = 1.dp)
+                    .size(18.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }

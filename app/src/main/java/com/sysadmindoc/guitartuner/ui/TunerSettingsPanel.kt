@@ -66,7 +66,16 @@ internal fun TunerSettingsPanel(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        TuningSection(activeTuning, tunings, onTuningSelected, onCreateTuning, onEditTuning, onCheckIntonation)
+        TuningSection(
+            activeTuning = activeTuning,
+            tunings = tunings,
+            onTuningSelected = onTuningSelected,
+            onCreateTuning = onCreateTuning,
+            onEditTuning = onEditTuning,
+            onCheckIntonation = onCheckIntonation,
+            capoFret = preferences.capoFret,
+            onCapoFretChanged = onCapoFretChanged,
+        )
         ModeSection(
             activeTuning = activeTuning,
             tuningMode = tuningMode,
@@ -82,22 +91,29 @@ internal fun TunerSettingsPanel(
             onPegTurnDirectionChanged = onPegTurnDirectionChanged,
             onPlayTone = onPlayTone,
         )
-        DefaultsSection(
+        DisplaySection(
             preferences = preferences,
-            onStartupModeSelected = onStartupModeSelected,
-            onSetFavoriteTuning = onSetFavoriteTuning,
             onThemeModeSelected = onThemeModeSelected,
-            onFreezeAfterDecayChanged = onFreezeAfterDecayChanged,
-            onHapticEnabledChanged = onHapticEnabledChanged,
-            onAutoAdvanceGuidedChanged = onAutoAdvanceGuidedChanged,
-            onSpokenFeedbackChanged = onSpokenFeedbackChanged,
-            onLeftHandedChanged = onLeftHandedChanged,
-            onCapoFretChanged = onCapoFretChanged,
             onNoteNamingSelected = onNoteNamingSelected,
             onAccidentalsSelected = onAccidentalsSelected,
             onMeterStyleSelected = onMeterStyleSelected,
-            onShowOverLockScreenChanged = onShowOverLockScreenChanged,
+            onLeftHandedChanged = onLeftHandedChanged,
+        )
+        FeedbackSection(
+            preferences = preferences,
+            onHapticEnabledChanged = onHapticEnabledChanged,
+            onSpokenFeedbackChanged = onSpokenFeedbackChanged,
             onSoundCuesChanged = onSoundCuesChanged,
+        )
+        BehaviorSection(
+            preferences = preferences,
+            activeTuning = activeTuning,
+            favoriteTuning = tunings.firstOrNull { it.id == preferences.favoriteTuningId },
+            onStartupModeSelected = onStartupModeSelected,
+            onSetFavoriteTuning = onSetFavoriteTuning,
+            onAutoAdvanceGuidedChanged = onAutoAdvanceGuidedChanged,
+            onFreezeAfterDecayChanged = onFreezeAfterDecayChanged,
+            onShowOverLockScreenChanged = onShowOverLockScreenChanged,
         )
         PrecisionSection(
             preferences = preferences,
