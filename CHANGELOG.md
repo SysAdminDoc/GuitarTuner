@@ -41,6 +41,7 @@
 - The strobe meter now turns with the string's measured phase instead of the cents reading, so it stands still when the string is on pitch and drifts at the true beat rate when it's off, without the jitter it used to pick up from the detector.
 - At large system font sizes (up to 200%), the guidance line, the detected string summary and the input source line now wrap instead of being cut off.
 - **Play tone** makes a sound now. A check meant to catch a broken audio track turned away every working one, so the reference tone never played on a phone. Sound cues use the same player and play now too.
+- Picking a mode, tuning, guided string or input while the tuner is stopped shows right away. The screen used to keep the old choice until you started listening.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

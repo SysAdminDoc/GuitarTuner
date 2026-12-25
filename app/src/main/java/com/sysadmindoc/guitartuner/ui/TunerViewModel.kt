@@ -3,6 +3,9 @@ package com.sysadmindoc.guitartuner.ui
 import android.app.Application
 import android.content.Context
 import android.media.AudioManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -15,6 +18,8 @@ import com.sysadmindoc.guitartuner.settings.tunerPreferencesDataStore
 import com.sysadmindoc.guitartuner.tuning.GuitarTunings
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 import com.sysadmindoc.guitartuner.tuning.TuningTargetSelection
+import kotlin.properties.ReadWriteProperty
+import kotlin.reflect.KProperty
 
 class TunerViewModel(
     application: Application,
@@ -48,23 +53,13 @@ class TunerViewModel(
         if (speaking) controller.readingHold.pause() else controller.readingHold.resume()
     }
 
-    var selectedTuningId: String?
-        get() = savedState["selectedTuningId"]
-        set(value) { savedState["selectedTuningId"] = value }
-
-    var tuningMode: TuningMode
-        get() = savedState.get<String>("tuningMode")?.let {
-            try { TuningMode.valueOf(it) } catch (_: Exception) { TuningMode.Auto }
-        } ?: TuningMode.Auto
-        set(value) { savedState["tuningMode"] = value.name }
-
-    var guidedStringNumber: Int
-        get() = savedState["guidedStringNumber"] ?: 6
-        set(value) { savedState["guidedStringNumber"] = value }
-
-    var selectedDeviceId: Int?
-        get() = savedState["selectedDeviceId"]
-        set(value) { savedState["selectedDeviceId"] = value }
+    // The screen reads these while it draws, so each one is snapshot state. A plain
+    // SavedStateHandle read isn't observed, and a chip tapped while the tuner sat idle
+    // changed nothing on screen until something else redrew it.
+    var selectedTuningId: String? by SavedSnapshotState(savedState, "selectedTuningId", null)
+    var tuningMode: TuningMode by SavedSnapshotState(savedState, "tuningMode", TuningMode.Auto)
+    var guidedStringNumber: Int by SavedSnapshotState(savedState, "guidedStringNumber", 6)
+    var selectedDeviceId: Int? by SavedSnapshotState(savedState, "selectedDeviceId", null)
 
     fun updateTargetSelection() {
         controller.setTargetSelection(
@@ -81,5 +76,21 @@ class TunerViewModel(
         tonePlayer.stop()
         cuePlayer.stop()
         spokenFeedback.close()
+    }
+}
+
+/** Snapshot state Compose observes, copied into [handle] under [key] so it survives process death. */
+private class SavedSnapshotState<T>(
+    private val handle: SavedStateHandle,
+    private val key: String,
+    default: T,
+) : ReadWriteProperty<Any?, T> {
+    private var current by mutableStateOf(handle.get<T>(key) ?: default)
+
+    override fun getValue(thisRef: Any?, property: KProperty<*>): T = current
+
+    override fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
+        current = value
+        handle[key] = value
     }
 }
