@@ -266,4 +266,8 @@
     <string name="crash_reports_share_title">Partager les rapports de plantage</string>
     <string name="crash_reports_no_app">Aucune application de ce téléphone ne peut partager du texte.</string>
     <string name="guidance_try_harmonic">Essayez l’harmonique de la 12e case</string>
+    <string name="guidance_shift_low_one">Toute la guitare est 1 demi-ton trop bas</string>
+    <string name="guidance_shift_low_many">Toute la guitare est %1$d demi-tons trop bas</string>
+    <string name="guidance_shift_high_one">Toute la guitare est 1 demi-ton trop haut</string>
+    <string name="guidance_shift_high_many">Toute la guitare est %1$d demi-tons trop haut</string>
 </resources>

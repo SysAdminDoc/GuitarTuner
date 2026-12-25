@@ -16,9 +16,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,8 +48,11 @@ import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.settings.PegTurnDirection
 import com.sysadmindoc.guitartuner.tuning.GuitarString
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
+import com.sysadmindoc.guitartuner.tuning.TuningMeasurement
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
+import com.sysadmindoc.guitartuner.tuning.WholeGuitarShiftTracker
+import kotlin.math.log2
 
 @Composable
 internal fun TunerMeterPanel(
@@ -66,6 +72,17 @@ internal fun TunerMeterPanel(
         activeTuning.strings.firstOrNull { it.stringNumber == guidedStringNumber }
     } else {
         null
+    }
+    val shiftTracker = remember(activeTuning.id, tuningMode) { WholeGuitarShiftTracker() }
+    var wholeShift by remember(activeTuning.id, tuningMode) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(state.measurement, state.isListening, shiftTracker) {
+        if (!state.isListening) {
+            shiftTracker.reset()
+            wholeShift = null
+            return@LaunchedEffect
+        }
+        val (stringNumber, cents) = shiftReading(state.measurement, guidedTarget) ?: return@LaunchedEffect
+        wholeShift = shiftTracker.offer(stringNumber, cents)
     }
     Surface(
         modifier = modifier,
@@ -106,6 +123,7 @@ internal fun TunerMeterPanel(
                 pegTurnDirections = pegTurnDirections,
                 guidedTarget = guidedTarget,
                 noteNaming = noteNaming,
+                wholeShiftSemitones = wholeShift,
             )
             TrustSignal()
         }
@@ -473,3 +491,15 @@ private fun PitchHistoryTimeline(state: TunerSessionState) {
 }
 
 private const val HistoryMaxSamples = 120
+
+/** Which string a reading belongs to and how many cents it sits from that string's target. */
+private fun shiftReading(measurement: TuningMeasurement, guidedTarget: GuitarString?): Pair<Int, Double>? {
+    val frequency = measurement.frequencyHz?.takeIf { it > 0.0 } ?: return null
+    val target = measurement.target
+    return when {
+        // Guided mode knows which string is meant even when the pitch is too far off to read.
+        guidedTarget != null -> guidedTarget.stringNumber to 1200.0 * log2(frequency / guidedTarget.targetFrequencyHz)
+        target != null && target.stringNumber > 0 && measurement.cents != null -> target.stringNumber to measurement.cents
+        else -> null
+    }
+}

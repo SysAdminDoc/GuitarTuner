@@ -266,4 +266,8 @@
     <string name="crash_reports_share_title">Compartilhar relatórios de falhas</string>
     <string name="crash_reports_no_app">Nenhum app deste celular consegue compartilhar texto.</string>
     <string name="guidance_try_harmonic">Tente o harmônico da 12ª casa</string>
+    <string name="guidance_shift_low_one">A guitarra inteira está 1 semitom abaixo</string>
+    <string name="guidance_shift_low_many">A guitarra inteira está %1$d semitons abaixo</string>
+    <string name="guidance_shift_high_one">A guitarra inteira está 1 semitom acima</string>
+    <string name="guidance_shift_high_many">A guitarra inteira está %1$d semitons acima</string>
 </resources>

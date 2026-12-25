@@ -266,4 +266,8 @@
     <string name="crash_reports_share_title">오류 보고서 공유</string>
     <string name="crash_reports_no_app">이 휴대전화에는 텍스트를 공유할 수 있는 앱이 없습니다.</string>
     <string name="guidance_try_harmonic">12프렛 하모닉스로 해 보세요</string>
+    <string name="guidance_shift_low_one">기타 전체가 1반음 낮습니다</string>
+    <string name="guidance_shift_low_many">기타 전체가 %1$d반음 낮습니다</string>
+    <string name="guidance_shift_high_one">기타 전체가 1반음 높습니다</string>
+    <string name="guidance_shift_high_many">기타 전체가 %1$d반음 높습니다</string>
 </resources>

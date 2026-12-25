@@ -33,6 +33,7 @@
 - New "Show over the lock screen" setting lets you tune between songs without unlocking the phone. Only the tuner shows and everything else stays locked. It's off by default.
 - If the app crashes, it now keeps a short report on the phone with the error, the app version and the Android version. Only the last five are kept, and they never hold audio or anything you typed. The privacy screen lets you share or delete them.
 - In Guided mode, a low string that keeps making sound for about five seconds without a reading now gets a hint to try the harmonic at the 12th fret, which reads as that string.
+- When three different strings in a row read the same whole number of semitones off, the guidance line now says the whole guitar is that many semitones low or high, instead of telling you to fix each string.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

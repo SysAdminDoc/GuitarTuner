@@ -266,4 +266,8 @@
     <string name="crash_reports_share_title">Absturzberichte teilen</string>
     <string name="crash_reports_no_app">Keine App auf diesem Telefon kann Text teilen.</string>
     <string name="guidance_try_harmonic">Versuch das Flageolett am 12. Bund</string>
+    <string name="guidance_shift_low_one">Die ganze Gitarre ist 1 Halbton zu tief</string>
+    <string name="guidance_shift_low_many">Die ganze Gitarre ist %1$d Halbtöne zu tief</string>
+    <string name="guidance_shift_high_one">Die ganze Gitarre ist 1 Halbton zu hoch</string>
+    <string name="guidance_shift_high_many">Die ganze Gitarre ist %1$d Halbtöne zu hoch</string>
 </resources>

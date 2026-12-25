@@ -266,4 +266,8 @@
     <string name="crash_reports_share_title">クラッシュレポートを共有</string>
     <string name="crash_reports_no_app">この端末にはテキストを共有できるアプリがありません。</string>
     <string name="guidance_try_harmonic">12フレットのハーモニクスを試してください</string>
+    <string name="guidance_shift_low_one">ギター全体が1半音低くなっています</string>
+    <string name="guidance_shift_low_many">ギター全体が%1$d半音低くなっています</string>
+    <string name="guidance_shift_high_one">ギター全体が1半音高くなっています</string>
+    <string name="guidance_shift_high_many">ギター全体が%1$d半音高くなっています</string>
 </resources>

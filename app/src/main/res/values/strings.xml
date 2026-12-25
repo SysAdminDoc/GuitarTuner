@@ -266,4 +266,8 @@
     <string name="crash_reports_share_title">Share crash reports</string>
     <string name="crash_reports_no_app">No app on this phone can share text.</string>
     <string name="guidance_try_harmonic">Try the harmonic at the 12th fret</string>
+    <string name="guidance_shift_low_one">The whole guitar is 1 semitone low</string>
+    <string name="guidance_shift_low_many">The whole guitar is %1$d semitones low</string>
+    <string name="guidance_shift_high_one">The whole guitar is 1 semitone high</string>
+    <string name="guidance_shift_high_many">The whole guitar is %1$d semitones high</string>
 </resources>

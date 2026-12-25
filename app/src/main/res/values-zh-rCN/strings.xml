@@ -266,4 +266,8 @@
     <string name="crash_reports_share_title">分享崩溃报告</string>
     <string name="crash_reports_no_app">这部手机上没有可以分享文本的应用。</string>
     <string name="guidance_try_harmonic">试试第 12 品泛音</string>
+    <string name="guidance_shift_low_one">整把吉他低了 1 个半音</string>
+    <string name="guidance_shift_low_many">整把吉他低了 %1$d 个半音</string>
+    <string name="guidance_shift_high_one">整把吉他高了 1 个半音</string>
+    <string name="guidance_shift_high_many">整把吉他高了 %1$d 个半音</string>
 </resources>

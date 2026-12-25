@@ -50,6 +50,7 @@ internal fun FrequencyReadout(
     pegTurnDirections: Map<Int, PegTurnDirection>,
     guidedTarget: GuitarString?,
     noteNaming: NoteNaming,
+    wholeShiftSemitones: Int? = null,
 ) {
     val measurement = state.measurement
     val pitchResult = state.pitchResult
@@ -96,6 +97,7 @@ internal fun FrequencyReadout(
                 guidedTarget = guidedTarget,
                 noteNaming = noteNaming,
                 suggestHarmonic = searchingLowString && heardWithoutReading && searchedLongEnough,
+                wholeShiftSemitones = wholeShiftSemitones,
             ),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.headlineSmall,
@@ -293,6 +295,7 @@ private fun guidanceLabel(
     guidedTarget: GuitarString?,
     noteNaming: NoteNaming,
     suggestHarmonic: Boolean = false,
+    wholeShiftSemitones: Int? = null,
 ): String {
     if (!hasAudioPermission && permissionPermanentlyDenied) return stringResource(R.string.guidance_open_settings)
     if (!hasAudioPermission) return stringResource(R.string.guidance_allow_mic)
@@ -307,6 +310,15 @@ private fun guidanceLabel(
         return stringResource(R.string.guidance_check_mic_input)
     }
     if (suggestHarmonic) return stringResource(R.string.guidance_try_harmonic)
+    if (wholeShiftSemitones != null && state.measurement.status in ShiftHintStatuses) {
+        val size = kotlin.math.abs(wholeShiftSemitones)
+        return when {
+            wholeShiftSemitones < 0 && size == 1 -> stringResource(R.string.guidance_shift_low_one)
+            wholeShiftSemitones < 0 -> stringResource(R.string.guidance_shift_low_many, size)
+            size == 1 -> stringResource(R.string.guidance_shift_high_one)
+            else -> stringResource(R.string.guidance_shift_high_many, size)
+        }
+    }
 
     val status = state.measurement.status
     val base = when (status) {
@@ -382,6 +394,14 @@ private val ReadingStatuses = setOf(
     TuningStatus.TuneUp,
     TuningStatus.TuneDown,
     TuningStatus.InTune,
+    TuningStatus.Overshoot,
+)
+
+/** Readings where a whole-guitar shift explains more than "tune up" or "tune down" does. */
+private val ShiftHintStatuses = setOf(
+    TuningStatus.TuneUp,
+    TuningStatus.TuneDown,
+    TuningStatus.NoStringDetected,
     TuningStatus.Overshoot,
 )
 

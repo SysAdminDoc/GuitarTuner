@@ -57,10 +57,3 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Touches: `tuning/StandardGuitarTuning.kt`, `tuning/TuningAnalyzer.kt`, `ui/TunerComponents.kt`.
   Acceptance: a 12-string preset walks 12 strings in course order in Guided mode, and in Auto mode the octave G reads as the octave G and not as high E.
   Complexity: M
-
-- [ ] (P3) Say so when the whole guitar is shifted
-  Why: a guitar tuned a fourth low reads as six wrong strings with no hint that every string is off by the same interval.
-  Evidence: https://music.stackexchange.com/questions/113711, `tuning/TuningAnalyzer.kt`
-  Touches: `tuning/TuningAnalyzer.kt`, `ui/TunerReadouts.kt`, strings in 8 locales.
-  Acceptance: after three different strings in a row read the same whole number of semitones from their targets, the guidance line says the guitar is that many semitones low or high.
-  Complexity: M
