@@ -222,4 +222,17 @@
     <string name="about_version">版本 %1$s</string>
     <string name="action_check_updates">检查更新</string>
     <string name="about_no_browser">这部手机上没有可以打开版本发布页面的浏览器。</string>
+    <string name="tuning_standard">标准</string>
+    <string name="tuning_half_step_down">降半音</string>
+    <string name="tuning_full_step_down">降全音</string>
+    <string name="tuning_double_drop_d">双 Drop D</string>
+    <string name="tuning_open">开放 %1$s</string>
+    <string name="tuning_seven_string">七弦标准</string>
+    <string name="tuning_bass_standard">贝斯标准</string>
+    <string name="tuning_bass_five_string">五弦贝斯</string>
+    <string name="tuning_bass_drop_d">贝斯 Drop D</string>
+    <string name="tuning_ukulele_standard">尤克里里标准</string>
+    <string name="tuning_ukulele_baritone">男中音尤克里里</string>
+    <string name="string_name_low">低音 %1$s</string>
+    <string name="string_name_high">高音 %1$s</string>
 </resources>

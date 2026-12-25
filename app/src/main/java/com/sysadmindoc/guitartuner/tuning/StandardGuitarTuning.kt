@@ -4,12 +4,12 @@ import kotlin.math.pow
 
 object StandardGuitarTuning {
     val strings: List<GuitarString> = listOf(
-        GuitarString(stringNumber = 6, name = "Low E", scientificPitch = "E2", frequencyHz = 82.41),
+        GuitarString(stringNumber = 6, name = "Low E", scientificPitch = "E2", frequencyHz = 82.41, register = StringRegister.Low),
         GuitarString(stringNumber = 5, name = "A", scientificPitch = "A2", frequencyHz = 110.00),
         GuitarString(stringNumber = 4, name = "D", scientificPitch = "D3", frequencyHz = 146.83),
         GuitarString(stringNumber = 3, name = "G", scientificPitch = "G3", frequencyHz = 196.00),
         GuitarString(stringNumber = 2, name = "B", scientificPitch = "B3", frequencyHz = 246.94),
-        GuitarString(stringNumber = 1, name = "High E", scientificPitch = "E4", frequencyHz = 329.63),
+        GuitarString(stringNumber = 1, name = "High E", scientificPitch = "E4", frequencyHz = 329.63, register = StringRegister.High),
     )
 }
 
@@ -52,12 +52,18 @@ object GuitarTunings {
         id = HalfStepDownId,
         name = "Half-step down",
         strings = listOf(
-            GuitarString(stringNumber = 6, name = "Low Eb", scientificPitch = "Eb2", frequencyHz = 77.78),
+            GuitarString(
+                stringNumber = 6, name = "Low Eb", scientificPitch = "Eb2", frequencyHz = 77.78,
+                register = StringRegister.Low,
+            ),
             GuitarString(stringNumber = 5, name = "Ab", scientificPitch = "Ab2", frequencyHz = 103.83),
             GuitarString(stringNumber = 4, name = "Db", scientificPitch = "Db3", frequencyHz = 138.59),
             GuitarString(stringNumber = 3, name = "Gb", scientificPitch = "Gb3", frequencyHz = 185.00),
             GuitarString(stringNumber = 2, name = "Bb", scientificPitch = "Bb3", frequencyHz = 233.08),
-            GuitarString(stringNumber = 1, name = "High Eb", scientificPitch = "Eb4", frequencyHz = 311.13),
+            GuitarString(
+                stringNumber = 1, name = "High Eb", scientificPitch = "Eb4", frequencyHz = 311.13,
+                register = StringRegister.High,
+            ),
         ),
         isBuiltIn = true,
     )
@@ -71,7 +77,7 @@ object GuitarTunings {
             GuitarString(stringNumber = 4, name = "D", scientificPitch = "D3", frequencyHz = 146.83),
             GuitarString(stringNumber = 3, name = "G", scientificPitch = "G3", frequencyHz = 196.00),
             GuitarString(stringNumber = 2, name = "B", scientificPitch = "B3", frequencyHz = 246.94),
-            GuitarString(stringNumber = 1, name = "High E", scientificPitch = "E4", frequencyHz = 329.63),
+            GuitarString(stringNumber = 1, name = "High E", scientificPitch = "E4", frequencyHz = 329.63, register = StringRegister.High),
         ),
         isBuiltIn = true,
     )

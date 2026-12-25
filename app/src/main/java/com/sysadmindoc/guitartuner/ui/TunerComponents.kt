@@ -38,7 +38,9 @@ import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.settings.StartupTuningMode
 import com.sysadmindoc.guitartuner.settings.ThemeMode
 import com.sysadmindoc.guitartuner.tuning.GuitarString
+import com.sysadmindoc.guitartuner.tuning.GuitarTunings
 import com.sysadmindoc.guitartuner.tuning.Instrument
+import com.sysadmindoc.guitartuner.tuning.StringRegister
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 
@@ -234,7 +236,7 @@ internal fun TuningChoiceButton(
     modifier: Modifier = Modifier,
 ) {
     val label = if (tuning.isBuiltIn) {
-        tuning.name
+        tuning.localizedName()
     } else {
         stringResource(R.string.tuning_custom_suffix, tuning.name)
     }
@@ -422,5 +424,53 @@ internal fun GuitarString.pitchLabel(naming: NoteNaming): String = when (naming)
     NoteNaming.Solfege -> solfegePitch
 }
 
+@Composable
 internal fun GuitarString.walkthroughLabel(naming: NoteNaming): String =
-    "$name (${pitchLabel(naming)})"
+    "${localizedName()} (${pitchLabel(naming)})"
+
+/** The string's name in the phone's language. Built-in "Low E" and "High E" are translated. */
+internal fun GuitarString.localizedName(getString: (Int, Array<out Any>) -> String): String = when (register) {
+    StringRegister.Low -> getString(R.string.string_name_low, arrayOf<Any>(noteLetter))
+    StringRegister.High -> getString(R.string.string_name_high, arrayOf<Any>(noteLetter))
+    null -> name
+}
+
+@Composable
+internal fun GuitarString.localizedName(): String = when (register) {
+    StringRegister.Low -> stringResource(R.string.string_name_low, noteLetter)
+    StringRegister.High -> stringResource(R.string.string_name_high, noteLetter)
+    null -> name
+}
+
+private val BuiltInTuningNames: Map<String, Int> = mapOf(
+    GuitarTunings.StandardId to R.string.tuning_standard,
+    GuitarTunings.HalfStepDownId to R.string.tuning_half_step_down,
+    GuitarTunings.fullStepDown.id to R.string.tuning_full_step_down,
+    GuitarTunings.doubleDropD.id to R.string.tuning_double_drop_d,
+    GuitarTunings.sevenStringStandard.id to R.string.tuning_seven_string,
+    GuitarTunings.BassStandardId to R.string.tuning_bass_standard,
+    GuitarTunings.bassFiveString.id to R.string.tuning_bass_five_string,
+    GuitarTunings.bassDropD.id to R.string.tuning_bass_drop_d,
+    GuitarTunings.UkuleleStandardId to R.string.tuning_ukulele_standard,
+    GuitarTunings.ukuleleBaritone.id to R.string.tuning_ukulele_baritone,
+)
+
+private val OpenTuningRoots: Map<String, String> = mapOf(
+    GuitarTunings.OpenGId to "G",
+    GuitarTunings.openD.id to "D",
+    GuitarTunings.openE.id to "E",
+    GuitarTunings.openA.id to "A",
+)
+
+/**
+ * A built-in tuning's name in the phone's language. Drop D, Drop C and DADGAD are the same in
+ * every language, and custom tunings keep the name their owner gave them.
+ */
+@Composable
+internal fun TuningDefinition.localizedName(): String {
+    if (!isBuiltIn) return name
+    val openRoot = OpenTuningRoots[id]
+    if (openRoot != null) return stringResource(R.string.tuning_open, openRoot)
+    val nameRes = BuiltInTuningNames[id] ?: return name
+    return stringResource(nameRes)
+}

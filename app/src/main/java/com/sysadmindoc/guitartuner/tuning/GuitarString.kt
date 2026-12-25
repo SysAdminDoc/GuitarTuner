@@ -9,6 +9,8 @@ data class GuitarString(
     val frequencyHz: Double,
     /** Cents added to the nominal pitch, for players who sweeten a tuning. */
     val centsOffset: Double = 0.0,
+    /** Set on built-in strings named "Low E" or "High E", so the name can be translated. */
+    val register: StringRegister? = null,
 ) {
     init {
         require(frequencyHz.isFinite() && frequencyHz > 0.0) {
@@ -22,6 +24,10 @@ data class GuitarString(
         get() = if (centsOffset == 0.0) frequencyHz else frequencyHz * 2.0.pow(centsOffset / 1200.0)
 
     val displayName: String = "$stringNumber - $scientificPitch"
+
+    /** The note without its octave, like "E" or "Eb". */
+    val noteLetter: String
+        get() = scientificPitch.dropLastWhile { it.isDigit() }
 
     val solfegePitch: String
         get() {
@@ -43,3 +49,6 @@ data class GuitarString(
         )
     }
 }
+
+/** Whether a built-in string is the low or the high one of two that share a note. */
+enum class StringRegister { Low, High }

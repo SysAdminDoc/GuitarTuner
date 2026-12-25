@@ -25,7 +25,7 @@ fun tuningMeterAccessibility(
     val progress = (cents ?: 0.0).coerceIn(-50.0, 50.0).toFloat()
     val target = measurement.target
     val stringLabel = target?.let {
-        getString(R.string.a11y_string_label, arrayOf<Any>(it.stringNumber, it.name, it.pitchLabel(noteNaming)))
+        getString(R.string.a11y_string_label, arrayOf<Any>(it.stringNumber, it.localizedName(getString), it.pitchLabel(noteNaming)))
     }
 
     val stateDescription = when (measurement.status) {

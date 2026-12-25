@@ -222,4 +222,17 @@
     <string name="about_version">バージョン %1$s</string>
     <string name="action_check_updates">更新を確認</string>
     <string name="about_no_browser">リリースページを開けるブラウザがこのスマートフォンにありません。</string>
+    <string name="tuning_standard">標準</string>
+    <string name="tuning_half_step_down">半音下げ</string>
+    <string name="tuning_full_step_down">全音下げ</string>
+    <string name="tuning_double_drop_d">ダブルドロップD</string>
+    <string name="tuning_open">オープン%1$s</string>
+    <string name="tuning_seven_string">7弦 標準</string>
+    <string name="tuning_bass_standard">ベース 標準</string>
+    <string name="tuning_bass_five_string">5弦ベース</string>
+    <string name="tuning_bass_drop_d">ベース ドロップD</string>
+    <string name="tuning_ukulele_standard">ウクレレ 標準</string>
+    <string name="tuning_ukulele_baritone">バリトンウクレレ</string>
+    <string name="string_name_low">低音の%1$s</string>
+    <string name="string_name_high">高音の%1$s</string>
 </resources>

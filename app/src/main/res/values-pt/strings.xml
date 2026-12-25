@@ -222,4 +222,17 @@
     <string name="about_version">Versão %1$s</string>
     <string name="action_check_updates">Procurar atualizações</string>
     <string name="about_no_browser">Não há navegador neste celular para abrir a página de versões.</string>
+    <string name="tuning_standard">Padrão</string>
+    <string name="tuning_half_step_down">Meio tom abaixo</string>
+    <string name="tuning_full_step_down">Um tom abaixo</string>
+    <string name="tuning_double_drop_d">Double drop D</string>
+    <string name="tuning_open">Open %1$s</string>
+    <string name="tuning_seven_string">Padrão de 7 cordas</string>
+    <string name="tuning_bass_standard">Baixo padrão</string>
+    <string name="tuning_bass_five_string">Baixo de 5 cordas</string>
+    <string name="tuning_bass_drop_d">Baixo em drop D</string>
+    <string name="tuning_ukulele_standard">Ukulele padrão</string>
+    <string name="tuning_ukulele_baritone">Ukulele barítono</string>
+    <string name="string_name_low">%1$s grave</string>
+    <string name="string_name_high">%1$s agudo</string>
 </resources>

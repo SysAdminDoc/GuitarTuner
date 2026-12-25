@@ -22,6 +22,8 @@ class TuningAccessibilityTest {
         R.string.a11y_tune_direction to "%1\$s, %2\$s cents %3\$s",
         R.string.a11y_string_tune_direction to "%1\$s, %2\$s, %3\$s cents %4\$s",
         R.string.a11y_string_label to "string %1\$d, %2\$s, %3\$s",
+        R.string.string_name_low to "Low %1\$s",
+        R.string.string_name_high to "High %1\$s",
         R.string.a11y_direction_tune_up to "tune up",
         R.string.a11y_direction_tune_down to "tune down",
         R.string.a11y_pitch_flat to "flat",

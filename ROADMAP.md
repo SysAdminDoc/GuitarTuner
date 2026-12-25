@@ -42,13 +42,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: AGP, Kotlin, the Compose BOM, activity, lifecycle, datastore, serialization and the CycloneDX plugin are on their newest stable versions, and `check assembleRelease :app:cyclonedxBom` passes with strict checksums.
   Complexity: M
 
-- [ ] (P2) Preset and string names stay English in every language
-  Why: "Half-step down", "Bass standard" and "Low E" are literals in the tuning catalog and are shown as they are, so 7 of the 8 languages mix in English.
-  Evidence: `tuning/StandardGuitarTuning.kt`, `ui/TunerComponents.kt` lines 234 to 238.
-  Touches: `tuning/StandardGuitarTuning.kt`, `ui/TunerComponents.kt`, `ui/TuningAccessibility.kt`, `MainActivity.kt` (spoken feedback), strings in 8 locales.
-  Acceptance: on a German phone the tuning picker, the string labels, the screen reader labels and spoken feedback use German names for built-in tunings and strings.
-  Complexity: M
-
 ### P3
 
 - [ ] (P3) Sharp or flat spelling

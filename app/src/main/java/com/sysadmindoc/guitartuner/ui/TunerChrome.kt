@@ -71,7 +71,7 @@ internal fun TunerHeader(
         Text(
             text = stringResource(
                 R.string.session_summary,
-                activeTuning.name,
+                activeTuning.localizedName(),
                 tuningMode.label(),
             ),
             style = MaterialTheme.typography.labelMedium,

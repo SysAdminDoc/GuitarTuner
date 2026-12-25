@@ -148,14 +148,14 @@ private fun TargetString(
                 measurement.target != null && measurement.target.centsOffset != 0.0 -> stringResource(
                     R.string.target_detected_summary_offset,
                     measurement.target.stringNumber,
-                    measurement.target.name,
+                    measurement.target.localizedName(),
                     formatOneDecimal(measurement.target.targetFrequencyHz),
                     formatSignedOneDecimal(measurement.target.centsOffset),
                 )
                 measurement.target != null -> stringResource(
                     R.string.target_detected_summary,
                     measurement.target.stringNumber,
-                    measurement.target.name,
+                    measurement.target.localizedName(),
                     formatOneDecimal(measurement.target.frequencyHz),
                 )
                 guidedTarget != null -> stringResource(
@@ -163,7 +163,7 @@ private fun TargetString(
                     guidedTarget.stringNumber,
                     guidedTarget.pitchLabel(noteNaming),
                 )
-                else -> activeTuning.name
+                else -> activeTuning.localizedName()
             },
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.titleMedium,

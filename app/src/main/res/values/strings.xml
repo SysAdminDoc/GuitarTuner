@@ -222,4 +222,17 @@
     <string name="about_version">Version %1$s</string>
     <string name="action_check_updates">Check for updates</string>
     <string name="about_no_browser">There\'s no browser on this phone to open the releases page.</string>
+    <string name="tuning_standard">Standard</string>
+    <string name="tuning_half_step_down">Half-step down</string>
+    <string name="tuning_full_step_down">Full step down</string>
+    <string name="tuning_double_drop_d">Double drop D</string>
+    <string name="tuning_open">Open %1$s</string>
+    <string name="tuning_seven_string">7-string standard</string>
+    <string name="tuning_bass_standard">Bass standard</string>
+    <string name="tuning_bass_five_string">5-string bass</string>
+    <string name="tuning_bass_drop_d">Drop D bass</string>
+    <string name="tuning_ukulele_standard">Ukulele standard</string>
+    <string name="tuning_ukulele_baritone">Baritone ukulele</string>
+    <string name="string_name_low">Low %1$s</string>
+    <string name="string_name_high">High %1$s</string>
 </resources>

@@ -222,4 +222,17 @@
     <string name="about_version">버전 %1$s</string>
     <string name="action_check_updates">업데이트 확인</string>
     <string name="about_no_browser">이 휴대폰에는 릴리스 페이지를 열 브라우저가 없습니다.</string>
+    <string name="tuning_standard">표준</string>
+    <string name="tuning_half_step_down">반음 내림</string>
+    <string name="tuning_full_step_down">온음 내림</string>
+    <string name="tuning_double_drop_d">더블 드롭 D</string>
+    <string name="tuning_open">오픈 %1$s</string>
+    <string name="tuning_seven_string">7현 표준</string>
+    <string name="tuning_bass_standard">베이스 표준</string>
+    <string name="tuning_bass_five_string">5현 베이스</string>
+    <string name="tuning_bass_drop_d">베이스 드롭 D</string>
+    <string name="tuning_ukulele_standard">우쿨렐레 표준</string>
+    <string name="tuning_ukulele_baritone">바리톤 우쿨렐레</string>
+    <string name="string_name_low">낮은 %1$s</string>
+    <string name="string_name_high">높은 %1$s</string>
 </resources>

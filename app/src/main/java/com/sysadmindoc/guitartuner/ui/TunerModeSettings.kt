@@ -47,7 +47,7 @@ internal fun TuningSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = activeTuning.name,
+                text = activeTuning.localizedName(),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )

@@ -222,4 +222,17 @@
     <string name="about_version">Version %1$s</string>
     <string name="action_check_updates">Nach Updates suchen</string>
     <string name="about_no_browser">Auf diesem Handy gibt es keinen Browser, der die Release-Seite öffnen kann.</string>
+    <string name="tuning_standard">Standard</string>
+    <string name="tuning_half_step_down">Halbton tiefer</string>
+    <string name="tuning_full_step_down">Ganzton tiefer</string>
+    <string name="tuning_double_drop_d">Doppel-Drop-D</string>
+    <string name="tuning_open">Offenes %1$s</string>
+    <string name="tuning_seven_string">7-Saiter Standard</string>
+    <string name="tuning_bass_standard">Bass Standard</string>
+    <string name="tuning_bass_five_string">5-Saiter-Bass</string>
+    <string name="tuning_bass_drop_d">Bass Drop D</string>
+    <string name="tuning_ukulele_standard">Ukulele Standard</string>
+    <string name="tuning_ukulele_baritone">Bariton-Ukulele</string>
+    <string name="string_name_low">Tiefes %1$s</string>
+    <string name="string_name_high">Hohes %1$s</string>
 </resources>
