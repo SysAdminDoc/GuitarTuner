@@ -8,6 +8,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioRecordingConfiguration
+import android.media.AudioRouting
 import android.media.MediaRecorder
 import android.media.audiofx.AcousticEchoCanceler
 import android.media.audiofx.AudioEffect
@@ -96,6 +97,11 @@ class AudioCaptureController(
     // the microphone and we only get silence. Null when Android hasn't said, or can't.
     @Volatile
     private var silencedByAndroid: Boolean? = null
+
+    // The mic Android actually routed the recording to ("Bottom mic", "iRig HD 2"). Null until
+    // Android reports a route; follows routing changes such as a headset plugged in mid-session.
+    @Volatile
+    private var routedInputLabel: String? = null
 
     /** Paused while the app's own speech or sound cues play, so it never measures itself. */
     val readingHold = ReadingHold()
@@ -277,17 +283,22 @@ class AudioCaptureController(
             activeRecord = recorder
             var retryWithNextSource = false
             var silencingWatch: AudioManager.AudioRecordingCallback? = null
+            val routingWatch = AudioRouting.OnRoutingChangedListener { routing ->
+                routedInputLabel = routing.routedDevice?.let(::routedDeviceLabel)
+            }
 
             try {
                 switchOffVoiceProcessing(recorder)
+                recorder.addOnRoutingChangedListener(routingWatch, null)
                 recorder.startRecording()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) silencingWatch = watchSilencing(recorder)
+                routedInputLabel = recorder.routedDevice?.let(::routedDeviceLabel)
                 val recorderSampleRate = recorder.sampleRate.takeIf { it > 0 } ?: PreferredSampleRate
                 val sourceLabel = recorder.audioSource.audioSourceLabel()
                 updateWhileListening {
                     it.copy(
                         inputLevel = AudioInputLevel(
-                            sourceLabel = sourceLabel,
+                            sourceLabel = routedInputLabel,
                             sampleRateHz = recorderSampleRate,
                             silenceThreshold = pitchDetector.config.silenceRms,
                         ),
@@ -296,9 +307,10 @@ class AudioCaptureController(
                 }
                 Log.i(
                     LogTag,
-                    "Started microphone capture source=$sourceLabel sampleRate=$recorderSampleRate bufferFrames=${recorder.bufferSizeInFrames}",
+                    "Started microphone capture source=$sourceLabel input=$routedInputLabel " +
+                        "sampleRate=$recorderSampleRate bufferFrames=${recorder.bufferSizeInFrames}",
                 )
-                retryWithNextSource = captureReadLoop(recorder, recorderSampleRate, sourceLabel)
+                retryWithNextSource = captureReadLoop(recorder, recorderSampleRate)
                 if (retryWithNextSource) {
                     excludedSources.add(recorder.audioSource)
                     Log.w(LogTag, "Source $sourceLabel produced only zeros during startup, trying next source.")
@@ -315,6 +327,8 @@ class AudioCaptureController(
                 return
             } finally {
                 silencingWatch?.let { audioManager?.unregisterAudioRecordingCallback(it) }
+                recorder.removeOnRoutingChangedListener(routingWatch)
+                routedInputLabel = null
                 silencedByAndroid = null
                 releaseVoiceEffects()
                 recorder.safeStop()
@@ -356,7 +370,6 @@ class AudioCaptureController(
     private suspend fun captureReadLoop(
         recorder: AudioRecord,
         sampleRate: Int,
-        sourceLabel: String,
     ): Boolean {
         val captureContext = currentCoroutineContext()
         val readBuffer = ShortArray(ReadBufferSize)
@@ -379,7 +392,7 @@ class AudioCaptureController(
                 samples = readBuffer,
                 length = read,
                 previous = _state.value.inputLevel,
-                sourceLabel = sourceLabel,
+                sourceLabel = routedInputLabel,
                 sampleRateHz = sampleRate,
             )
 
@@ -593,14 +606,7 @@ class AudioCaptureController(
 
     fun availableInputDevices(): List<InputDeviceInfo> {
         val manager = audioManager ?: return emptyList()
-        val devices = manager.getDevices(AudioManager.GET_DEVICES_INPUTS).map { device ->
-            RawInputDevice(
-                id = device.id,
-                type = device.type,
-                productName = device.productName?.toString().orEmpty(),
-                address = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) device.address.orEmpty() else "",
-            )
-        }
+        val devices = manager.getDevices(AudioManager.GET_DEVICES_INPUTS).map { it.toRawInputDevice() }
         return inputDeviceChoices(devices, label = ::inputDeviceLabel, typeLabel = ::deviceTypeLabel)
     }
 
@@ -613,6 +619,15 @@ class AudioCaptureController(
         val name = device.productName.trim()
         return if (name.isNotEmpty() && !name.equals(Build.MODEL, ignoreCase = true)) name else deviceTypeLabel(device.type)
     }
+
+    private fun routedDeviceLabel(device: AudioDeviceInfo): String = inputDeviceLabel(device.toRawInputDevice())
+
+    private fun AudioDeviceInfo.toRawInputDevice() = RawInputDevice(
+        id = id,
+        type = type,
+        productName = productName?.toString().orEmpty(),
+        address = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) address.orEmpty() else "",
+    )
 
     private fun applyPreferredDevice(recorder: AudioRecord) {
         val deviceId = preferredDeviceId ?: return
@@ -662,16 +677,14 @@ class AudioCaptureController(
         else -> "Microphone read failed with AudioRecord code $errorCode."
     }
 
-    private fun Int.audioSourceLabel(): String {
-        val ctx = context
-        return when (this) {
-            MediaRecorder.AudioSource.VOICE_PERFORMANCE -> ctx?.getString(R.string.source_voice_performance) ?: "Voice performance"
-            MediaRecorder.AudioSource.VOICE_RECOGNITION -> ctx?.getString(R.string.source_voice_recognition) ?: "Voice recognition"
-            MediaRecorder.AudioSource.MIC -> ctx?.getString(R.string.source_mic) ?: "Mic"
-            MediaRecorder.AudioSource.UNPROCESSED -> ctx?.getString(R.string.source_unprocessed) ?: "Unprocessed"
-            MediaRecorder.AudioSource.DEFAULT -> ctx?.getString(R.string.source_default) ?: "Android default"
-            else -> ctx?.getString(R.string.source_generic, this) ?: "Source $this"
-        }
+    /** The audio source's name for the log. The screen names the mic instead. */
+    private fun Int.audioSourceLabel(): String = when (this) {
+        MediaRecorder.AudioSource.VOICE_PERFORMANCE -> "VoicePerformance"
+        MediaRecorder.AudioSource.VOICE_RECOGNITION -> "VoiceRecognition"
+        MediaRecorder.AudioSource.MIC -> "Mic"
+        MediaRecorder.AudioSource.UNPROCESSED -> "Unprocessed"
+        MediaRecorder.AudioSource.DEFAULT -> "Default"
+        else -> "Source$this"
     }
 
     private companion object {

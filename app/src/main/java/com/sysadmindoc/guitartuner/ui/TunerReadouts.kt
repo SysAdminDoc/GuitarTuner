@@ -146,7 +146,7 @@ internal fun FrequencyReadout(
                 stringResource(
                     R.string.input_source_value,
                     inputLevel.sourceLabel,
-                    inputLevel.sampleRateHz,
+                    formatKilohertz(inputLevel.sampleRateHz),
                 )
             } else {
                 " "
@@ -459,6 +459,10 @@ internal fun stepA4Hz(current: Double, tenths: Int): Double =
 /** How far an A4 setting sits from 440 Hz, in cents. */
 internal fun centsFrom440(a4Hz: Double): Double =
     1200.0 * kotlin.math.ln(a4Hz / 440.0) / kotlin.math.ln(2.0)
+
+/** 48000 reads "48", 44100 reads "44.1". */
+internal fun formatKilohertz(hz: Int): String =
+    if (hz % 1000 == 0) (hz / 1000).toString() else formatOneDecimal(hz / 1000.0)
 
 internal fun formatWholeNumber(value: Double): String =
     String.format(Locale.US, "%.0f", value)

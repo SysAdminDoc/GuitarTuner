@@ -58,7 +58,7 @@
     <string name="tts_tune_down">%1$s，调低，%2$s 音分</string>
     <string name="action_measure_a4">通过麦克风测量 A4</string>
     <string name="setting_a4_calibration">A4 校准</string>
-    <string name="setting_cents_tolerance">音分容差</string>
+    <string name="setting_cents_tolerance">容差</string>
     <string name="cents_tolerance_value">%1$s cents</string>
     <string name="setting_noise_gate">噪音门限</string>
     <string name="setting_meter_style">表盘样式</string>
@@ -114,7 +114,7 @@
     <string name="confidence_value">%1$s 置信度</string>
     <string name="input_level_placeholder">输入 --</string>
     <string name="input_level_value">麦克风 %1$s，峰值 %2$s</string>
-    <string name="input_source_value">%1$s 源，%2$d Hz</string>
+    <string name="input_source_value">%1$s，%2$s kHz</string>
     <string name="file_no_custom_tunings">没有可导出的自定义调弦</string>
     <string name="file_error_too_large">调弦文件不能超过 512 KB。</string>
     <string name="file_error_read">无法读取该文件。请选择从 GuitarTuner 导出的 JSON 文件。</string>
@@ -171,12 +171,6 @@
     <string name="device_usb">USB 设备</string>
     <string name="device_usb_headset">USB 耳机</string>
     <string name="device_input_generic">输入 %1$d</string>
-    <string name="source_voice_performance">语音性能</string>
-    <string name="source_voice_recognition">语音识别</string>
-    <string name="source_mic">麦克风</string>
-    <string name="source_unprocessed">未处理</string>
-    <string name="source_default">Android 默认</string>
-    <string name="source_generic">源 %1$d</string>
     <string name="setting_note_naming">音名显示</string>
     <string name="note_naming_scientific">英文</string>
     <string name="note_naming_solfege">唱名</string>

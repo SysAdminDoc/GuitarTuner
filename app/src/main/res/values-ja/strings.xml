@@ -58,7 +58,7 @@
     <string name="tts_tune_down">%1$s、音を下げる、%2$sセント</string>
     <string name="action_measure_a4">マイクからA4を測定</string>
     <string name="setting_a4_calibration">A4キャリブレーション</string>
-    <string name="setting_cents_tolerance">セント許容範囲</string>
+    <string name="setting_cents_tolerance">許容範囲</string>
     <string name="cents_tolerance_value">%1$sセント</string>
     <string name="setting_noise_gate">ノイズゲート</string>
     <string name="setting_meter_style">メーターのスタイル</string>
@@ -114,7 +114,7 @@
     <string name="confidence_value">信頼度 %1$s</string>
     <string name="input_level_placeholder">入力 --</string>
     <string name="input_level_value">マイク %1$s、ピーク %2$s</string>
-    <string name="input_source_value">%1$sソース、%2$d Hz</string>
+    <string name="input_source_value">%1$s、%2$s kHz</string>
     <string name="file_no_custom_tunings">エクスポートするカスタムチューニングがありません</string>
     <string name="file_error_too_large">チューニングファイルは512 KB以下にしてください。</string>
     <string name="file_error_read">ファイルを読み込めませんでした。GuitarTunerから書き出したJSONファイルを選んでください。</string>
@@ -171,12 +171,6 @@
     <string name="device_usb">USBデバイス</string>
     <string name="device_usb_headset">USBヘッドセット</string>
     <string name="device_input_generic">入力 %1$d</string>
-    <string name="source_voice_performance">音声パフォーマンス</string>
-    <string name="source_voice_recognition">音声認識</string>
-    <string name="source_mic">マイク</string>
-    <string name="source_unprocessed">未処理</string>
-    <string name="source_default">Android既定</string>
-    <string name="source_generic">ソース %1$d</string>
     <string name="setting_note_naming">音名表記</string>
     <string name="note_naming_scientific">英米式</string>
     <string name="note_naming_solfege">ソルフェージュ</string>

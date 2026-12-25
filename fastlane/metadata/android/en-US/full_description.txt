@@ -16,7 +16,7 @@ Features:
 - Haptic in-tune confirmation (optional)
 - Freeze last note display after note decay
 - AMOLED dark theme with light and system options
-- Live microphone diagnostics (RMS, peak, source, sample rate)
+- Live input level, plus which mic is listening and its sample rate
 - TalkBack accessible tuning meter with live region announcements
 
 Privacy:

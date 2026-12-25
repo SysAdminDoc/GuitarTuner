@@ -57,7 +57,7 @@ internal fun listeningState(): TunerSessionState {
             rms = 0.08,
             peak = 0.21,
             readCount = 40,
-            sourceLabel = "Unprocessed",
+            sourceLabel = "Bottom mic",
             sampleRateHz = 48000,
         ),
     )

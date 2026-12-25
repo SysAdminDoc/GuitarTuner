@@ -58,7 +58,7 @@
     <string name="tts_tune_down">%1$s, baisse l\'accordage, %2$s cents</string>
     <string name="action_measure_a4">Mesurer A4 depuis le micro</string>
     <string name="setting_a4_calibration">Calibration A4</string>
-    <string name="setting_cents_tolerance">Tolérance en cents</string>
+    <string name="setting_cents_tolerance">Tolérance</string>
     <string name="cents_tolerance_value">%1$s cents</string>
     <string name="setting_noise_gate">Seuil de bruit</string>
     <string name="setting_meter_style">Style d\'affichage</string>
@@ -114,7 +114,7 @@
     <string name="confidence_value">%1$s confiance</string>
     <string name="input_level_placeholder">Entrée --</string>
     <string name="input_level_value">Micro %1$s, crête %2$s</string>
-    <string name="input_source_value">Source %1$s, %2$d Hz</string>
+    <string name="input_source_value">%1$s, %2$s kHz</string>
     <string name="file_no_custom_tunings">Aucun accordage personnalisé à exporter</string>
     <string name="file_error_too_large">Les fichiers d\'accordage doivent faire 512 Ko ou moins.</string>
     <string name="file_error_read">Impossible de lire ce fichier. Choisis un fichier JSON exporté depuis GuitarTuner.</string>
@@ -171,12 +171,6 @@
     <string name="device_usb">Appareil USB</string>
     <string name="device_usb_headset">Casque USB</string>
     <string name="device_input_generic">Entrée %1$d</string>
-    <string name="source_voice_performance">Performance vocale</string>
-    <string name="source_voice_recognition">Reconnaissance vocale</string>
-    <string name="source_mic">Micro</string>
-    <string name="source_unprocessed">Non traité</string>
-    <string name="source_default">Android par défaut</string>
-    <string name="source_generic">Source %1$d</string>
     <string name="setting_note_naming">Noms des notes</string>
     <string name="note_naming_scientific">Scientifique</string>
     <string name="note_naming_solfege">Solfège</string>

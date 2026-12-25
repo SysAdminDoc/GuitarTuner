@@ -58,7 +58,7 @@
     <string name="tts_tune_down">%1$s, tiefer stimmen, %2$s Cent</string>
     <string name="action_measure_a4">A4 vom Mikrofon messen</string>
     <string name="setting_a4_calibration">A4-Kalibrierung</string>
-    <string name="setting_cents_tolerance">Cent-Toleranz</string>
+    <string name="setting_cents_tolerance">Toleranz</string>
     <string name="cents_tolerance_value">%1$s Cent</string>
     <string name="setting_noise_gate">Rauschschwelle</string>
     <string name="setting_meter_style">Anzeigestil</string>
@@ -114,7 +114,7 @@
     <string name="confidence_value">%1$s Vertrauen</string>
     <string name="input_level_placeholder">Eingang --</string>
     <string name="input_level_value">Mikro %1$s, Spitze %2$s</string>
-    <string name="input_source_value">%1$s-Quelle, %2$d Hz</string>
+    <string name="input_source_value">%1$s, %2$s kHz</string>
     <string name="file_no_custom_tunings">Keine benutzerdefinierten Stimmungen zum Exportieren</string>
     <string name="file_error_too_large">Stimmungsdateien dürfen höchstens 512 KB groß sein.</string>
     <string name="file_error_read">Datei konnte nicht gelesen werden. Wähle eine aus GuitarTuner exportierte JSON-Datei.</string>
@@ -171,12 +171,6 @@
     <string name="device_usb">USB-Gerät</string>
     <string name="device_usb_headset">USB-Headset</string>
     <string name="device_input_generic">Eingang %1$d</string>
-    <string name="source_voice_performance">Sprachleistung</string>
-    <string name="source_voice_recognition">Spracherkennung</string>
-    <string name="source_mic">Mikrofon</string>
-    <string name="source_unprocessed">Unverarbeitet</string>
-    <string name="source_default">Android-Standard</string>
-    <string name="source_generic">Quelle %1$d</string>
     <string name="setting_note_naming">Notenbezeichnung</string>
     <string name="note_naming_scientific">Wissenschaftlich</string>
     <string name="note_naming_solfege">Solfege</string>

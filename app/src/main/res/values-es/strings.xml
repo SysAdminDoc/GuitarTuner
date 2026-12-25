@@ -58,7 +58,7 @@
     <string name="tts_tune_down">%1$s, baja la afinación, %2$s cents</string>
     <string name="action_measure_a4">Medir A4 desde el micrófono</string>
     <string name="setting_a4_calibration">Calibración A4</string>
-    <string name="setting_cents_tolerance">Tolerancia en cents</string>
+    <string name="setting_cents_tolerance">Tolerancia</string>
     <string name="cents_tolerance_value">%1$s cents</string>
     <string name="setting_noise_gate">Puerta de ruido</string>
     <string name="setting_meter_style">Estilo del medidor</string>
@@ -114,7 +114,7 @@
     <string name="confidence_value">%1$s confianza</string>
     <string name="input_level_placeholder">Entrada --</string>
     <string name="input_level_value">Mic %1$s, pico %2$s</string>
-    <string name="input_source_value">Fuente %1$s, %2$d Hz</string>
+    <string name="input_source_value">%1$s, %2$s kHz</string>
     <string name="file_no_custom_tunings">No hay afinaciones personalizadas para exportar</string>
     <string name="file_error_too_large">Los archivos de afinación deben medir 512 KB o menos.</string>
     <string name="file_error_read">No se pudo leer ese archivo. Elige un archivo JSON exportado desde GuitarTuner.</string>
@@ -171,12 +171,6 @@
     <string name="device_usb">Dispositivo USB</string>
     <string name="device_usb_headset">Auriculares USB</string>
     <string name="device_input_generic">Entrada %1$d</string>
-    <string name="source_voice_performance">Rendimiento de voz</string>
-    <string name="source_voice_recognition">Reconocimiento de voz</string>
-    <string name="source_mic">Micrófono</string>
-    <string name="source_unprocessed">Sin procesar</string>
-    <string name="source_default">Android predeterminado</string>
-    <string name="source_generic">Fuente %1$d</string>
     <string name="setting_note_naming">Nombres de notas</string>
     <string name="note_naming_scientific">Científico</string>
     <string name="note_naming_solfege">Solfeo</string>

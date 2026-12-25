@@ -58,7 +58,7 @@
     <string name="tts_tune_down">%1$s, 음을 내리세요, %2$s cents</string>
     <string name="action_measure_a4">마이크로 A4 측정</string>
     <string name="setting_a4_calibration">A4 캘리브레이션</string>
-    <string name="setting_cents_tolerance">cents 허용 범위</string>
+    <string name="setting_cents_tolerance">허용 범위</string>
     <string name="cents_tolerance_value">%1$s cents</string>
     <string name="setting_noise_gate">노이즈 게이트</string>
     <string name="setting_meter_style">미터 스타일</string>
@@ -114,7 +114,7 @@
     <string name="confidence_value">%1$s 신뢰도</string>
     <string name="input_level_placeholder">입력 --</string>
     <string name="input_level_value">마이크 %1$s, 피크 %2$s</string>
-    <string name="input_source_value">%1$s 소스, %2$d Hz</string>
+    <string name="input_source_value">%1$s, %2$s kHz</string>
     <string name="file_no_custom_tunings">내보낼 사용자 지정 튜닝이 없습니다</string>
     <string name="file_error_too_large">튜닝 파일은 512 KB 이하여야 합니다.</string>
     <string name="file_error_read">파일을 읽을 수 없습니다. GuitarTuner에서 내보낸 JSON 파일을 고르세요.</string>
@@ -171,12 +171,6 @@
     <string name="device_usb">USB 장치</string>
     <string name="device_usb_headset">USB 헤드셋</string>
     <string name="device_input_generic">입력 %1$d</string>
-    <string name="source_voice_performance">음성 성능</string>
-    <string name="source_voice_recognition">음성 인식</string>
-    <string name="source_mic">마이크</string>
-    <string name="source_unprocessed">미처리</string>
-    <string name="source_default">Android 기본</string>
-    <string name="source_generic">소스 %1$d</string>
     <string name="setting_note_naming">음이름 표기</string>
     <string name="note_naming_scientific">과학적</string>
     <string name="note_naming_solfege">솔페지오</string>

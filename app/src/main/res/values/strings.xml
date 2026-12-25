@@ -58,7 +58,7 @@
     <string name="tts_tune_down">%1$s, tune down, %2$s cents</string>
     <string name="action_measure_a4">Measure A4 from microphone</string>
     <string name="setting_a4_calibration">A4 calibration</string>
-    <string name="setting_cents_tolerance">Cents tolerance</string>
+    <string name="setting_cents_tolerance">Tolerance</string>
     <string name="cents_tolerance_value">%1$s cents</string>
     <string name="setting_noise_gate">Noise gate</string>
     <string name="setting_meter_style">Meter style</string>
@@ -114,7 +114,7 @@
     <string name="confidence_value">%1$s confidence</string>
     <string name="input_level_placeholder">Input --</string>
     <string name="input_level_value">Mic %1$s, peak %2$s</string>
-    <string name="input_source_value">%1$s source, %2$d Hz</string>
+    <string name="input_source_value">%1$s, %2$s kHz</string>
     <string name="file_no_custom_tunings">No custom tunings to export</string>
     <string name="file_error_too_large">Tuning files must be 512 KB or smaller.</string>
     <string name="file_error_read">Couldn\'t read that file. Pick a JSON file exported from GuitarTuner.</string>
@@ -171,12 +171,6 @@
     <string name="device_usb">USB device</string>
     <string name="device_usb_headset">USB headset</string>
     <string name="device_input_generic">Input %1$d</string>
-    <string name="source_voice_performance">Voice performance</string>
-    <string name="source_voice_recognition">Voice recognition</string>
-    <string name="source_mic">Mic</string>
-    <string name="source_unprocessed">Unprocessed</string>
-    <string name="source_default">Android default</string>
-    <string name="source_generic">Source %1$d</string>
     <string name="setting_note_naming">Note names</string>
     <string name="note_naming_scientific">Scientific</string>
     <string name="note_naming_solfege">Solfege</string>
