@@ -337,6 +337,11 @@ private fun TunerRoute(quickTune: Boolean = false) {
                     tonePlayer.play(frequencyHz)
                 },
                 tuningFileMessage = tuningFileMessage,
+                onUndoImport = {
+                    (tuningFileMessage as? TuningFileMessage.Imported)?.let { imported ->
+                        scope.launch { tuningFileMessage = stateHolder.undoImport(imported) }
+                    }
+                },
                 onShowPrivacy = { showPrivacy = true },
             )
         }

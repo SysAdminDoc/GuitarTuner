@@ -14,6 +14,7 @@
 - The build runs on Gradle 9.9.4 and checks the Gradle download against its published checksum. Version 9.5.1 was covered by twelve security advisories from this year.
 - Stop always leaves the tuner stopped. A last bit of audio that arrived just after you tapped Stop could flip the screen back to Listening.
 - Reference tones for low strings have overtones, like a plucked string. A phone speaker can't play much of a bass or low E fundamental, so the old pure tone was hard to hear. Tones above 250 Hz sound the same as before.
+- Importing a tuning file adds its tunings to the ones you've saved. It used to replace the whole list. A tuning with the same id is updated, and the import message has an Undo button that brings the earlier list back.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

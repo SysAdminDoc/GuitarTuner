@@ -35,13 +35,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: the frame length follows the lowest string in play, 8,192 or more when it sits below 50 Hz. Synthesized 41.20 Hz and 30.87 Hz string tones with a second harmonic louder than the fundamental read within 2 cents. Guitar and ukulele tunings keep the 4,096 frame.
   Complexity: M
 
-- [ ] (P2) Importing a tuning file wipes the tunings already saved
-  Why: import replaces the whole stored list with the file's contents. There's no merge and no way back.
-  Evidence: `settings/CustomTuningRepository.kt` lines 65 to 73.
-  Touches: `settings/CustomTuningRepository.kt`, `ui/TunerStateHolder.kt` (`processImport`), `ui/TuningFileMessage.kt`, strings in 8 locales.
-  Acceptance: importing a file with 2 tunings into a store holding 3 others leaves 5, a tuning with the same id is replaced, and the import message carries an Undo that restores the earlier list.
-  Complexity: S
-
 - [ ] (P2) Microphones plugged in after launch never appear in the input list
   Why: the list is read once per controller, and choosing a device while listening does nothing until the next start.
   Evidence: `MainActivity.kt:86`, `audio/AudioCaptureController.kt` lines 164 to 166, https://developer.android.com/reference/android/media/AudioDeviceCallback, https://github.com/rohankhayech/Choona/issues/78

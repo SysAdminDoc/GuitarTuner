@@ -208,4 +208,6 @@
     <string name="session_complete">チューニング完了</string>
     <string name="session_cents_value">%1$s セント</string>
     <string name="session_dismiss">OK</string>
+    <string name="action_undo">元に戻す</string>
+    <string name="file_import_undone">インポートを取り消しました。以前のチューニングに戻りました。</string>
 </resources>

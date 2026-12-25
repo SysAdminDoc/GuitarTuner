@@ -78,6 +78,7 @@ fun TunerScreen(
     onImportTunings: () -> Unit,
     onExportTunings: () -> Unit,
     tuningFileMessage: TuningFileMessage?,
+    onUndoImport: () -> Unit = {},
     inputDevices: List<InputDeviceInfo>,
     selectedDeviceId: Int?,
     onInputDeviceSelected: (Int?) -> Unit,
@@ -294,6 +295,7 @@ fun TunerScreen(
                             onInputDeviceSelected = onInputDeviceSelected,
                             onPlayTone = onPlayTone,
                             tuningFileMessage = tuningFileMessage,
+                            onUndoImport = onUndoImport,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -365,6 +367,7 @@ fun TunerScreen(
                         onInputDeviceSelected = onInputDeviceSelected,
                         onPlayTone = onPlayTone,
                         tuningFileMessage = tuningFileMessage,
+                        onUndoImport = onUndoImport,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }

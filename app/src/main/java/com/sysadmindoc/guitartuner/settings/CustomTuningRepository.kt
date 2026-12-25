@@ -2,6 +2,7 @@ package com.sysadmindoc.guitartuner.settings
 
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -53,23 +54,37 @@ class CustomTuningRepository(
                 ?.let { CustomTuningJsonCodec.decode(it) }
                 ?.tunings
                 ?: emptyList()
-            val updated = existing.filterNot { it.id == tuningId }
-            if (updated.isEmpty()) {
-                preferences.remove(CustomTuningsJsonKey)
-            } else {
-                preferences[CustomTuningsJsonKey] = CustomTuningJsonCodec.encode(updated)
-            }
+            preferences.storeTunings(existing.filterNot { it.id == tuningId })
         }
     }
 
-    suspend fun replaceFromJson(source: String): CustomTuningImportResult {
+    /** Adds the file's tunings to the saved ones. A saved tuning with the same id is replaced. */
+    suspend fun mergeFromJson(source: String): CustomTuningImportResult {
         val result = CustomTuningJsonCodec.decode(source)
         if (result.errors.isNotEmpty()) return result
 
         dataStore.edit { preferences ->
-            preferences[CustomTuningsJsonKey] = CustomTuningJsonCodec.encode(result.tunings)
+            val existing = preferences[CustomTuningsJsonKey]
+                ?.let { CustomTuningJsonCodec.decode(it) }
+                ?.tunings
+                ?: emptyList()
+            val importedIds = result.tunings.map { it.id }.toSet()
+            preferences.storeTunings(existing.filterNot { it.id in importedIds } + result.tunings)
         }
         return result
+    }
+
+    /** Puts back a list read before an import, which is what Undo does. */
+    suspend fun restoreTunings(tunings: List<TuningDefinition>) {
+        dataStore.edit { preferences -> preferences.storeTunings(tunings) }
+    }
+
+    private fun MutablePreferences.storeTunings(tunings: List<TuningDefinition>) {
+        if (tunings.isEmpty()) {
+            remove(CustomTuningsJsonKey)
+        } else {
+            this[CustomTuningsJsonKey] = CustomTuningJsonCodec.encode(tunings)
+        }
     }
 
     private companion object {

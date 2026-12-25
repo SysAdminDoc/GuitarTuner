@@ -208,4 +208,6 @@
     <string name="session_complete">Afinação concluída</string>
     <string name="session_cents_value">%1$s cents</string>
     <string name="session_dismiss">OK</string>
+    <string name="action_undo">Desfazer</string>
+    <string name="file_import_undone">Importação desfeita. Suas afinações anteriores voltaram.</string>
 </resources>

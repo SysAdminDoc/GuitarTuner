@@ -208,4 +208,6 @@
     <string name="session_complete">Tuning complete</string>
     <string name="session_cents_value">%1$s cents</string>
     <string name="session_dismiss">OK</string>
+    <string name="action_undo">Undo</string>
+    <string name="file_import_undone">Import undone. Your earlier tunings are back.</string>
 </resources>

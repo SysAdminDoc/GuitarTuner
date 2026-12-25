@@ -54,6 +54,7 @@ internal fun TunerSettingsPanel(
     onInputDeviceSelected: (Int?) -> Unit,
     onPlayTone: (Double) -> Unit,
     tuningFileMessage: TuningFileMessage?,
+    onUndoImport: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val hasCustomTunings = tunings.any { !it.isBuiltIn }
@@ -110,6 +111,7 @@ internal fun TunerSettingsPanel(
             onImportTunings = onImportTunings,
             onExportTunings = onExportTunings,
             tuningFileMessage = tuningFileMessage,
+            onUndoImport = onUndoImport,
         )
     }
 }

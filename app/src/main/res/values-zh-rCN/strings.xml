@@ -208,4 +208,6 @@
     <string name="session_complete">调弦完成</string>
     <string name="session_cents_value">%1$s 音分</string>
     <string name="session_dismiss">确定</string>
+    <string name="action_undo">撤销</string>
+    <string name="file_import_undone">已撤销导入，之前的调弦已恢复。</string>
 </resources>

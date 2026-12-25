@@ -13,6 +13,7 @@ import com.sysadmindoc.guitartuner.tuning.TuningCatalog
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class TunerStateHolder(
@@ -104,15 +105,21 @@ class TunerStateHolder(
     suspend fun processImport(source: String): TuningFileMessage {
         if (source.length > MaxImportFileSize) return TuningFileMessage.FileTooLarge
         return try {
-            val result = customTuningRepository.replaceFromJson(source)
+            val before = customTuningRepository.customTunings.first()
+            val result = customTuningRepository.mergeFromJson(source)
             if (result.errors.isEmpty()) {
-                TuningFileMessage.Imported(result.tunings.size)
+                TuningFileMessage.Imported(result.tunings.size, previousTunings = before)
             } else {
                 TuningFileMessage.Error(result.errors.joinToString(separator = "\n"))
             }
         } catch (_: Exception) {
             TuningFileMessage.ReadError
         }
+    }
+
+    suspend fun undoImport(imported: TuningFileMessage.Imported): TuningFileMessage {
+        customTuningRepository.restoreTunings(imported.previousTunings)
+        return TuningFileMessage.ImportUndone
     }
 
     fun buildExportJson(catalog: TuningCatalog): Pair<String, TuningFileMessage>? {

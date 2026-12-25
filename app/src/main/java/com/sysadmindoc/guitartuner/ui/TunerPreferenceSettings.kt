@@ -9,7 +9,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -253,6 +255,7 @@ internal fun FilesSection(
     onImportTunings: () -> Unit,
     onExportTunings: () -> Unit,
     tuningFileMessage: TuningFileMessage?,
+    onUndoImport: () -> Unit,
 ) {
     SettingsSection(
         title = stringResource(R.string.section_files),
@@ -280,15 +283,16 @@ internal fun FilesSection(
                 Text(stringResource(R.string.action_export))
             }
         }
-        TuningFileMessageBanner(tuningFileMessage)
+        TuningFileMessageBanner(tuningFileMessage, onUndoImport)
     }
 }
 
 @Composable
-private fun TuningFileMessageBanner(message: TuningFileMessage?) {
+private fun TuningFileMessageBanner(message: TuningFileMessage?, onUndoImport: () -> Unit) {
     if (message == null) return
     val text = when (message) {
         is TuningFileMessage.Imported -> stringResource(R.string.file_imported_tunings, message.count)
+        TuningFileMessage.ImportUndone -> stringResource(R.string.file_import_undone)
         is TuningFileMessage.Exported -> stringResource(R.string.file_exported_tunings, message.count)
         TuningFileMessage.NoCustomTunings -> stringResource(R.string.file_no_custom_tunings)
         is TuningFileMessage.Error -> message.text
@@ -314,10 +318,22 @@ private fun TuningFileMessageBanner(message: TuningFileMessage?) {
             MaterialTheme.colorScheme.onSecondaryContainer
         },
     ) {
-        Text(
-            text = text,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        Row(
+            modifier = Modifier.padding(start = 12.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = text,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(vertical = 10.dp),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (message is TuningFileMessage.Imported) {
+                TextButton(onClick = onUndoImport) {
+                    Text(stringResource(R.string.action_undo))
+                }
+            }
+        }
     }
 }

@@ -208,4 +208,6 @@
     <string name="session_complete">Accordage terminé</string>
     <string name="session_cents_value">%1$s cents</string>
     <string name="session_dismiss">OK</string>
+    <string name="action_undo">Annuler</string>
+    <string name="file_import_undone">Import annulé. Tes accordages précédents sont de retour.</string>
 </resources>
