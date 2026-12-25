@@ -8,12 +8,6 @@ Actionable work only. Historical and completed roadmap material is archived in C
   Acceptance: profile generated on a physical phone and bundled in the release; a macrobenchmark shows a measurable cold-start improvement.
   Complexity: S
 
-- [ ] (P3) Fullscreen sizing on small phones and tablets
-  Why: v0.2.0 caps fullscreen text by height as well as width, but it hasn't been looked at on a small phone or a tablet.
-  Where: ui/FullscreenTunerView.kt.
-  Acceptance: no clipping or overflow on a 360dp phone and a tablet-sized window.
-  Complexity: S
-
 ## Research-Driven Additions
 
 Evidence and sources for each item are in RESEARCH.md. Paths are relative to `app/src/main/java/com/sysadmindoc/guitartuner/` unless they start with `app/` or `gradle/`.
