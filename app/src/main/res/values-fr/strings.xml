@@ -257,4 +257,12 @@
     <string name="import_issue_offset">le décalage doit être compris entre -50 et 50 cents.</string>
     <string name="setting_lock_screen">Afficher par-dessus l’écran de verrouillage</string>
     <string name="setting_lock_screen_helper">Accordez entre deux morceaux sans déverrouiller. Seul l’accordeur s’affiche, le reste du téléphone reste verrouillé.</string>
+    <string name="privacy_crash_title">Rapports de plantage</string>
+    <string name="privacy_crash_none">Aucun plantage enregistré. Si l’application plante un jour, un court rapport reste ici sur le téléphone pour que vous puissiez le joindre à un signalement.</string>
+    <string name="privacy_crash_kept">Rapports de plantage gardés sur ce téléphone : %1$d. Chacun contient l’erreur, la version de l’application et celle d’Android, jamais d’audio ni ce que vous avez saisi. Rien ne quitte le téléphone sauf si vous le partagez.</string>
+    <string name="action_share_crash_reports">Partager</string>
+    <string name="action_delete_crash_reports">Supprimer</string>
+    <string name="crash_reports_deleted">Rapports de plantage supprimés</string>
+    <string name="crash_reports_share_title">Partager les rapports de plantage</string>
+    <string name="crash_reports_no_app">Aucune application de ce téléphone ne peut partager du texte.</string>
 </resources>

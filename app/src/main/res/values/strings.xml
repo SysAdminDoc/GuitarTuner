@@ -257,4 +257,12 @@
     <string name="import_issue_offset">the offset has to be between -50 and 50 cents.</string>
     <string name="setting_lock_screen">Show over the lock screen</string>
     <string name="setting_lock_screen_helper">Tune between songs without unlocking. Only the tuner shows, and the rest of the phone stays locked.</string>
+    <string name="privacy_crash_title">Crash reports</string>
+    <string name="privacy_crash_none">No crashes recorded. If the app ever crashes, a short report stays here on the phone so you can add it to a bug report.</string>
+    <string name="privacy_crash_kept">Crash reports kept on this phone: %1$d. Each holds the error, the app version and the Android version, never audio or anything you typed. Nothing leaves the phone unless you share it.</string>
+    <string name="action_share_crash_reports">Share</string>
+    <string name="action_delete_crash_reports">Delete</string>
+    <string name="crash_reports_deleted">Crash reports deleted</string>
+    <string name="crash_reports_share_title">Share crash reports</string>
+    <string name="crash_reports_no_app">No app on this phone can share text.</string>
 </resources>

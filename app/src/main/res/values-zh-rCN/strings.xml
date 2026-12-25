@@ -257,4 +257,12 @@
     <string name="import_issue_offset">偏移必须在 -50 至 50 cents 之间。</string>
     <string name="setting_lock_screen">在锁屏上显示</string>
     <string name="setting_lock_screen_helper">在歌曲之间无需解锁即可调音。只显示调音器，手机其余部分保持锁定。</string>
+    <string name="privacy_crash_title">崩溃报告</string>
+    <string name="privacy_crash_none">没有崩溃记录。如果应用崩溃，会在手机上留下一份简短报告，方便你附在问题反馈里。</string>
+    <string name="privacy_crash_kept">保存在这部手机上的崩溃报告：%1$d 份。每份只包含错误、应用版本和 Android 版本，绝不包含音频或你输入的内容。除非你分享，否则不会离开手机。</string>
+    <string name="action_share_crash_reports">分享</string>
+    <string name="action_delete_crash_reports">删除</string>
+    <string name="crash_reports_deleted">已删除崩溃报告</string>
+    <string name="crash_reports_share_title">分享崩溃报告</string>
+    <string name="crash_reports_no_app">这部手机上没有可以分享文本的应用。</string>
 </resources>

@@ -257,4 +257,12 @@
     <string name="import_issue_offset">오프셋은 -50~50 cents 사이여야 합니다.</string>
     <string name="setting_lock_screen">잠금 화면 위에 표시</string>
     <string name="setting_lock_screen_helper">곡 사이에 잠금을 풀지 않고 튜닝합니다. 튜너만 보이고 나머지는 잠긴 상태로 유지됩니다.</string>
+    <string name="privacy_crash_title">오류 보고서</string>
+    <string name="privacy_crash_none">기록된 오류가 없습니다. 앱이 비정상 종료되면 짧은 보고서가 이 휴대전화에 남아 버그 신고에 첨부할 수 있습니다.</string>
+    <string name="privacy_crash_kept">이 휴대전화에 저장된 오류 보고서: %1$d개. 오류, 앱 버전, Android 버전만 담기며 오디오나 입력한 내용은 담기지 않습니다. 공유하지 않으면 휴대전화 밖으로 나가지 않습니다.</string>
+    <string name="action_share_crash_reports">공유</string>
+    <string name="action_delete_crash_reports">삭제</string>
+    <string name="crash_reports_deleted">오류 보고서를 삭제했습니다</string>
+    <string name="crash_reports_share_title">오류 보고서 공유</string>
+    <string name="crash_reports_no_app">이 휴대전화에는 텍스트를 공유할 수 있는 앱이 없습니다.</string>
 </resources>

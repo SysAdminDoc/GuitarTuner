@@ -257,4 +257,12 @@
     <string name="import_issue_offset">Der Versatz muss zwischen -50 und 50 Cent liegen.</string>
     <string name="setting_lock_screen">Über dem Sperrbildschirm zeigen</string>
     <string name="setting_lock_screen_helper">Zwischen den Songs stimmen, ohne zu entsperren. Nur der Stimmer ist sichtbar, der Rest des Telefons bleibt gesperrt.</string>
+    <string name="privacy_crash_title">Absturzberichte</string>
+    <string name="privacy_crash_none">Keine Abstürze aufgezeichnet. Falls die App einmal abstürzt, bleibt hier auf dem Telefon ein kurzer Bericht, den du einer Fehlermeldung beilegen kannst.</string>
+    <string name="privacy_crash_kept">Auf diesem Telefon gespeicherte Absturzberichte: %1$d. Jeder enthält den Fehler, die App-Version und die Android-Version, nie Audio oder etwas, das du eingegeben hast. Nichts verlässt das Telefon, außer du teilst es.</string>
+    <string name="action_share_crash_reports">Teilen</string>
+    <string name="action_delete_crash_reports">Löschen</string>
+    <string name="crash_reports_deleted">Absturzberichte gelöscht</string>
+    <string name="crash_reports_share_title">Absturzberichte teilen</string>
+    <string name="crash_reports_no_app">Keine App auf diesem Telefon kann Text teilen.</string>
 </resources>

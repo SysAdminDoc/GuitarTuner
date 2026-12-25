@@ -257,4 +257,12 @@
     <string name="import_issue_offset">o ajuste precisa ficar entre -50 e 50 cents.</string>
     <string name="setting_lock_screen">Mostrar sobre a tela de bloqueio</string>
     <string name="setting_lock_screen_helper">Afine entre as músicas sem desbloquear. Só o afinador aparece, e o resto do celular continua bloqueado.</string>
+    <string name="privacy_crash_title">Relatórios de falhas</string>
+    <string name="privacy_crash_none">Nenhuma falha registrada. Se o app falhar, um relatório curto fica aqui no celular para você anexar a um aviso de erro.</string>
+    <string name="privacy_crash_kept">Relatórios de falhas guardados neste celular: %1$d. Cada um traz o erro, a versão do app e a do Android, nunca áudio nem nada que você digitou. Nada sai do celular a menos que você compartilhe.</string>
+    <string name="action_share_crash_reports">Compartilhar</string>
+    <string name="action_delete_crash_reports">Excluir</string>
+    <string name="crash_reports_deleted">Relatórios de falhas excluídos</string>
+    <string name="crash_reports_share_title">Compartilhar relatórios de falhas</string>
+    <string name="crash_reports_no_app">Nenhum app deste celular consegue compartilhar texto.</string>
 </resources>

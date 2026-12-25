@@ -103,9 +103,11 @@ The Import button takes a file shaped like this:
 
 The manifest asks for `RECORD_AUDIO` and nothing else. Audio is analyzed in memory while the tuner is on screen and is never saved or uploaded. Settings and custom tunings stay on the phone and go away when you clear the app's data or uninstall it.
 
+If the app crashes, it keeps a short report on the phone (the error, the app version and the Android version, never audio or anything you typed). Only the last five are kept. The privacy screen shows how many there are and lets you share or delete them, and nothing leaves the phone unless you share it.
+
 ## Build
 
-You'll need JDK 21 and Android SDK platform 36. The Gradle wrapper handles the rest.
+You'll need JDK 21 and Android SDK platform 37.2. The Gradle wrapper handles the rest.
 
 ```powershell
 $env:JAVA_HOME = "<path to JDK 21>"

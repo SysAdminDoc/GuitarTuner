@@ -71,10 +71,3 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Touches: `tuning/TuningAnalyzer.kt`, `ui/TunerReadouts.kt`, strings in 8 locales.
   Acceptance: after three different strings in a row read the same whole number of semitones from their targets, the guidance line says the guitar is that many semitones low or high.
   Complexity: M
-
-- [ ] (P3) Local crash log
-  Why: there's no record of a crash that a user could attach to a report, and nothing leaves the phone today. A log kept on the phone keeps it that way.
-  Evidence: no uncaught exception handler under `app/src/main` (grep, 2026-12-25).
-  Touches: new `GuitarTunerApp.kt` application class, `app/src/main/AndroidManifest.xml`, `ui/PrivacyScreen.kt`, strings in 8 locales.
-  Acceptance: an uncaught exception writes its stack trace, the app version and the Android version to a file in the app's private storage, capped at the last 5 crashes. The privacy screen can share or delete it. No audio and nothing typed by the user is in it.
-  Complexity: S

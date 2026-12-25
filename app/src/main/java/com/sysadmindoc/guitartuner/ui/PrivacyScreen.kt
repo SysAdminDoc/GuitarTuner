@@ -1,9 +1,13 @@
 package com.sysadmindoc.guitartuner.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,14 +16,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.sysadmindoc.guitartuner.CrashLog
 import com.sysadmindoc.guitartuner.R
 
 @Composable
@@ -80,12 +91,78 @@ fun PrivacyScreen(
                     )
                 }
             }
+            CrashReportsPanel()
             Button(
                 onClick = onBack,
                 modifier = Modifier.fillMaxWidth(),
                 shape = PanelShape,
             ) {
                 Text(stringResource(R.string.privacy_done))
+            }
+        }
+    }
+}
+
+/** The crash reports kept on the phone, with Share and Delete. Delete is immediate, with a toast. */
+@Composable
+private fun CrashReportsPanel() {
+    val context = LocalContext.current
+    val folder = remember { CrashLog.folder(context) }
+    var count by remember { mutableIntStateOf(CrashLog.reports(folder).size) }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = PanelShape,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            PrivacyPoint(
+                title = stringResource(R.string.privacy_crash_title),
+                body = if (count == 0) {
+                    stringResource(R.string.privacy_crash_none)
+                } else {
+                    stringResource(R.string.privacy_crash_kept, count)
+                },
+            )
+            if (count > 0) {
+                val shareTitle = stringResource(R.string.crash_reports_share_title)
+                val noApp = stringResource(R.string.crash_reports_no_app)
+                val deleted = stringResource(R.string.crash_reports_deleted)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            val send = Intent(Intent.ACTION_SEND)
+                                .setType("text/plain")
+                                .putExtra(Intent.EXTRA_TEXT, CrashLog.combinedText(folder))
+                            try {
+                                context.startActivity(Intent.createChooser(send, shareTitle))
+                            } catch (_: ActivityNotFoundException) {
+                                Toast.makeText(context, noApp, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = PanelShape,
+                    ) {
+                        Text(stringResource(R.string.action_share_crash_reports))
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            CrashLog.deleteAll(folder)
+                            count = CrashLog.reports(folder).size
+                            Toast.makeText(context, deleted, Toast.LENGTH_SHORT).show()
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = PanelShape,
+                    ) {
+                        Text(stringResource(R.string.action_delete_crash_reports))
+                    }
+                }
             }
         }
     }

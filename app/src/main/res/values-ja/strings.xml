@@ -257,4 +257,12 @@
     <string name="import_issue_offset">オフセットは-50〜50セントにしてください。</string>
     <string name="setting_lock_screen">ロック画面の上に表示</string>
     <string name="setting_lock_screen_helper">曲の合間にロックを解除せずにチューニングできます。表示されるのはチューナーだけで、ほかはロックされたままです。</string>
+    <string name="privacy_crash_title">クラッシュレポート</string>
+    <string name="privacy_crash_none">クラッシュの記録はありません。アプリがクラッシュした場合は、短いレポートがこの端末に残るので、不具合報告に添付できます。</string>
+    <string name="privacy_crash_kept">この端末に保存されているクラッシュレポート：%1$d件。エラー、アプリのバージョン、Androidのバージョンだけを含み、音声や入力した内容は含みません。共有しない限り端末の外には出ません。</string>
+    <string name="action_share_crash_reports">共有</string>
+    <string name="action_delete_crash_reports">削除</string>
+    <string name="crash_reports_deleted">クラッシュレポートを削除しました</string>
+    <string name="crash_reports_share_title">クラッシュレポートを共有</string>
+    <string name="crash_reports_no_app">この端末にはテキストを共有できるアプリがありません。</string>
 </resources>
