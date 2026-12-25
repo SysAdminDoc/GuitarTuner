@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- Every screen got a design pass. Buttons, chips and panels share one set of corner sizes and borders, the main buttons carry icons, readings use even-width digits so they don't jitter, and colors fade between states instead of jumping.
+- The meter needle springs to each reading and fades out when nothing is heard. The green band in the middle is as wide as your cents tolerance, so you can see what counts as in tune.
+- In Auto mode, the string the tuner is hearing gets an outline in the row under the note before it's ticked.
+- Full screen grows the note to fill the display so you can read it from across a room, and shows the cents under the direction.
+- Settings are split into Display, Feedback and Behavior. Each stepper and each less obvious control has a line under it saying what it does, and the steppers line up in one column.
+- The privacy line under the meter is one tappable row with a Details link. It replaces the separate Privacy details button.
+- The Edit and favorite buttons name the tuning they act on, like "Edit Drop D".
+- New tunings in the editor start from standard tuning, so you only change the strings that differ.
+- The intonation check shows which step you're on, and it has a button to turn the microphone on when it's off. Before, it only said the mic was off.
+- Measure A4 shows the new value when it hears a steady A and says so when it can't. It used to do nothing visible on a miss.
+- Deleting a custom tuning shows a short confirmation, and Export says why it's greyed out when you have no custom tunings.
+- Microphone errors show a short label at the top and the full message, with what to do next, in red on the meter. Error and status messages are plainer too, like "The microphone stopped. Tap Start listening to try again."
+- Cents read as a plain signed number with a real minus sign, and the "In tune" label sits right under the center of the meter.
+- The tuning editor's error named the wrong string. A bad value on the low E said string 1 instead of string 6.
+- The app sets the status bar style from the theme it draws, so the light theme gets dark status bar icons.
+- TalkBack no longer reads the status dot and each setting's checkbox a second time.
+- Stop listening and Full screen stay the same height when a large font size wraps one of them.
+- The microphone picker names each mic, like "Bottom mic" and "Back mic", and leaves out the phone call and screen recording inputs. A Galaxy S25 used to list its model name four times with no way to tell the buttons apart.
+- A Bluetooth mic shows as "Bluetooth headset" in the picker. It used to say "Bluetooth SCO".
+- Hints under the meter use a smaller size than the tune up, tune down and in tune directions, so a long hint fits on two lines and the privacy row stays in view. The silent-mic hint is shorter too.
+- The input level no longer sends TalkBack and other accessibility services a stream of updates in a quiet room, and it reads "Mic 0%, peak 1%" where it used to read a slash.
 - Status and hint text reads as plain sentences in all 8 languages. "Mic open; no sound reaching it" is now "Mic is open but hears nothing", and the mode helper is three short sentences instead of one stitched with semicolons.
 - German, Spanish, French and Portuguese have their umlauts and accents back. The text had been typed without them, so German showed "Hoeher stimmen" where it now shows "Höher stimmen".
 - The silent-mic hint points at the Input reading you can see on screen. It used to mention a "Mic" value that isn't shown anywhere.

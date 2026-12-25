@@ -38,7 +38,7 @@ GuitarTuner is an open-source Android tuner for acoustic guitar. It listens thro
 - An optional setting to show the tuner over the lock screen, so you can tune between songs without unlocking. It's off until you turn it on.
 - Scientific (E2) or solfege (Mi2) note names.
 - TalkBack support, with the app translated into English, German, Spanish, Portuguese, French, Japanese, Korean and Simplified Chinese.
-- AMOLED dark theme by default, with light and system options.
+- Follows the phone's dark or light setting out of the box. You can also pin the AMOLED black dark theme or the light theme under Display.
 
 ## Install
 
