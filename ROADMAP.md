@@ -37,13 +37,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: in Guided mode on a string below 100 Hz, after about 5 seconds of sound with no stable reading, the guidance line suggests the 12th-fret harmonic, and a tone at twice the target reads as that string in tune.
   Complexity: S
 
-- [ ] (P3) Tick the strings already in tune in Auto mode
-  Why: Guided mode keeps a result per string and Auto mode forgets each string as soon as the next one sounds.
-  Evidence: `ui/TunerScreen.kt` (`sessionResults` is only written for the guided string), https://github.com/wanderwildwood/onsa/releases/tag/v0.1.59, https://github.com/guilhermefeitosa66/open-tuner
-  Touches: `ui/TunerScreen.kt`, `ui/TunerComponents.kt`, `ui/TuningAccessibility.kt`.
-  Acceptance: in Auto mode a string that held in tune shows a tick on its label until listening stops or the tuning changes, and the screen reader says it's tuned.
-  Complexity: S
-
 - [ ] (P3) Sound cues for tuning without the screen, and speech that stays out of the microphone
   Why: spoken feedback plays while the microphone is open. Tuners built for blind players use short tones for flat, sharp and in tune, and pause detection while speech plays.
   Evidence: `audio/SpokenFeedbackController.kt`, https://github.com/mmfarahmand/minituner, https://github.com/mmfarahmand/minituner/blob/HEAD/docs/accessibility.md, https://www.applevis.com/forum/app-development-programming/victoria-free-accessible-web-based-guitar-tuner, https://www.applevis.com/apps/ios/music/talking-tuner

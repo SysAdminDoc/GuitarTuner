@@ -28,6 +28,7 @@
 - A4 can be set in 0.1 Hz steps by hand. The A4 row moves a whole hertz and a new Fine tune row moves 0.1 Hz, showing how many cents the setting sits from 440. The buttons used to move 0.5 Hz.
 - Custom strings can go up to 1,400 Hz, so a mandolin or violin tuning fits. The limit was 500 Hz, below a violin's E string.
 - Problems in an imported tuning file are now worded in the phone's language and name the tuning and string at fault, like "Tuning “Drop C”, string 6: the frequency has to be between 20 and 1,400 Hz."
+- Auto mode shows the tuning's strings under the note and ticks each one that held in tune, so you can see which are done. The ticks clear when you stop listening or change tunings, and TalkBack reads a ticked string as in tune.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

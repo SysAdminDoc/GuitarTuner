@@ -2,6 +2,7 @@ package com.sysadmindoc.guitartuner.ui
 
 import com.sysadmindoc.guitartuner.R
 import com.sysadmindoc.guitartuner.settings.NoteNaming
+import com.sysadmindoc.guitartuner.tuning.GuitarString
 import com.sysadmindoc.guitartuner.tuning.TuningMeasurement
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
 import java.util.Locale
@@ -71,6 +72,20 @@ fun tuningMeterAccessibility(
         stateDescription = stateDescription,
         progressCents = progress,
     )
+}
+
+/** What the screen reader says for one string in Auto mode's row, with "in tune" once it held. */
+fun autoStringDescription(
+    string: GuitarString,
+    tuned: Boolean,
+    noteNaming: NoteNaming,
+    getString: (Int, Array<out Any>) -> String,
+): String {
+    val label = getString(
+        R.string.a11y_string_label,
+        arrayOf<Any>(string.stringNumber, string.localizedName(getString), string.pitchLabel(noteNaming)),
+    )
+    return if (tuned) getString(R.string.a11y_string_in_tune, arrayOf<Any>(label)) else label
 }
 
 private fun bucketCents(cents: Double): Int =

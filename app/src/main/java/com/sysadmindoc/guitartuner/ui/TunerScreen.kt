@@ -101,6 +101,21 @@ fun TunerScreen(
     }
 
     var sessionResults by remember { mutableStateOf(emptyMap<Int, Double>()) }
+
+    // Auto mode remembers which strings held in tune, until listening stops or the tuning changes.
+    var autoTunedStrings by remember { mutableStateOf(emptySet<Int>()) }
+    val heardString = state.measurement.target?.stringNumber
+    LaunchedEffect(currentlyInTune, heardString, tuningMode) {
+        if (!currentlyInTune || heardString == null || tuningMode != TuningMode.Auto) return@LaunchedEffect
+        delay(AutoTickHoldMillis)
+        autoTunedStrings = autoTunedStrings + heardString
+    }
+    LaunchedEffect(state.isListening, tuningMode) {
+        if (!state.isListening || tuningMode != TuningMode.Auto) autoTunedStrings = emptySet()
+    }
+    LaunchedEffect(activeTuning.id) {
+        autoTunedStrings = emptySet()
+    }
     var showSessionSummary by remember { mutableStateOf(false) }
 
     var stretchModeActive by remember { mutableStateOf(false) }
@@ -242,6 +257,7 @@ fun TunerScreen(
                                 pegTurnDirections = preferences.pegTurnDirections,
                                 noteNaming = preferences.noteNaming,
                                 meterStyle = preferences.meterStyle,
+                                tunedStrings = autoTunedStrings,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             if (showSessionSummary) {
@@ -312,6 +328,7 @@ fun TunerScreen(
                         pegTurnDirections = preferences.pegTurnDirections,
                         noteNaming = preferences.noteNaming,
                         meterStyle = preferences.meterStyle,
+                        tunedStrings = autoTunedStrings,
                         modifier = Modifier.fillMaxWidth(),
                     )
                     if (showSessionSummary) {
@@ -469,3 +486,6 @@ private fun BoxScope.MobileActionDock(
         )
     }
 }
+
+/** How long a string has to stay in tune before Auto mode ticks it. */
+private const val AutoTickHoldMillis = 600L

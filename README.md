@@ -28,7 +28,7 @@ GuitarTuner is an open-source Android tuner for acoustic guitar. It listens thro
 
 ## Features
 
-- Auto, Guided and Chromatic modes. Guided walks you from low E to high E and moves to the next string once the current one holds in tune.
+- Auto, Guided and Chromatic modes. Guided walks you from low E to high E and moves to the next string once the current one holds in tune. Auto ticks each string that held in tune until you stop listening.
 - 17 presets grouped by instrument. Guitar has standard, half and full step down, Drop D, Drop C, double drop D, open G, D, E and A, DADGAD and 7-string. Bass has 4-string, 5-string and Drop D. Ukulele has standard and baritone.
 - Custom tunings with 1 to 12 strings from 20 to 1,400 Hz, so a mandolin or violin fits too. Build them in the app or import them as JSON.
 - A normal or strobe meter, a fullscreen stage view and a pitch history timeline.

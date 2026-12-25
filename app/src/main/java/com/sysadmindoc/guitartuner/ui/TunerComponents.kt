@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,7 +24,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
@@ -43,6 +46,7 @@ import com.sysadmindoc.guitartuner.tuning.Instrument
 import com.sysadmindoc.guitartuner.tuning.StringRegister
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
 import com.sysadmindoc.guitartuner.tuning.TuningMode
+import com.sysadmindoc.guitartuner.tuning.guidedOrder
 
 internal val PanelShape = RoundedCornerShape(8.dp)
 internal val CompactButtonPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
@@ -417,6 +421,51 @@ internal fun TuningMode.label(): String = when (this) {
     TuningMode.Auto -> stringResource(R.string.mode_auto)
     TuningMode.Guided -> stringResource(R.string.mode_guided)
     TuningMode.Chromatic -> stringResource(R.string.mode_chromatic)
+}
+
+/** Auto mode's strings. One that held in tune keeps a tick until listening stops or the tuning changes. */
+@Composable
+internal fun AutoTunedStrings(
+    strings: List<GuitarString>,
+    tunedStrings: Set<Int>,
+    noteNaming: NoteNaming,
+    modifier: Modifier = Modifier,
+) {
+    val resources = LocalContext.current.resources
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        strings.guidedOrder().forEach { string ->
+            val tuned = string.stringNumber in tunedStrings
+            @Suppress("LocalContextGetResourceValueCall")
+            val description = autoStringDescription(string, tuned, noteNaming) { id, args ->
+                resources.getString(id, *args)
+            }
+            Surface(
+                modifier = Modifier.clearAndSetSemantics { contentDescription = description },
+                shape = RoundedCornerShape(50),
+                color = if (tuned) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceVariant
+                },
+                contentColor = if (tuned) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            ) {
+                Text(
+                    text = if (tuned) "✓ ${string.pitchLabel(noteNaming)}" else string.pitchLabel(noteNaming),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = if (tuned) FontWeight.SemiBold else FontWeight.Normal,
+                )
+            }
+        }
+    }
 }
 
 internal fun GuitarString.pitchLabel(naming: NoteNaming): String = when (naming) {

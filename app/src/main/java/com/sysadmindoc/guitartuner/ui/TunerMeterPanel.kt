@@ -59,6 +59,7 @@ internal fun TunerMeterPanel(
     pegTurnDirections: Map<Int, PegTurnDirection>,
     noteNaming: NoteNaming,
     meterStyle: MeterStyle = MeterStyle.Normal,
+    tunedStrings: Set<Int> = emptySet(),
     modifier: Modifier = Modifier,
 ) {
     val guidedTarget = if (tuningMode == TuningMode.Guided) {
@@ -85,6 +86,14 @@ internal fun TunerMeterPanel(
                 tuningMode = tuningMode,
                 noteNaming = noteNaming,
             )
+            if (tuningMode == TuningMode.Auto) {
+                AutoTunedStrings(
+                    strings = activeTuning.strings,
+                    tunedStrings = tunedStrings,
+                    noteNaming = noteNaming,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             when (meterStyle) {
                 MeterStyle.Normal -> CentsMeter(state, noteNaming)
                 MeterStyle.Strobe -> StrobeMeter(state, noteNaming)
