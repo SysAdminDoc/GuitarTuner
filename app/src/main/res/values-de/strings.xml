@@ -198,6 +198,11 @@
     <string name="editor_save">Stimmung speichern</string>
     <string name="editor_delete">Stimmung löschen</string>
     <string name="editor_cancel">Abbrechen</string>
+    <string name="editor_frequency">Hz</string>
+    <string name="editor_error_id_short">Die ID braucht mindestens 2 Zeichen.</string>
+    <string name="editor_error_name_required">Der Name fehlt noch.</string>
+    <string name="editor_error_builtin_id">Diese ID gehört schon zu einer integrierten Stimmung.</string>
+    <string name="editor_error_string">Saite %1$d: Name, Tonhöhe und Frequenz prüfen (20 bis 500 Hz).</string>
     <string name="action_create_tuning">Eigene Stimmung erstellen</string>
     <string name="action_edit_tuning">Bearbeiten</string>
     <string name="session_complete">Stimmung abgeschlossen</string>

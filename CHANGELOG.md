@@ -8,6 +8,8 @@
 - French uses "tu" throughout. A few strings had slipped into "vous".
 - The stretch status shows the pass number and its result on two lines.
 - Solfege note names now show on phones. With Solfege selected, the phone layout kept writing E2 while tablets wrote Mi2. The meter, fullscreen view, guided string buttons, session summary, screen reader labels and spoken feedback all follow the setting now.
+- The tuning editor's error messages follow the phone's language. They were English only.
+- The tuning editor accepts a frequency typed with a comma, like 82,41. German, Spanish, French and Portuguese keypads type a comma, and the editor used to reject it.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

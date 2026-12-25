@@ -198,6 +198,11 @@
     <string name="editor_save">Salvar</string>
     <string name="editor_delete">Excluir</string>
     <string name="editor_cancel">Cancelar</string>
+    <string name="editor_frequency">Hz</string>
+    <string name="editor_error_id_short">O ID precisa de pelo menos 2 caracteres.</string>
+    <string name="editor_error_name_required">Falta o nome.</string>
+    <string name="editor_error_builtin_id">Esse ID já pertence a uma afinação integrada.</string>
+    <string name="editor_error_string">Corda %1$d: confira o nome, o tom e a frequência (20 a 500 Hz).</string>
     <string name="action_create_tuning">Criar afinação personalizada</string>
     <string name="action_edit_tuning">Editar</string>
     <string name="session_complete">Afinação concluída</string>

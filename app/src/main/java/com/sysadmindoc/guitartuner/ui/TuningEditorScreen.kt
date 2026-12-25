@@ -1,6 +1,7 @@
 package com.sysadmindoc.guitartuner.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -64,7 +65,7 @@ internal fun TuningEditorScreen(
             }
         }
     }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<EditorError?>(null) }
 
     fun adjustStringCount(newCount: Int) {
         val clamped = newCount.coerceIn(1, 12)
@@ -76,21 +77,22 @@ internal fun TuningEditorScreen(
     fun save() {
         val trimmedId = id.trim().lowercase().replace(Regex("[^a-z0-9_-]"), "_")
         if (trimmedId.length < 2) {
-            errorMessage = "ID must be at least 2 characters."
+            error = EditorError(R.string.editor_error_id_short)
             return
         }
         if (name.isBlank()) {
-            errorMessage = "Name is required."
+            error = EditorError(R.string.editor_error_name_required)
             return
         }
         if (GuitarTunings.builtIns.any { it.id == trimmedId }) {
-            errorMessage = "Cannot use a built-in tuning ID."
+            error = EditorError(R.string.editor_error_builtin_id)
             return
         }
         val strings = stringEntries.mapIndexedNotNull { index, entry ->
-            val freq = entry.frequency.toDoubleOrNull()
+            // Decimal keypads in German, Spanish, French and Portuguese type a comma.
+            val freq = entry.frequency.trim().replace(',', '.').toDoubleOrNull()
             if (entry.note.isBlank() || entry.pitch.isBlank() || freq == null || freq !in 20.0..500.0) {
-                errorMessage = "String ${index + 1}: check note, pitch, and frequency (20-500 Hz)."
+                error = EditorError(R.string.editor_error_string, stringNumber = index + 1)
                 return
             }
             GuitarString(
@@ -101,7 +103,7 @@ internal fun TuningEditorScreen(
             )
         }
         if (strings.size != stringEntries.size) return
-        errorMessage = null
+        error = null
         onSave(
             TuningDefinition(
                 id = trimmedId,
@@ -192,7 +194,7 @@ internal fun TuningEditorScreen(
                             OutlinedTextField(
                                 value = entry.frequency,
                                 onValueChange = { stringEntries[i] = entry.copy(frequency = it) },
-                                label = { Text("Hz") },
+                                label = { Text(stringResource(R.string.editor_frequency)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                 modifier = Modifier.weight(1f),
@@ -201,9 +203,13 @@ internal fun TuningEditorScreen(
                     }
                 }
             }
-            if (errorMessage != null) {
+            error?.let { current ->
                 Text(
-                    text = errorMessage!!,
+                    text = if (current.stringNumber != null) {
+                        stringResource(current.messageRes, current.stringNumber)
+                    } else {
+                        stringResource(current.messageRes)
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -253,4 +259,10 @@ private data class StringEntry(
     val note: String = "",
     val pitch: String = "",
     val frequency: String = "",
+)
+
+/** A validation message, kept as a resource id so it follows the device language. */
+private data class EditorError(
+    @param:StringRes val messageRes: Int,
+    val stringNumber: Int? = null,
 )
