@@ -20,14 +20,17 @@ import com.sysadmindoc.guitartuner.R
 import com.sysadmindoc.guitartuner.pitch.PhaseRefiner
 import com.sysadmindoc.guitartuner.pitch.PitchDetectorConfig
 import com.sysadmindoc.guitartuner.pitch.SignalStatus
+import com.sysadmindoc.guitartuner.pitch.StrobeTracker
 import com.sysadmindoc.guitartuner.pitch.YinPitchDetector
 import com.sysadmindoc.guitartuner.tuning.GuitarString
 import com.sysadmindoc.guitartuner.tuning.MeasurementFreeze
 import com.sysadmindoc.guitartuner.tuning.StableMeasurementSmoother
 import com.sysadmindoc.guitartuner.tuning.StandardGuitarTuning
 import com.sysadmindoc.guitartuner.tuning.TuningAnalyzer
+import com.sysadmindoc.guitartuner.tuning.TuningStatus
 import com.sysadmindoc.guitartuner.tuning.TuningTargetSelection
 import java.io.Closeable
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -100,6 +103,7 @@ class AudioCaptureController(
     private val measurementFreeze = MeasurementFreeze()
     private val measurementSmoother = StableMeasurementSmoother()
     private val phaseRefiner = PhaseRefiner()
+    private val strobe = StrobeTracker()
 
     private var captureJob: Job? = null
 
@@ -442,6 +446,7 @@ class AudioCaptureController(
             // Whatever the microphone hears now is partly our own sound. Start clean after it.
             phaseRefiner.reset()
             measurementSmoother.reset()
+            strobe.restart()
             return
         }
         val detector = pitchDetector
@@ -464,13 +469,36 @@ class AudioCaptureController(
             measurement = measurement,
             enabled = freeze,
         )
+        val strobeTurns = strobeTurnsFor(samples, sampleRate, estimate.frequencyHz, measurementFrame.measurement, measurementFrame.isFrozen)
         updateWhileListening {
             it.copy(
                 isFrozen = measurementFrame.isFrozen,
                 pitchEstimate = measurementFrame.pitchEstimate,
                 measurement = measurementFrame.measurement,
+                strobeTurns = strobeTurns,
             )
         }
+    }
+
+    /** Moves the strobe by this frame's phase against the target, or holds it still. */
+    private fun strobeTurnsFor(
+        samples: FloatArray,
+        sampleRate: Int,
+        heardHz: Double?,
+        measurement: com.sysadmindoc.guitartuner.tuning.TuningMeasurement,
+        frozen: Boolean,
+    ): Double {
+        val target = measurement.target
+        val reading = measurement.status == TuningStatus.InTune ||
+            measurement.status == TuningStatus.TuneUp ||
+            measurement.status == TuningStatus.TuneDown
+        if (frozen || !reading || target == null || heardHz == null || target.targetFrequencyHz <= 0.0) {
+            strobe.restart()
+            return strobe.turns
+        }
+        // A string read through its octave is compared at that octave.
+        val harmonic = (heardHz / target.targetFrequencyHz).roundToInt().coerceAtLeast(1)
+        return strobe.update(samples, target.targetFrequencyHz, harmonic, sampleRate, AnalysisHopSize)
     }
 
     @SuppressLint("MissingPermission")

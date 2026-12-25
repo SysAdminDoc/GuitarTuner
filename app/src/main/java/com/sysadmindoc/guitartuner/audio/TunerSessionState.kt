@@ -77,6 +77,8 @@ data class TunerSessionState(
     val measurement: TuningMeasurement = TuningMeasurement.waiting(),
     val inputLevel: AudioInputLevel = AudioInputLevel(),
     val audioError: AudioError? = null,
+    /** How far the strobe has turned, in stripes, from the signal's phase against the target. */
+    val strobeTurns: Double = 0.0,
 ) {
     val pitchResult: PitchResult
         get() = PitchResult.from(pitchEstimate, measurement)

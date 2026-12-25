@@ -17,10 +17,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -313,23 +314,18 @@ private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
         state.measurement.status == TuningStatus.TuneUp ||
         state.measurement.status == TuningStatus.TuneDown
 
-    val currentCents = remember { mutableFloatStateOf(0f) }
-    currentCents.floatValue = (state.measurement.cents ?: 0.0).coerceIn(-50.0, 50.0).toFloat()
-    val phase = remember { mutableFloatStateOf(0f) }
+    // The stripes follow the signal's measured phase, eased toward each new frame so the
+    // 23 frames a second the capture gives still move smoothly.
+    val measuredTurns = rememberUpdatedState(state.strobeTurns)
+    val shownTurns = remember { mutableDoubleStateOf(state.strobeTurns) }
     val bandColor = statusColor(state.measurement.status)
     val inTuneColor = MaterialTheme.colorScheme.primary
 
     LaunchedEffect(hasDetection) {
         if (!hasDetection) return@LaunchedEffect
-        var lastNanos = 0L
         while (true) {
-            withFrameNanos { nanos ->
-                if (lastNanos > 0L) {
-                    val dtSec = (nanos - lastNanos) / 1_000_000_000f
-                    val speed = (currentCents.floatValue / 50f) * StrobeMaxSpeed
-                    phase.floatValue = (phase.floatValue + speed * dtSec) % (2f * Math.PI.toFloat())
-                }
-                lastNanos = nanos
+            withFrameNanos {
+                shownTurns.doubleValue += (measuredTurns.value - shownTurns.doubleValue) * StrobeEasing
             }
         }
     }
@@ -363,7 +359,8 @@ private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val bandWidth = 24.dp.toPx()
                 val numBands = (size.width / bandWidth).toInt() + 2
-                val phaseOffset = phase.floatValue / (2f * Math.PI.toFloat()) * bandWidth
+                val fraction = ((shownTurns.doubleValue % 1.0) + 1.0) % 1.0
+                val phaseOffset = fraction.toFloat() * bandWidth
                 for (i in -1..numBands) {
                     val x = i * bandWidth + phaseOffset
                     val brightness = (kotlin.math.cos(
@@ -401,7 +398,7 @@ private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
     }
 }
 
-private const val StrobeMaxSpeed = 12f
+private const val StrobeEasing = 0.35
 
 @Composable
 private fun PitchHistoryTimeline(state: TunerSessionState) {

@@ -29,10 +29,3 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 ### P2
 
 ### P3
-
-- [ ] (P3) Strobe turned by measured phase
-  Why: the strobe's speed comes from the detected cents, so the stripes carry the detector's noise. A strobe turned by the signal's phase stands still when the string is in tune.
-  Evidence: `ui/TunerMeterPanel.kt:295`, `pitch/PhaseRefiner.kt`, https://github.com/dsego/strobe-tuner, https://en.wikipedia.org/w/index.php?title=Electronic_tuner&action=raw
-  Touches: `pitch/PhaseRefiner.kt`, `audio/AudioCaptureController.kt`, `ui/TunerMeterPanel.kt`.
-  Acceptance: with a synthesized tone 1 cent sharp of the target the stripes drift at the beat rate the offset implies, and at 0 cents the measured drift over 5 seconds stays under a tenth of a stripe.
-  Complexity: L

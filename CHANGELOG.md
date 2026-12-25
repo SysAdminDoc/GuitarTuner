@@ -38,6 +38,7 @@
 - New intonation check (Check intonation, under Tuning). For each string you record the 12th-fret harmonic and then the fretted 12th, and it shows how many cents apart they are and whether to move the saddle toward or away from the neck.
 - New Sound cues setting for tuning without looking: one low beep for flat, one high beep for sharp, two beeps for in tune.
 - The tuner no longer hears its own voice. Readings are dropped while spoken feedback or a sound cue plays and for 400 ms after.
+- The strobe meter now turns with the string's measured phase instead of the cents reading, so it stands still when the string is on pitch and drifts at the true beat rate when it's off, without the jitter it used to pick up from the detector.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 
