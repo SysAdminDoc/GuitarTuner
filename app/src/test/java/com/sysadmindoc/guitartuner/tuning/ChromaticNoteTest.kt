@@ -42,6 +42,29 @@ class ChromaticNoteTest {
     }
 
     @Test
+    fun spellsAccidentalsAsSharpsByDefaultAndAsFlatsWhenAsked() {
+        assertEquals("A#4", ChromaticNote.resolve(466.16).scientificPitch)
+        assertEquals("Bb4", ChromaticNote.resolve(466.16, useFlats = true).scientificPitch)
+        assertEquals("E2", ChromaticNote.resolve(82.41, useFlats = true).scientificPitch)
+
+        val chromatic = TuningAnalyzer(
+            strings = StandardGuitarTuning.strings,
+            targetSelection = TuningTargetSelection.chromatic(),
+            useFlats = true,
+        ).analyze(
+            com.sysadmindoc.guitartuner.pitch.PitchEstimate(
+                frequencyHz = 466.16,
+                confidence = 0.95,
+                rms = 0.25,
+                clipping = false,
+                status = com.sysadmindoc.guitartuner.pitch.SignalStatus.Detected,
+            ),
+        )
+        assertEquals("Bb4", chromatic.target?.scientificPitch)
+        assertEquals("Sib4", chromatic.target?.solfegePitch)
+    }
+
+    @Test
     fun usesCustomA4Calibration() {
         val result = ChromaticNote.resolve(442.0, a4Hz = 442.0)
         assertEquals("A4", result.scientificPitch)

@@ -82,6 +82,10 @@ class TunerStateHolder(
         scope.launch { preferencesRepository.setNoteNaming(naming) }
     }
 
+    fun setAccidentals(accidentals: com.sysadmindoc.guitartuner.settings.Accidentals) {
+        scope.launch { preferencesRepository.setAccidentals(accidentals) }
+    }
+
     fun setCapoFret(fret: Int) {
         scope.launch { preferencesRepository.setCapoFret(fret) }
     }

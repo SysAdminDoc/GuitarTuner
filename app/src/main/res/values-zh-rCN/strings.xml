@@ -235,4 +235,6 @@
     <string name="tuning_ukulele_baritone">男中音尤克里里</string>
     <string name="string_name_low">低音 %1$s</string>
     <string name="string_name_high">高音 %1$s</string>
+    <string name="accidentals_sharps">升号（A#）</string>
+    <string name="accidentals_flats">降号（Bb）</string>
 </resources>

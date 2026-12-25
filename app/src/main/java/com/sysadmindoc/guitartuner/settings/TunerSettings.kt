@@ -45,6 +45,8 @@ data class StoredTunerPreferences(
     val leftHanded: Boolean = false,
     val capoFret: Int = 0,
     val noteNaming: NoteNaming = NoteNaming.Scientific,
+    /** How chromatic mode spells accidentals. Built-in tunings keep their own spelling. */
+    val accidentals: Accidentals = Accidentals.Sharps,
 ) {
     init {
         PitchCalibration(a4Hz)
@@ -73,4 +75,9 @@ enum class MeterStyle {
 enum class NoteNaming {
     Scientific,
     Solfege,
+}
+
+enum class Accidentals {
+    Sharps,
+    Flats,
 }

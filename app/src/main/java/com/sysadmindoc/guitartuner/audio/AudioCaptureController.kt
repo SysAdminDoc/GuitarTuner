@@ -73,6 +73,7 @@ class AudioCaptureController(
     private var targetSelection: TuningTargetSelection = TuningTargetSelection.auto()
     private var centsTolerance: Double = 5.0
     private var a4Hz: Double = 440.0
+    private var useFlats: Boolean = false
 
     @Volatile
     private var tuningAnalyzer: TuningAnalyzer = TuningAnalyzer(currentStrings, targetSelection)
@@ -200,12 +201,20 @@ class AudioCaptureController(
         rebuildAnalyzer()
     }
 
+    /** Chromatic mode names accidentals as flats (Bb) instead of sharps (A#). */
+    fun setUseFlats(enabled: Boolean) {
+        if (useFlats == enabled) return
+        useFlats = enabled
+        rebuildAnalyzer()
+    }
+
     private fun rebuildAnalyzer() {
         tuningAnalyzer = TuningAnalyzer(
             strings = currentStrings,
             targetSelection = targetSelection,
             inTuneCents = centsTolerance,
             a4Hz = a4Hz,
+            useFlats = useFlats,
         )
         measurementSmoother.reset()
         measurementFreeze.reset()

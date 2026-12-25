@@ -30,13 +30,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P3
 
-- [ ] (P3) Sharp or flat spelling
-  Why: chromatic mode names every accidental as a sharp while the half-step-down preset uses flats, so the same pitch is A# in one place and Bb in another.
-  Evidence: `tuning/ChromaticNote.kt:8`, https://github.com/sk3y04/Resonance, https://github.com/Majkey25/Intoniva, https://codeberg.org/thetwom/Tuner/raw/branch/master/app/src/main/res/values/strings.xml
-  Touches: `tuning/ChromaticNote.kt`, `settings/TunerSettings.kt`, `ui/TunerPreferenceSettings.kt`, strings in 8 locales.
-  Acceptance: a Sharps or Flats setting changes chromatic names (A# or Bb, La# or Sib in solfege), and the default stays Sharps.
-  Complexity: S
-
 - [ ] (P3) Suggest the 12th-fret harmonic when a low string won't register
   Why: it's the fix players hand each other for low strings on every forum, and no tuner in the study offers it.
   Evidence: https://community.justinguitar.com/t/tuner-instability-or-guitar-issues/396968, https://music.stackexchange.com/questions/20218, https://music.stackexchange.com/questions/940, `tuning/TuningAnalyzer.kt` (second-harmonic candidate)

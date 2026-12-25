@@ -235,4 +235,6 @@
     <string name="tuning_ukulele_baritone">바리톤 우쿨렐레</string>
     <string name="string_name_low">낮은 %1$s</string>
     <string name="string_name_high">높은 %1$s</string>
+    <string name="accidentals_sharps">샵(A#)</string>
+    <string name="accidentals_flats">플랫(Bb)</string>
 </resources>

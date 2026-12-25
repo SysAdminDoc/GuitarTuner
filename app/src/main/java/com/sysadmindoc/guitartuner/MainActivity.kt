@@ -24,6 +24,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.sysadmindoc.guitartuner.settings.Accidentals
 import com.sysadmindoc.guitartuner.settings.StoredTunerPreferences
 import com.sysadmindoc.guitartuner.tuning.GuitarTunings
 import com.sysadmindoc.guitartuner.tuning.TuningMode
@@ -122,6 +123,10 @@ private fun TunerRoute(quickTune: Boolean = false) {
 
     LaunchedEffect(preferences.a4Hz) {
         controller.setA4Hz(preferences.a4Hz)
+    }
+
+    LaunchedEffect(preferences.accidentals) {
+        controller.setUseFlats(preferences.accidentals == Accidentals.Flats)
     }
 
     LaunchedEffect(preferences.freezeAfterDecay) {
@@ -312,6 +317,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
                 onLeftHandedChanged = { enabled -> stateHolder.setLeftHanded(enabled) },
                 onCapoFretChanged = { fret -> stateHolder.setCapoFret(fret) },
                 onNoteNamingSelected = { naming -> stateHolder.setNoteNaming(naming) },
+                onAccidentalsSelected = { spelling -> stateHolder.setAccidentals(spelling) },
                 onMeterStyleSelected = { style -> stateHolder.setMeterStyle(style) },
                 onMeasureA4 = {
                     val measured = TunerStateHolder.measureA4FromLive(

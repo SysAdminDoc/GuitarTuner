@@ -38,6 +38,7 @@ internal fun TunerSettingsPanel(
     onLeftHandedChanged: (Boolean) -> Unit,
     onCapoFretChanged: (Int) -> Unit,
     onNoteNamingSelected: (com.sysadmindoc.guitartuner.settings.NoteNaming) -> Unit,
+    onAccidentalsSelected: (com.sysadmindoc.guitartuner.settings.Accidentals) -> Unit = {},
     onMeterStyleSelected: (MeterStyle) -> Unit,
     onMeasureA4: () -> Unit,
     onA4CalibrationChanged: (Double) -> Unit,
@@ -90,6 +91,7 @@ internal fun TunerSettingsPanel(
             onLeftHandedChanged = onLeftHandedChanged,
             onCapoFretChanged = onCapoFretChanged,
             onNoteNamingSelected = onNoteNamingSelected,
+            onAccidentalsSelected = onAccidentalsSelected,
             onMeterStyleSelected = onMeterStyleSelected,
         )
         PrecisionSection(

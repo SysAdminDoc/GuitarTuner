@@ -54,6 +54,8 @@ class TunerPreferencesRepository(
                 leftHanded = storedPreferences[LeftHandedKey] ?: false,
                 capoFret = (storedPreferences[CapoFretKey] ?: 0).coerceIn(0, MaxCapoFret),
                 noteNaming = storedPreferences[NoteNamingKey].toNoteNaming(),
+                accidentals = Accidentals.entries.firstOrNull { it.name == storedPreferences[AccidentalsKey] }
+                    ?: Accidentals.Sharps,
             )
         }
 
@@ -139,6 +141,12 @@ class TunerPreferencesRepository(
         }
     }
 
+    suspend fun setAccidentals(accidentals: Accidentals) {
+        dataStore.edit { preferences ->
+            preferences[AccidentalsKey] = accidentals.name
+        }
+    }
+
     suspend fun setCapoFret(fret: Int) {
         dataStore.edit { preferences ->
             preferences[CapoFretKey] = fret.coerceIn(0, MaxCapoFret)
@@ -199,6 +207,7 @@ class TunerPreferencesRepository(
         val PegDirectionsKey = stringPreferencesKey("peg_directions")
         val LeftHandedKey = booleanPreferencesKey("left_handed")
         val NoteNamingKey = stringPreferencesKey("note_naming")
+        val AccidentalsKey = stringPreferencesKey("accidentals")
         val CapoFretKey = intPreferencesKey("capo_fret")
         const val MaxCapoFret = 12
     }

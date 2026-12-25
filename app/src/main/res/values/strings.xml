@@ -235,4 +235,6 @@
     <string name="tuning_ukulele_baritone">Baritone ukulele</string>
     <string name="string_name_low">Low %1$s</string>
     <string name="string_name_high">High %1$s</string>
+    <string name="accidentals_sharps">Sharps (A#)</string>
+    <string name="accidentals_flats">Flats (Bb)</string>
 </resources>

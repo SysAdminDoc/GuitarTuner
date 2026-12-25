@@ -235,4 +235,6 @@
     <string name="tuning_ukulele_baritone">バリトンウクレレ</string>
     <string name="string_name_low">低音の%1$s</string>
     <string name="string_name_high">高音の%1$s</string>
+    <string name="accidentals_sharps">シャープ（A#）</string>
+    <string name="accidentals_flats">フラット（Bb）</string>
 </resources>

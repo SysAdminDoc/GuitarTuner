@@ -235,4 +235,6 @@
     <string name="tuning_ukulele_baritone">Ukulele barítono</string>
     <string name="string_name_low">%1$s grave</string>
     <string name="string_name_high">%1$s agudo</string>
+    <string name="accidentals_sharps">Sustenidos (A#)</string>
+    <string name="accidentals_flats">Bemóis (Bb)</string>
 </resources>

@@ -16,6 +16,7 @@ class TuningAnalyzer(
     private val overshootWarningCents: Double = 300.0,
     private val overshootCeilingCents: Double = 450.0,
     private val a4Hz: Double = 440.0,
+    private val useFlats: Boolean = false,
 ) {
     @Volatile
     private var previousResolvedHalf = false
@@ -35,7 +36,7 @@ class TuningAnalyzer(
     }
 
     private fun analyzeChromaticFrequency(frequencyHz: Double, confidence: Double): TuningMeasurement {
-        val chromatic = ChromaticNote.resolve(frequencyHz, a4Hz)
+        val chromatic = ChromaticNote.resolve(frequencyHz, a4Hz, useFlats)
         val target = GuitarString(
             stringNumber = 0,
             name = chromatic.noteName,

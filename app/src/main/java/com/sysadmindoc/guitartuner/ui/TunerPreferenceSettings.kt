@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
 import com.sysadmindoc.guitartuner.audio.InputDeviceInfo
+import com.sysadmindoc.guitartuner.settings.Accidentals
 import com.sysadmindoc.guitartuner.settings.MeterStyle
 import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.settings.StartupTuningMode
@@ -45,6 +46,7 @@ internal fun DefaultsSection(
     onLeftHandedChanged: (Boolean) -> Unit,
     onCapoFretChanged: (Int) -> Unit,
     onNoteNamingSelected: (NoteNaming) -> Unit,
+    onAccidentalsSelected: (Accidentals) -> Unit,
     onMeterStyleSelected: (MeterStyle) -> Unit,
 ) {
     SettingsSection(
@@ -137,6 +139,22 @@ internal fun DefaultsSection(
                     },
                     selected = preferences.noteNaming == naming,
                     onClick = { onNoteNamingSelected(naming) },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            for (spelling in Accidentals.entries) {
+                SelectableOptionButton(
+                    label = when (spelling) {
+                        Accidentals.Sharps -> stringResource(R.string.accidentals_sharps)
+                        Accidentals.Flats -> stringResource(R.string.accidentals_flats)
+                    },
+                    selected = preferences.accidentals == spelling,
+                    onClick = { onAccidentalsSelected(spelling) },
                     modifier = Modifier.weight(1f),
                 )
             }
