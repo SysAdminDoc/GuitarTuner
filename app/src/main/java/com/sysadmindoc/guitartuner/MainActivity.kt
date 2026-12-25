@@ -11,7 +11,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -133,9 +132,8 @@ private fun TunerRoute(quickTune: Boolean = false) {
         controller.setUseFlats(preferences.accidentals == Accidentals.Flats)
     }
 
-    val activity = LocalActivity.current
     LaunchedEffect(preferences.showOverLockScreen) {
-        activity?.showOverLockScreen(preferences.showOverLockScreen)
+        (context as? Activity)?.showOverLockScreen(preferences.showOverLockScreen)
     }
 
     LaunchedEffect(preferences.freezeAfterDecay) {
