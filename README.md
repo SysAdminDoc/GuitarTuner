@@ -23,7 +23,7 @@ GuitarTuner is an open-source Android tuner for acoustic guitar. It listens thro
 <p align="center">
   <img src="docs/screenshots/tuner-stable-controls.png" alt="Tuner screen, ready to listen" width="260">
   <img src="docs/screenshots/tuner-main.png" alt="Tuner screen while listening to the microphone" width="260">
-  <img src="docs/screenshots/tuner-settings.png" alt="Tuning presets and mode settings" width="260">
+  <img src="docs/screenshots/tuner-settings.png" alt="Tuning presets grouped by instrument" width="260">
 </p>
 
 ## Features
