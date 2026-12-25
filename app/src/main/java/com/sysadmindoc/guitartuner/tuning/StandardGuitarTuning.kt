@@ -188,6 +188,30 @@ object GuitarTunings {
         "D1" to 36.71, "A1" to 55.00, "D2" to 73.42, "G2" to 98.00,
     )
 
+    /**
+     * Six courses of two. Strings are numbered 12 to 1 in the order Guided mode walks them,
+     * low course first and the fundamental before its octave string.
+     */
+    val twelveStringStandard: TuningDefinition = TuningDefinition(
+        id = "preset_twelve_string",
+        name = "12-string standard",
+        strings = listOf(
+            GuitarString(12, "Low E", "E2", 82.41, register = StringRegister.Low),
+            GuitarString(11, "Octave E", "E3", 164.81, register = StringRegister.Octave),
+            GuitarString(10, "A", "A2", 110.00),
+            GuitarString(9, "Octave A", "A3", 220.00, register = StringRegister.Octave),
+            GuitarString(8, "D", "D3", 146.83),
+            GuitarString(7, "Octave D", "D4", 293.66, register = StringRegister.Octave),
+            GuitarString(6, "G", "G3", 196.00),
+            GuitarString(5, "Octave G", "G4", 392.00, register = StringRegister.Octave),
+            GuitarString(4, "B", "B3", 246.94),
+            GuitarString(3, "B", "B3", 246.94),
+            GuitarString(2, "High E", "E4", 329.63, register = StringRegister.High),
+            GuitarString(1, "High E", "E4", 329.63, register = StringRegister.High),
+        ),
+        isBuiltIn = true,
+    )
+
     val ukuleleBaritone: TuningDefinition = preset(
         "preset_ukulele_baritone", "Baritone ukulele", Instrument.Ukulele,
         "D3" to 146.83, "G3" to 196.00, "B3" to 246.94, "E4" to 329.63,
@@ -206,6 +230,7 @@ object GuitarTunings {
         openA,
         dadgad,
         sevenStringStandard,
+        twelveStringStandard,
         bassStandard,
         bassFiveString,
         bassDropD,

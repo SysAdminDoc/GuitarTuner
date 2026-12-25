@@ -481,6 +481,7 @@ internal fun GuitarString.walkthroughLabel(naming: NoteNaming): String =
 internal fun GuitarString.localizedName(getString: (Int, Array<out Any>) -> String): String = when (register) {
     StringRegister.Low -> getString(R.string.string_name_low, arrayOf<Any>(noteLetter))
     StringRegister.High -> getString(R.string.string_name_high, arrayOf<Any>(noteLetter))
+    StringRegister.Octave -> getString(R.string.string_name_octave, arrayOf<Any>(noteLetter))
     null -> name
 }
 
@@ -488,6 +489,7 @@ internal fun GuitarString.localizedName(getString: (Int, Array<out Any>) -> Stri
 internal fun GuitarString.localizedName(): String = when (register) {
     StringRegister.Low -> stringResource(R.string.string_name_low, noteLetter)
     StringRegister.High -> stringResource(R.string.string_name_high, noteLetter)
+    StringRegister.Octave -> stringResource(R.string.string_name_octave, noteLetter)
     null -> name
 }
 
@@ -497,6 +499,7 @@ private val BuiltInTuningNames: Map<String, Int> = mapOf(
     GuitarTunings.fullStepDown.id to R.string.tuning_full_step_down,
     GuitarTunings.doubleDropD.id to R.string.tuning_double_drop_d,
     GuitarTunings.sevenStringStandard.id to R.string.tuning_seven_string,
+    GuitarTunings.twelveStringStandard.id to R.string.tuning_twelve_string,
     GuitarTunings.BassStandardId to R.string.tuning_bass_standard,
     GuitarTunings.bassFiveString.id to R.string.tuning_bass_five_string,
     GuitarTunings.bassDropD.id to R.string.tuning_bass_drop_d,

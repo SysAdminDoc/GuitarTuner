@@ -34,6 +34,7 @@
 - If the app crashes, it now keeps a short report on the phone with the error, the app version and the Android version. Only the last five are kept, and they never hold audio or anything you typed. The privacy screen lets you share or delete them.
 - In Guided mode, a low string that keeps making sound for about five seconds without a reading now gets a hint to try the harmonic at the 12th fret, which reads as that string.
 - When three different strings in a row read the same whole number of semitones off, the guidance line now says the whole guitar is that many semitones low or high, instead of telling you to fix each string.
+- New 12-string standard preset. Guided mode walks it course by course, low string before its octave, and Auto mode reads the octave strings as themselves (the octave G no longer passes for high E).
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

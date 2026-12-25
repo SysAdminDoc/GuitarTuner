@@ -270,4 +270,6 @@
     <string name="guidance_shift_low_many">Die ganze Gitarre ist %1$d Halbtöne zu tief</string>
     <string name="guidance_shift_high_one">Die ganze Gitarre ist 1 Halbton zu hoch</string>
     <string name="guidance_shift_high_many">Die ganze Gitarre ist %1$d Halbtöne zu hoch</string>
+    <string name="tuning_twelve_string">12-Saiter Standard</string>
+    <string name="string_name_octave">Oktav-%1$s</string>
 </resources>

@@ -270,4 +270,6 @@
     <string name="guidance_shift_low_many">The whole guitar is %1$d semitones low</string>
     <string name="guidance_shift_high_one">The whole guitar is 1 semitone high</string>
     <string name="guidance_shift_high_many">The whole guitar is %1$d semitones high</string>
+    <string name="tuning_twelve_string">12-string standard</string>
+    <string name="string_name_octave">Octave %1$s</string>
 </resources>

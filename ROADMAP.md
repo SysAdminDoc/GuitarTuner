@@ -50,10 +50,3 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Touches: `pitch/PhaseRefiner.kt`, `audio/AudioCaptureController.kt`, `ui/TunerMeterPanel.kt`.
   Acceptance: with a synthesized tone 1 cent sharp of the target the stripes drift at the beat rate the offset implies, and at 0 cents the measured drift over 5 seconds stays under a tenth of a stripe.
   Complexity: L
-
-- [ ] (P3) 12-string courses
-  Why: a 12-string's octave strings read as the wrong string in a 6-string tuner, and custom tunings hold 12 strings without knowing which ones are pairs.
-  Evidence: https://github.com/brianhorn/Tunerly/issues/40, https://tunableapp.com/free-tuner/guitar/12-string/, https://guitarsocialclub.com/en/12-string-guitar-tuner/
-  Touches: `tuning/StandardGuitarTuning.kt`, `tuning/TuningAnalyzer.kt`, `ui/TunerComponents.kt`.
-  Acceptance: a 12-string preset walks 12 strings in course order in Guided mode, and in Auto mode the octave G reads as the octave G and not as high E.
-  Complexity: M

@@ -30,6 +30,7 @@ class GuitarTuningsTest {
                 "preset_open_a",
                 GuitarTunings.DadgadId,
                 "preset_seven_string",
+                "preset_twelve_string",
                 GuitarTunings.BassStandardId,
                 "preset_bass_five_string",
                 "preset_bass_drop_d",

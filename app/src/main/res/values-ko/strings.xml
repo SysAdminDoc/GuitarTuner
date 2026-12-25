@@ -270,4 +270,6 @@
     <string name="guidance_shift_low_many">기타 전체가 %1$d반음 낮습니다</string>
     <string name="guidance_shift_high_one">기타 전체가 1반음 높습니다</string>
     <string name="guidance_shift_high_many">기타 전체가 %1$d반음 높습니다</string>
+    <string name="tuning_twelve_string">12현 표준</string>
+    <string name="string_name_octave">옥타브 %1$s</string>
 </resources>

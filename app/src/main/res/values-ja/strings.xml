@@ -270,4 +270,6 @@
     <string name="guidance_shift_low_many">ギター全体が%1$d半音低くなっています</string>
     <string name="guidance_shift_high_one">ギター全体が1半音高くなっています</string>
     <string name="guidance_shift_high_many">ギター全体が%1$d半音高くなっています</string>
+    <string name="tuning_twelve_string">12弦 標準</string>
+    <string name="string_name_octave">オクターブ%1$s</string>
 </resources>

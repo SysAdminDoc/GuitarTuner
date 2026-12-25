@@ -50,5 +50,8 @@ data class GuitarString(
     }
 }
 
-/** Whether a built-in string is the low or the high one of two that share a note. */
-enum class StringRegister { Low, High }
+/**
+ * Whether a built-in string is the low or the high one of two that share a note, or the
+ * octave string of a 12-string course.
+ */
+enum class StringRegister { Low, High, Octave }
