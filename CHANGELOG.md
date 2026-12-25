@@ -185,7 +185,7 @@
 - Hardened live string detection with overlapping microphone analysis windows, a YIN autocorrelation fallback, a more sensitive default gate, explicit AudioRecord read errors, live input-level feedback, and live-sized WAV fixture regression coverage.
 - Added raw microphone RMS/peak diagnostics, Android input source/sample-rate visibility, real-time performance source fallback, clearer silent-input guidance, launcher branding from the new logo, and GitHub-ready repository copy.
 
-## Roadmap archive — 2026-08-10 — ROADMAP.md
+## Roadmap archive, 2026-08-10 (ROADMAP.md)
 
 <details>
 <summary>Original roadmap snapshot</summary>

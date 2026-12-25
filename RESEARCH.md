@@ -23,7 +23,7 @@ Top opportunities, in order:
 
 ## Product Map
 
-**Who it's for.** A guitarist, bassist or ukulele player who wants to tune in under a minute and close the app. Second: players in alternate tunings who are tired of paywalls. Third: blind and low-vision players, served by TalkBack labels, spoken feedback and a fullscreen view.
+**Who it's for.** A guitarist, bassist or ukulele player who wants to tune in under a minute and close the app. After them come players in alternate tunings who are tired of paywalls, and blind and low-vision players, who get TalkBack labels, spoken feedback and a fullscreen view.
 
 **Core workflow.** Open the app, tap Start, pluck a string, turn the peg the way the screen says, move to the next string. Guided mode walks the strings in order and advances when one holds in tune. Auto mode picks the nearest string. Chromatic mode names any note.
 
@@ -79,7 +79,7 @@ Stars, licenses and push dates come from each repo's API record on 2026-12-25.
 
 GuitarTuner already matches these on the microphone picker, the active source label, input level, freeze after decay, auto-advance and a startup tuning. thetwom added its microphone picker in [v10.1.0](https://codeberg.org/thetwom/Tuner/releases/tag/v10.1.0), which came after v10.0.0 on 2026-12-04.
 
-Most of the strongest projects are GPL. GuitarTuner is MIT, so their ideas are usable and their code isn't. MIT projects worth reading closely: Marukiee, minituner, BassTuner.
+Most of the strongest projects are GPL. GuitarTuner is MIT, so their ideas are usable and their code isn't. Of the MIT projects, Marukiee, minituner and BassTuner are the ones to read closely.
 
 ### Commercial
 
@@ -131,7 +131,7 @@ GuitarTuner's own tracker is empty: no issues, pull requests or discussion threa
 - "it requires an account and a subscription now if you want to tune your guitar" ([comment](https://news.ycombinator.com/item?id=36645834)).
 - "it's awfully hard to find a free app that does the same without bloat due to any kind of ads" ([comment](https://news.ycombinator.com/item?id=33150260)).
 
-GuitarTuner already answers this group. It's the positioning to keep.
+GuitarTuner has no ads and no account, so it already answers all three, and that should stay true.
 
 ### Accessibility
 
@@ -164,7 +164,7 @@ Eight more rated high cover the daemon, TestKit, SFTP repositories and repositor
 
 **App dependencies.** The GitHub advisory database returned nothing for the runtime libraries at their pinned versions (kotlinx-serialization-json 1.11.0, kotlin-stdlib 2.3.21, datastore-preferences 1.2.1, activity-compose 1.13.0) on 2026-12-25.
 
-**Privacy.** One permission, `RECORD_AUDIO`. No network permission, `allowBackup="false"`, audio analyzed in memory and never written (`app/src/main/AndroidManifest.xml`, README.md). Capture stops on pause (`MainActivity.kt`, lines 207 to 231). Nothing to fix. Any feature that needs the network would end the single-permission promise, which is why an in-app update check is in Rejected Ideas.
+**Privacy.** One permission, `RECORD_AUDIO`. No network permission, `allowBackup="false"`, audio analyzed in memory and never written (`app/src/main/AndroidManifest.xml`, README.md). Capture stops on pause (`MainActivity.kt`, lines 207 to 231), so there's nothing to fix here. Any feature that needs the network would end the single-permission promise, which is why an in-app update check is in Rejected Ideas.
 
 **Reliability findings from the code.**
 
@@ -203,7 +203,7 @@ AGP 9.5 needs Gradle 9.6.0 or newer ([release notes](https://developer.android.c
 - **One window for every instrument.** `FrameSize = 4_096` in `audio/AudioCaptureController.kt`. At 48 kHz that's about 7 periods of a guitar low E, 3.5 of a bass low E and 2.6 of a 5-string's low B. thetwom wrote of 8,192 samples: "For new installations with version 10 this will be the default" ([issue](https://codeberg.org/thetwom/Tuner/issues/33)). BassTuner uses 16,384 for bass. A pitch library's comparison table gives "~4 periods" as the minimum window for most methods ([audiojs/pitch](https://github.com/audiojs/pitch)), which a bass low E barely misses today.
 - **Range as a constant.** Covered above. The range should be derived from the strings in play, with the window sized from the range's floor.
 - **Shared mutable state across threads.** The session state is a `MutableStateFlow` written with read-then-copy from two threads. `update {}` and a single owner for `isListening` would close the stop race.
-- **Strobe driven by the detector.** `ui/TunerMeterPanel.kt:295` sets strobe speed from detected cents. The author of a strobe tuner lists that as the design whose stripes "drift with the detector's noise while the note holds" and turns his from measured phase ([README](https://github.com/dsego/strobe-tuner)). Wikipedia says of LED tuners with a simulated strobe mode that their accuracy "is no better than in any other mode" ([article source](https://en.wikipedia.org/w/index.php?title=Electronic_tuner&action=raw)). `pitch/PhaseRefiner.kt` already computes single-bin phase, so the raw material exists.
+- **Strobe driven by the detector.** `ui/TunerMeterPanel.kt:295` sets strobe speed from detected cents. The author of a strobe tuner lists that as the design whose stripes "drift with the detector's noise while the note holds" and drives that project's strobe from measured phase instead ([README](https://github.com/dsego/strobe-tuner)). Wikipedia says of LED tuners with a simulated strobe mode that their accuracy "is no better than in any other mode" ([article source](https://en.wikipedia.org/w/index.php?title=Electronic_tuner&action=raw)). `pitch/PhaseRefiner.kt` already computes single-bin phase, so the raw material exists.
 - **Reference tone.** `audio/TonePlayer.kt` writes a single decaying sine (lines 94 to 102). freemium-tuner's README says it "Handles smartphone MEMS bass roll-off" with "psychoacoustic missing-fundamental reference tones", and BassTuner replays a plucked tone. Whether a plain sine is audible at 41 Hz on a given phone wasn't measured here.
 - **English baked into data.** Preset and string names are literals in `tuning/StandardGuitarTuning.kt` and are shown as they are (`ui/TunerComponents.kt`, lines 234 to 238). Import errors are literals in `tuning/CustomTuningJsonCodec.kt` (lines 59 to 136).
 - **Sharps only.** `tuning/ChromaticNote.kt:8` names every accidental as a sharp while the half-step-down preset uses flats.
@@ -212,7 +212,7 @@ AGP 9.5 needs Gradle 9.6.0 or newer ([release notes](https://developer.android.c
 
 **Refactors that would pay off.** Deriving range and window from the tuning is the only structural change the roadmap needs. The rest are local fixes.
 
-**Considered and left alone.** Multi-user, plugin systems, migration paths and telemetry don't apply to a single-user offline tuner. Upgrades keep settings because releases are signed with the same key and install over the top (README.md). Other tuners that changed keys forced a reinstall, which is worth never doing.
+**Considered and left alone.** Multi-user, plugin systems, migration paths and telemetry don't apply to a single-user offline tuner. Upgrades keep settings because releases are signed with the same key and install over the top (README.md). Tuners that changed keys made their users reinstall, so the key should never change.
 
 ## Rejected Ideas
 
@@ -227,10 +227,10 @@ AGP 9.5 needs Gradle 9.6.0 or newer ([release notes](https://developer.android.c
 | Background or always-on microphone | Tunerly [#38 "It uses the microphone in the background"](https://github.com/brianhorn/Tunerly/issues/38) | Users file it as a bug. |
 | In-app update check over the network | Marukiee ("to tell you when a new build is out") | Needs the INTERNET permission. A version label and a browser link do the job without it. |
 | Wallpaper-based colors | Choona, Marukiee | The AMOLED black theme with a fixed accent is the app's look, and a tuner's in-tune color shouldn't change with the wallpaper. |
-| Transposed note names, staff, spectrum view | billthefarmer, thetwom | Wind and orchestral features. Out of place in a guitar tuner. |
+| Transposed note names, staff, spectrum view | billthefarmer, thetwom | They serve wind and orchestral players and don't belong in a guitar tuner. |
 | Global cents offset | Afinador | The A4 setting already does this. |
 | Tuning favourites list | Choona, Intoniva | The startup tuning and custom tunings cover it at today's list size. Revisit if the preset list passes about 30. |
-| Accelerometer sensing | [Hacker News](https://news.ycombinator.com/item?id=48058260) builder | His own verdict was that it didn't work. |
+| Accelerometer sensing | [Hacker News](https://news.ycombinator.com/item?id=48058260) builder | The builder concluded it didn't work. |
 | Ads, subscriptions, accounts, paywalled tunings | Most commercial apps | The main grievance in the market. |
 | A published cents-accuracy figure | Vendor pages | None of the vendors describes a test method. Don't join them without one. |
 | Copying code from GPL tuners | thetwom, Choona, strobe-tuner, TarsosDSP | GuitarTuner is MIT. |
