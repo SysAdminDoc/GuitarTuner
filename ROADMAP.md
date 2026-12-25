@@ -12,6 +12,13 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P3
 
-## Before the v0.3.0 release
+## Owed from the v0.3.0 release
 
-- **Phone walk of the polished screens not yet seen on a phone.** The 2026-12-25 polish pass walked the main screen, full screen, every settings section, the Light theme and the mic picker on the S25. The phone locked before the intonation check, the tuning editor (create and error states), the strobe meter's motion and the session summary card could be walked; those were only checked in Robolectric renders. Install the release candidate, walk each one in dark and light, and fix anything that differs from the renders. Recommend: do it as part of the v0.3.0 release's device check, because the signed APK has to go on a phone then anyway; fallback if both phones stay locked is a Robolectric render pass at 1x and 2x font, which already passed once.
+- **Device check of the published v0.3.0 APK.** v0.3.0 went out 2026-12-25 with a green gate and a verified signature, but no phone ran the signed APK: the S25 was in a live call through the whole release, the S22 was offline and RAM had no room for an emulator. Install `GuitarTuner-v0.3.0.apk` from the release page and check:
+  - it launches and Start listening opens the mic; the line under the input level reads like "Bottom mic, 48 kHz"
+  - Settings shows "Tolerance" on one line
+  - Guided mode on the A, D, G, B and high E strings while Play tone plays (the tone doesn't pause readings, so the phone measures its own speaker); each should land within a couple of cents
+  - the screens only seen in Robolectric renders, in dark and light: intonation check, tuning editor (create and error state), strobe motion, session summary card
+  - the lock screen option sets the window flag (`dumpsys window` shows it with the setting on; locking the S25 needs Matt's PIN)
+
+  Fix anything that fails and ship it as v0.3.1. Recommend: run it on the S25 the next time it's free, because it's the phone the rest of this release was checked on and it can play the tones; fallback is the S22 for everything but the tones.
