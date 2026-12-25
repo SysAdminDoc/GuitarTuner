@@ -1,6 +1,6 @@
 # Changelog
 
-## GuitarTuner v0.3.0 - 2026-12-25 (unreleased)
+## GuitarTuner v0.3.0 - 2026-12-25
 
 - Every screen got a design pass. Buttons, chips and panels share one set of corner sizes and borders, the main buttons carry icons, readings use even-width digits so they don't jitter, and colors fade between states instead of jumping.
 - The meter needle springs to each reading and fades out when nothing is heard. The green band in the middle is as wide as your cents tolerance, so you can see what counts as in tune.
@@ -23,6 +23,9 @@
 - A Bluetooth mic shows as "Bluetooth headset" in the picker. It used to say "Bluetooth SCO".
 - Hints under the meter use a smaller size than the tune up, tune down and in tune directions, so a long hint fits on two lines and the privacy row stays in view. The silent-mic hint is shorter too.
 - The input level no longer sends TalkBack and other accessibility services a stream of updates in a quiet room, and it reads "Mic 0%, peak 1%" where it used to read a slash.
+- The tuning meter stops flooding TalkBack while a note rings. It reports its position in the same 5-cent steps it speaks, where it used to send a new value with every reading.
+- The line under the input level names the mic that's listening and the sample rate, like "Bottom mic, 48 kHz". It used to show Android's audio source name, like "Voice recognition source, 48000 Hz".
+- The cents tolerance setting is labeled Tolerance so it fits on one line. The value next to it still reads in cents.
 - Status and hint text reads as plain sentences in all 8 languages. "Mic open; no sound reaching it" is now "Mic is open but hears nothing", and the mode helper is three short sentences instead of one stitched with semicolons.
 - German, Spanish, French and Portuguese have their umlauts and accents back. The text had been typed without them, so German showed "Hoeher stimmen" where it now shows "Höher stimmen".
 - The silent-mic hint points at the Input reading you can see on screen. It used to mention a "Mic" value that isn't shown anywhere.
