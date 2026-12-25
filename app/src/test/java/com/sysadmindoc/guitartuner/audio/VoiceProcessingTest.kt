@@ -16,11 +16,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowAudioEffect
 import org.robolectric.shadows.ShadowAudioRecord
 
+// Robolectric 4.18 records created audio effects only through the native setup call that
+// Android 10 and older use (its shadow stops at SDK 29), so this test runs there.
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [29])
 class VoiceProcessingTest {
     private val scope = CoroutineScope(SupervisorJob())
     private val controller = AudioCaptureController(scope = scope, dispatcher = Dispatchers.IO)
