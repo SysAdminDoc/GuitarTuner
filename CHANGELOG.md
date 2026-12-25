@@ -11,6 +11,7 @@
 - The tuning editor's error messages follow the phone's language. They were English only.
 - The tuning editor accepts a frequency typed with a comma, like 82,41. German, Spanish, French and Portuguese keypads type a comma, and the editor used to reject it.
 - The tuner now hears strings that a capo, the A4 setting or a custom tuning moves out of the usual range. With a capo at fret 6 the high E sits at 466 Hz, above the old 450 Hz limit, so it never registered. A custom string below 70 Hz had the same problem, and a Drop D low string more than a little flat went unheard.
+- The build runs on Gradle 9.9.4 and checks the Gradle download against its published checksum. Version 9.5.1 was covered by twelve security advisories from this year.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

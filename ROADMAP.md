@@ -26,13 +26,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P1
 
-- [ ] (P1) Gradle 9.5.1 is inside the range of twelve published advisories
-  Why: two critical and ten high advisories from 2026 cover the wrapper's version, and the wrapper downloads its distribution without a checksum.
-  Evidence: `gradle/wrapper/gradle-wrapper.properties`, https://github.com/gradle/gradle/security/advisories/GHSA-586q-8676-p43g, https://github.com/gradle/gradle/security/advisories/GHSA-3cfg-jpcr-gfp3, https://services.gradle.org/versions/current, https://docs.gradle.org/current/userguide/gradle_wrapper.html
-  Touches: `gradle/wrapper/gradle-wrapper.properties`, `gradle/wrapper/gradle-wrapper.jar`, `gradle/verification-metadata.xml`.
-  Acceptance: the wrapper runs Gradle 9.9.4 or newer with `distributionSha256Sum` set, and `:app:testDebugUnitTest :app:assembleDebug` passes with strict dependency checksums.
-  Complexity: S
-
 ### P2
 
 - [ ] (P2) Bass and low tunings get too short an analysis window
