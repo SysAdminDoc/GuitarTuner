@@ -1,6 +1,7 @@
 package com.sysadmindoc.guitartuner.ui
 
 import com.sysadmindoc.guitartuner.R
+import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.tuning.TuningMeasurement
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
 import java.util.Locale
@@ -18,12 +19,13 @@ private val noArgs = emptyArray<Any>()
 fun tuningMeterAccessibility(
     measurement: TuningMeasurement,
     getString: (Int, Array<out Any>) -> String,
+    noteNaming: NoteNaming = NoteNaming.Scientific,
 ): TuningAccessibilityInfo {
     val cents = measurement.cents
     val progress = (cents ?: 0.0).coerceIn(-50.0, 50.0).toFloat()
     val target = measurement.target
     val stringLabel = target?.let {
-        getString(R.string.a11y_string_label, arrayOf<Any>(it.stringNumber, it.name, it.scientificPitch))
+        getString(R.string.a11y_string_label, arrayOf<Any>(it.stringNumber, it.name, it.pitchLabel(noteNaming)))
     }
 
     val stateDescription = when (measurement.status) {

@@ -84,6 +84,14 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    testOptions {
+        unitTests {
+            // Robolectric renders the Compose screens on the JVM and needs the merged resources.
+            isIncludeAndroidResources = true
+            all { it.maxHeapSize = "1024m" }
+        }
+    }
 }
 
 dependencies {
@@ -102,6 +110,8 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
 }
 
 // The SBOM lists what ships in the release APK. Left unscoped, the task walks every

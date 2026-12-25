@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
+import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.tuning.GuitarString
 import kotlin.math.abs
 
@@ -25,6 +26,7 @@ import kotlin.math.abs
 internal fun SessionSummaryCard(
     strings: List<GuitarString>,
     results: Map<Int, Double>,
+    noteNaming: NoteNaming,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -57,7 +59,7 @@ internal fun SessionSummaryCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "${string.stringNumber} ${string.scientificPitch}",
+                        text = "${string.stringNumber} ${string.pitchLabel(noteNaming)}",
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                     )

@@ -202,7 +202,7 @@ private fun GuidedModeControls(
                 R.string.guided_step,
                 guidedStep.stepNumber,
                 guidedStep.total,
-                guidedStep.string.walkthroughLabel(),
+                guidedStep.string.walkthroughLabel(preferences.noteNaming),
             ),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.SemiBold,
@@ -273,6 +273,7 @@ private fun GuidedModeControls(
     GuidedStringGrid(
         strings = activeTuning.strings,
         guidedStringNumber = guidedStringNumber,
+        noteNaming = preferences.noteNaming,
         onGuidedStringSelected = onGuidedStringSelected,
         reversed = preferences.leftHanded,
     )

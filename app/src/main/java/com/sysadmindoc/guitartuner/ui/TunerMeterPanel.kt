@@ -57,7 +57,7 @@ internal fun TunerMeterPanel(
     tuningMode: TuningMode,
     guidedStringNumber: Int,
     pegTurnDirections: Map<Int, PegTurnDirection>,
-    noteNaming: NoteNaming = NoteNaming.Scientific,
+    noteNaming: NoteNaming,
     meterStyle: MeterStyle = MeterStyle.Normal,
     modifier: Modifier = Modifier,
 ) {
@@ -86,8 +86,8 @@ internal fun TunerMeterPanel(
                 noteNaming = noteNaming,
             )
             when (meterStyle) {
-                MeterStyle.Normal -> CentsMeter(state)
-                MeterStyle.Strobe -> StrobeMeter(state)
+                MeterStyle.Normal -> CentsMeter(state, noteNaming)
+                MeterStyle.Strobe -> StrobeMeter(state, noteNaming)
             }
             PitchHistoryTimeline(state)
             FrequencyReadout(
@@ -96,6 +96,7 @@ internal fun TunerMeterPanel(
                 permissionPermanentlyDenied = permissionPermanentlyDenied,
                 pegTurnDirections = pegTurnDirections,
                 guidedTarget = guidedTarget,
+                noteNaming = noteNaming,
             )
             TrustSignal()
         }
@@ -108,14 +109,11 @@ private fun TargetString(
     guidedTarget: GuitarString?,
     activeTuning: TuningDefinition,
     tuningMode: TuningMode,
-    noteNaming: NoteNaming = NoteNaming.Scientific,
+    noteNaming: NoteNaming,
 ) {
     val measurement = state.measurement
     val target = measurement.target ?: guidedTarget
-    val displayPitch = when (noteNaming) {
-        NoteNaming.Scientific -> target?.scientificPitch
-        NoteNaming.Solfege -> target?.solfegePitch
-    }
+    val displayPitch = target?.pitchLabel(noteNaming)
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -156,7 +154,7 @@ private fun TargetString(
                 guidedTarget != null -> stringResource(
                     R.string.target_guided_prompt,
                     guidedTarget.stringNumber,
-                    guidedTarget.scientificPitch,
+                    guidedTarget.pitchLabel(noteNaming),
                 )
                 else -> activeTuning.name
             },
@@ -170,14 +168,18 @@ private fun TargetString(
 }
 
 @Composable
-private fun CentsMeter(state: TunerSessionState) {
+private fun CentsMeter(state: TunerSessionState, noteNaming: NoteNaming) {
     val cents = state.measurement.cents
     val boundedCents = (cents ?: 0.0).coerceIn(-50.0, 50.0)
     val resources = androidx.compose.ui.platform.LocalContext.current.resources
     @Suppress("LocalContextGetResourceValueCall")
-    val accessibility = tuningMeterAccessibility(state.measurement) { resId, args ->
-        if (args.isEmpty()) resources.getString(resId) else resources.getString(resId, *args)
-    }
+    val accessibility = tuningMeterAccessibility(
+        measurement = state.measurement,
+        getString = { resId, args ->
+            if (args.isEmpty()) resources.getString(resId) else resources.getString(resId, *args)
+        },
+        noteNaming = noteNaming,
+    )
     val trackColor = MaterialTheme.colorScheme.outlineVariant
     val centerColor = MaterialTheme.colorScheme.primary
     val flatColor = MaterialTheme.colorScheme.primary
@@ -272,7 +274,7 @@ private fun CentsMeter(state: TunerSessionState) {
 }
 
 @Composable
-private fun StrobeMeter(state: TunerSessionState) {
+private fun StrobeMeter(state: TunerSessionState, noteNaming: NoteNaming) {
     val hasDetection = state.measurement.status == TuningStatus.InTune ||
         state.measurement.status == TuningStatus.TuneUp ||
         state.measurement.status == TuningStatus.TuneDown
@@ -300,9 +302,13 @@ private fun StrobeMeter(state: TunerSessionState) {
 
     val resources = androidx.compose.ui.platform.LocalContext.current.resources
     @Suppress("LocalContextGetResourceValueCall")
-    val accessibility = tuningMeterAccessibility(state.measurement) { resId, args ->
-        if (args.isEmpty()) resources.getString(resId) else resources.getString(resId, *args)
-    }
+    val accessibility = tuningMeterAccessibility(
+        measurement = state.measurement,
+        getString = { resId, args ->
+            if (args.isEmpty()) resources.getString(resId) else resources.getString(resId, *args)
+        },
+        noteNaming = noteNaming,
+    )
 
     Column(
         modifier = Modifier.fillMaxWidth(),

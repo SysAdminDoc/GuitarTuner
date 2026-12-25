@@ -32,17 +32,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sysadmindoc.guitartuner.R
 import com.sysadmindoc.guitartuner.audio.TunerSessionState
+import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
 
 @Composable
 internal fun FullscreenTunerView(
     state: TunerSessionState,
+    noteNaming: NoteNaming,
     onExit: () -> Unit,
 ) {
     BackHandler(onBack = onExit)
 
     val measurement = state.measurement
-    val note = measurement.target?.scientificPitch ?: "--"
+    val note = measurement.target?.pitchLabel(noteNaming) ?: "--"
     val backgroundColor = when (measurement.status) {
         TuningStatus.InTune -> MaterialTheme.colorScheme.primary
         TuningStatus.Overshoot -> MaterialTheme.colorScheme.error

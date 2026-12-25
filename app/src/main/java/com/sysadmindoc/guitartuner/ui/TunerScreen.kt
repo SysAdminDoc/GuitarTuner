@@ -178,6 +178,7 @@ fun TunerScreen(
     if (fullscreenMode && state.isListening) {
         FullscreenTunerView(
             state = state,
+            noteNaming = preferences.noteNaming,
             onExit = { fullscreenMode = false },
         )
         return
@@ -245,6 +246,7 @@ fun TunerScreen(
                                 SessionSummaryCard(
                                     strings = activeTuning.strings,
                                     results = sessionResults,
+                                    noteNaming = preferences.noteNaming,
                                     onDismiss = {
                                         showSessionSummary = false
                                         sessionResults = emptyMap()
@@ -304,6 +306,7 @@ fun TunerScreen(
                         tuningMode = tuningMode,
                         guidedStringNumber = guidedStringNumber,
                         pegTurnDirections = preferences.pegTurnDirections,
+                        noteNaming = preferences.noteNaming,
                         meterStyle = preferences.meterStyle,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -311,6 +314,7 @@ fun TunerScreen(
                         SessionSummaryCard(
                             strings = activeTuning.strings,
                             results = sessionResults,
+                            noteNaming = preferences.noteNaming,
                             onDismiss = {
                                 showSessionSummary = false
                                 sessionResults = emptyMap()
@@ -332,19 +336,7 @@ fun TunerScreen(
                         stretchPassNumber = stretchPassNumber,
                         stretchMaxDrift = stretchMaxDrift,
                         stretchSettled = stretchSettled,
-                        onStretchModeToggle = {
-                            if (stretchModeActive) {
-                                stretchModeActive = false
-                                stretchPassNumber = 0
-                                stretchPreviousCents = emptyMap()
-                                stretchCurrentCents = emptyMap()
-                            } else {
-                                stretchModeActive = true
-                                stretchPassNumber = 1
-                                stretchPreviousCents = emptyMap()
-                                stretchCurrentCents = emptyMap()
-                            }
-                        },
+                        onStretchModeToggle = onStretchModeToggle,
                         onTuningModeSelected = onTuningModeSelected,
                         onGuidedStringSelected = onGuidedStringSelected,
                         onStartupModeSelected = onStartupModeSelected,

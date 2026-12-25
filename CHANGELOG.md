@@ -7,6 +7,7 @@
 - The silent-mic hint points at the Input reading you can see on screen. It used to mention a "Mic" value that isn't shown anywhere.
 - French uses "tu" throughout. A few strings had slipped into "vous".
 - The stretch status shows the pass number and its result on two lines.
+- Solfege note names now show on phones. With Solfege selected, the phone layout kept writing E2 while tablets wrote Mi2. The meter, fullscreen view, guided string buttons, session summary, screen reader labels and spoken feedback all follow the setting now.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
+import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.settings.StartupTuningMode
 import com.sysadmindoc.guitartuner.settings.ThemeMode
 import com.sysadmindoc.guitartuner.tuning.GuitarString
@@ -293,11 +294,12 @@ internal fun TuningModeButton(
 @Composable
 internal fun GuidedStringButton(
     string: GuitarString,
+    noteNaming: NoteNaming,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val label = "${string.stringNumber} ${string.scientificPitch}"
+    val label = "${string.stringNumber} ${string.pitchLabel(noteNaming)}"
     SelectableOptionButton(
         label = label,
         selected = selected,
@@ -352,6 +354,7 @@ internal fun TuningChoiceGrid(
 internal fun GuidedStringGrid(
     strings: List<GuitarString>,
     guidedStringNumber: Int,
+    noteNaming: NoteNaming,
     onGuidedStringSelected: (Int) -> Unit,
     reversed: Boolean = false,
 ) {
@@ -364,6 +367,7 @@ internal fun GuidedStringGrid(
             for (string in row) {
                 GuidedStringButton(
                     string = string,
+                    noteNaming = noteNaming,
                     selected = string.stringNumber == guidedStringNumber,
                     onClick = { onGuidedStringSelected(string.stringNumber) },
                     modifier = Modifier.weight(1f),
@@ -397,5 +401,10 @@ internal fun TuningMode.label(): String = when (this) {
     TuningMode.Chromatic -> stringResource(R.string.mode_chromatic)
 }
 
-internal fun GuitarString.walkthroughLabel(): String =
-    "$name ($scientificPitch)"
+internal fun GuitarString.pitchLabel(naming: NoteNaming): String = when (naming) {
+    NoteNaming.Scientific -> scientificPitch
+    NoteNaming.Solfege -> solfegePitch
+}
+
+internal fun GuitarString.walkthroughLabel(naming: NoteNaming): String =
+    "$name (${pitchLabel(naming)})"

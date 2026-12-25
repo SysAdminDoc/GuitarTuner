@@ -8,12 +8,6 @@ Actionable work only. Historical and completed roadmap material is archived in C
   Acceptance: profile generated on a physical phone and bundled in the release; a macrobenchmark shows a measurable cold-start improvement.
   Complexity: S
 
-- [ ] (P2) Solfege note names only show in the wide layout
-  Why: the phone layout never passes the note-name setting to the meter panel, and fullscreen, the guided prompt, the string buttons, the session summary and spoken feedback always use scientific names.
-  Where: ui/TunerScreen.kt, ui/FullscreenTunerView.kt, ui/TunerMeterPanel.kt, ui/TunerComponents.kt, ui/SessionSummaryCard.kt, MainActivity.kt.
-  Acceptance: with Solfege selected, every note shown or spoken on a phone reads Mi2, not E2.
-  Complexity: S
-
 - [ ] (P3) Tuning editor error messages are English only
   Why: the four validation messages and the Hz field label in ui/TuningEditorScreen.kt are hard-coded, so they ignore the device language.
   Touches: ui/TuningEditorScreen.kt, strings.xml in all 8 locales.

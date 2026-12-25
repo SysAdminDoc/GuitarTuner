@@ -35,6 +35,7 @@ import com.sysadmindoc.guitartuner.ui.TuningEditorScreen
 import com.sysadmindoc.guitartuner.ui.TunerStateHolder
 import com.sysadmindoc.guitartuner.ui.TunerViewModel
 import com.sysadmindoc.guitartuner.ui.TuningFileMessage
+import com.sysadmindoc.guitartuner.ui.pitchLabel
 import com.sysadmindoc.guitartuner.ui.theme.GuitarTunerTheme
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -126,14 +127,14 @@ private fun TunerRoute(quickTune: Boolean = false) {
 
     val ttsResources = context.resources
     @Suppress("LocalContextGetResourceValueCall")
-    LaunchedEffect(state.measurement, preferences.spokenFeedback, state.isListening) {
+    LaunchedEffect(state.measurement, preferences.spokenFeedback, preferences.noteNaming, state.isListening) {
         if (!preferences.spokenFeedback || !state.isListening) {
             spokenFeedback.stop()
             return@LaunchedEffect
         }
         val measurement = state.measurement
         val target = measurement.target ?: return@LaunchedEffect
-        val note = target.scientificPitch
+        val note = target.pitchLabel(preferences.noteNaming)
         val cents = kotlin.math.abs(measurement.cents ?: 0.0).let {
             String.format(java.util.Locale.US, "%.0f", it)
         }

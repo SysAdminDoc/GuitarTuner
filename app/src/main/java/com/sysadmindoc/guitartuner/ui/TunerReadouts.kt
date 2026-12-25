@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
 import com.sysadmindoc.guitartuner.audio.TunerSessionState
+import com.sysadmindoc.guitartuner.settings.NoteNaming
 import com.sysadmindoc.guitartuner.settings.PegTurnDirection
 import com.sysadmindoc.guitartuner.settings.opposite
 import com.sysadmindoc.guitartuner.tuning.GuitarString
@@ -42,6 +43,7 @@ internal fun FrequencyReadout(
     permissionPermanentlyDenied: Boolean,
     pegTurnDirections: Map<Int, PegTurnDirection>,
     guidedTarget: GuitarString?,
+    noteNaming: NoteNaming,
 ) {
     val measurement = state.measurement
     val pitchResult = state.pitchResult
@@ -61,6 +63,7 @@ internal fun FrequencyReadout(
                 permissionPermanentlyDenied = permissionPermanentlyDenied,
                 turnDirection = measurement.turnDirection(pegTurnDirections),
                 guidedTarget = guidedTarget,
+                noteNaming = noteNaming,
             ),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.headlineSmall,
@@ -256,6 +259,7 @@ private fun guidanceLabel(
     permissionPermanentlyDenied: Boolean,
     turnDirection: PegTurnDirection?,
     guidedTarget: GuitarString?,
+    noteNaming: NoteNaming,
 ): String {
     if (!hasAudioPermission && permissionPermanentlyDenied) return stringResource(R.string.guidance_open_settings)
     if (!hasAudioPermission) return stringResource(R.string.guidance_allow_mic)
@@ -273,7 +277,7 @@ private fun guidanceLabel(
     val status = state.measurement.status
     val base = when (status) {
         TuningStatus.WaitingForSignal -> guidedTarget?.let {
-            stringResource(R.string.guidance_strum_guided, it.walkthroughLabel())
+            stringResource(R.string.guidance_strum_guided, it.walkthroughLabel(noteNaming))
         } ?: stringResource(R.string.guidance_strum_open_string)
         TuningStatus.SignalClipping -> stringResource(R.string.guidance_play_softer)
         TuningStatus.HighNoise -> stringResource(R.string.guidance_reduce_noise)
