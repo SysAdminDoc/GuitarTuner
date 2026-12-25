@@ -3,6 +3,7 @@ package com.sysadmindoc.guitartuner.audio
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.util.Log
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.exp
@@ -51,6 +52,7 @@ internal fun referenceToneSamples(frequencyHz: Double): ShortArray {
 }
 
 internal const val ReferenceToneSampleRate = 44_100
+private const val LogTag = "GuitarTunerAudio"
 private const val ToneDurationMs = 2_000
 private const val ToneFadeMs = 50
 private const val ToneDecaySeconds = 1.5
@@ -112,12 +114,16 @@ class TonePlayer {
                 .setBufferSizeInBytes(bufferSize)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
-        } catch (_: RuntimeException) {
+        } catch (exception: RuntimeException) {
+            Log.w(LogTag, "Couldn't create the playback track.", exception)
             finish()
             return
         }
 
-        if (audioTrack.state != AudioTrack.STATE_INITIALIZED) {
+        // A static track reports STATE_NO_STATIC_DATA until its samples are written, so only
+        // an uninitialized one is broken. Checking for STATE_INITIALIZED here dropped every sound.
+        if (audioTrack.state == AudioTrack.STATE_UNINITIALIZED) {
+            Log.w(LogTag, "Playback track didn't initialize.")
             try { audioTrack.release() } catch (_: RuntimeException) {}
             finish()
             return
@@ -138,6 +144,7 @@ class TonePlayer {
         try {
             val written = audioTrack.write(samples, 0, samples.size)
             if (written != samples.size) {
+                Log.w(LogTag, "Playback track took $written of ${samples.size} samples.")
                 track = null
                 try { audioTrack.release() } catch (_: RuntimeException) {}
                 finish()
@@ -145,7 +152,8 @@ class TonePlayer {
             }
             audioTrack.setNotificationMarkerPosition(samples.size)
             audioTrack.play()
-        } catch (_: RuntimeException) {
+        } catch (exception: RuntimeException) {
+            Log.w(LogTag, "Playback track didn't start.", exception)
             track = null
             try { audioTrack.release() } catch (_: RuntimeException) {}
             finish()
