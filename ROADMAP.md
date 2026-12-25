@@ -30,13 +30,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P3
 
-- [ ] (P3) Suggest the 12th-fret harmonic when a low string won't register
-  Why: it's the fix players hand each other for low strings on every forum, and no tuner in the study offers it.
-  Evidence: https://community.justinguitar.com/t/tuner-instability-or-guitar-issues/396968, https://music.stackexchange.com/questions/20218, https://music.stackexchange.com/questions/940, `tuning/TuningAnalyzer.kt` (second-harmonic candidate)
-  Touches: `ui/TunerReadouts.kt` (guidance label), `tuning/TuningAnalyzer.kt`, strings in 8 locales.
-  Acceptance: in Guided mode on a string below 100 Hz, after about 5 seconds of sound with no stable reading, the guidance line suggests the 12th-fret harmonic, and a tone at twice the target reads as that string in tune.
-  Complexity: S
-
 - [ ] (P3) Sound cues for tuning without the screen, and speech that stays out of the microphone
   Why: spoken feedback plays while the microphone is open. Tuners built for blind players use short tones for flat, sharp and in tune, and pause detection while speech plays.
   Evidence: `audio/SpokenFeedbackController.kt`, https://github.com/mmfarahmand/minituner, https://github.com/mmfarahmand/minituner/blob/HEAD/docs/accessibility.md, https://www.applevis.com/forum/app-development-programming/victoria-free-accessible-web-based-guitar-tuner, https://www.applevis.com/apps/ios/music/talking-tuner

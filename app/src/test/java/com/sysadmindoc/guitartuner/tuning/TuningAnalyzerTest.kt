@@ -64,6 +64,19 @@ class TuningAnalyzerTest {
     }
 
     @Test
+    fun guidedHarmonicAtTwiceTheTargetReadsAsThatStringInTune() {
+        val guidedLowE = TuningAnalyzer(
+            strings = StandardGuitarTuning.strings,
+            targetSelection = TuningTargetSelection.guided(6),
+        )
+
+        val measurement = guidedLowE.analyze(detectedPitch(2 * 82.41))
+
+        assertEquals(TuningStatus.InTune, measurement.status)
+        assertEquals(6, measurement.target?.stringNumber)
+    }
+
+    @Test
     fun guidedModeRejectsWrongOpenString() {
         val guidedLowE = TuningAnalyzer(
             strings = StandardGuitarTuning.strings,

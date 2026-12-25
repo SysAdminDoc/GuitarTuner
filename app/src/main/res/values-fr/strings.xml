@@ -265,4 +265,5 @@
     <string name="crash_reports_deleted">Rapports de plantage supprimés</string>
     <string name="crash_reports_share_title">Partager les rapports de plantage</string>
     <string name="crash_reports_no_app">Aucune application de ce téléphone ne peut partager du texte.</string>
+    <string name="guidance_try_harmonic">Essayez l’harmonique de la 12e case</string>
 </resources>

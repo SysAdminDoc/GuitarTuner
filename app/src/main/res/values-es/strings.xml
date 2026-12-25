@@ -265,4 +265,5 @@
     <string name="crash_reports_deleted">Informes de fallos eliminados</string>
     <string name="crash_reports_share_title">Compartir informes de fallos</string>
     <string name="crash_reports_no_app">Ninguna app de este teléfono puede compartir texto.</string>
+    <string name="guidance_try_harmonic">Prueba el armónico del traste 12</string>
 </resources>

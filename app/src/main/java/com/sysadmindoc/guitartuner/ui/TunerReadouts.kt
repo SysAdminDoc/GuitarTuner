@@ -12,6 +12,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -35,6 +40,7 @@ import com.sysadmindoc.guitartuner.tuning.GuitarString
 import com.sysadmindoc.guitartuner.tuning.TuningDirection
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun FrequencyReadout(
@@ -51,6 +57,31 @@ internal fun FrequencyReadout(
     val frequency = pitchResult.frequencyHz
     val confidence = pitchResult.confidence
     val inputLevel = state.inputLevel
+
+    // A low string that keeps making sound without giving a reading usually comes through as
+    // its 12th-fret harmonic, which the analyzer folds back onto the string.
+    val status = measurement.status
+    val searchingLowString = state.isListening &&
+        guidedTarget != null &&
+        guidedTarget.frequencyHz < HarmonicHintMaxHz &&
+        status !in ReadingStatuses
+    var heardWithoutReading by remember(guidedTarget?.stringNumber) { mutableStateOf(false) }
+    var searchedLongEnough by remember(guidedTarget?.stringNumber) { mutableStateOf(false) }
+    LaunchedEffect(status, searchingLowString) {
+        if (searchingLowString && (status == TuningStatus.NoStringDetected || status == TuningStatus.HighNoise)) {
+            heardWithoutReading = true
+        }
+    }
+    LaunchedEffect(searchingLowString, guidedTarget?.stringNumber) {
+        searchedLongEnough = false
+        if (!searchingLowString) {
+            heardWithoutReading = false
+            return@LaunchedEffect
+        }
+        delay(HarmonicHintDelayMillis)
+        searchedLongEnough = true
+    }
+
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -64,6 +95,7 @@ internal fun FrequencyReadout(
                 turnDirection = measurement.turnDirection(pegTurnDirections),
                 guidedTarget = guidedTarget,
                 noteNaming = noteNaming,
+                suggestHarmonic = searchingLowString && heardWithoutReading && searchedLongEnough,
             ),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.headlineSmall,
@@ -260,6 +292,7 @@ private fun guidanceLabel(
     turnDirection: PegTurnDirection?,
     guidedTarget: GuitarString?,
     noteNaming: NoteNaming,
+    suggestHarmonic: Boolean = false,
 ): String {
     if (!hasAudioPermission && permissionPermanentlyDenied) return stringResource(R.string.guidance_open_settings)
     if (!hasAudioPermission) return stringResource(R.string.guidance_allow_mic)
@@ -273,6 +306,7 @@ private fun guidanceLabel(
     ) {
         return stringResource(R.string.guidance_check_mic_input)
     }
+    if (suggestHarmonic) return stringResource(R.string.guidance_try_harmonic)
 
     val status = state.measurement.status
     val base = when (status) {
@@ -343,3 +377,14 @@ internal fun formatPercent(value: Double): String =
 
 internal fun formatLevelPercent(value: Double): String =
     String.format(Locale.US, "%.1f%%", value.coerceIn(0.0, 1.0) * 100.0)
+
+private val ReadingStatuses = setOf(
+    TuningStatus.TuneUp,
+    TuningStatus.TuneDown,
+    TuningStatus.InTune,
+    TuningStatus.Overshoot,
+)
+
+/** Strings below this (low E and lower) get the 12th-fret harmonic hint. */
+private const val HarmonicHintMaxHz = 100.0
+private const val HarmonicHintDelayMillis = 5_000L

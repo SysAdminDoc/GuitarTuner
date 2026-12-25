@@ -265,4 +265,5 @@
     <string name="crash_reports_deleted">クラッシュレポートを削除しました</string>
     <string name="crash_reports_share_title">クラッシュレポートを共有</string>
     <string name="crash_reports_no_app">この端末にはテキストを共有できるアプリがありません。</string>
+    <string name="guidance_try_harmonic">12フレットのハーモニクスを試してください</string>
 </resources>

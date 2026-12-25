@@ -265,4 +265,5 @@
     <string name="crash_reports_deleted">Crash reports deleted</string>
     <string name="crash_reports_share_title">Share crash reports</string>
     <string name="crash_reports_no_app">No app on this phone can share text.</string>
+    <string name="guidance_try_harmonic">Try the harmonic at the 12th fret</string>
 </resources>

@@ -32,6 +32,7 @@
 - On Android 10 and newer the "another app has the microphone" warning now comes straight from Android, so it shows up as soon as the mic is taken and clears as soon as it's handed back. Older phones still go by a run of silent reads. A source that's silent because another app holds the mic is no longer swapped for the next one at startup.
 - New "Show over the lock screen" setting lets you tune between songs without unlocking the phone. Only the tuner shows and everything else stays locked. It's off by default.
 - If the app crashes, it now keeps a short report on the phone with the error, the app version and the Android version. Only the last five are kept, and they never hold audio or anything you typed. The privacy screen lets you share or delete them.
+- In Guided mode, a low string that keeps making sound for about five seconds without a reading now gets a hint to try the harmonic at the 12th fret, which reads as that string.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 
