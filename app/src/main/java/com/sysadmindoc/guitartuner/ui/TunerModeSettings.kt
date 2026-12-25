@@ -182,7 +182,7 @@ private fun GuidedModeControls(
             else -> stringResource(R.string.stretch_prompt)
         }
         Text(
-            text = "$passLabel — $statusLabel",
+            text = "$passLabel\n$statusLabel",
             style = MaterialTheme.typography.bodyMedium,
             color = if (stretchSettled) {
                 MaterialTheme.colorScheme.primary

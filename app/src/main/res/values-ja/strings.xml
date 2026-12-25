@@ -11,10 +11,10 @@
     <string name="status_high_noise">周囲のノイズが大きいです</string>
     <string name="status_no_string_detected">弦が検出されません</string>
     <string name="status_detected">ピッチを検出しました</string>
-    <string name="status_overshoot">高すぎます - 音を下げてください</string>
+    <string name="status_overshoot">高すぎます。音を下げてください</string>
     <string name="target_waiting_for_string">開放弦を弾いてください</string>
     <string name="target_auto_detect">自動検出</string>
-    <string name="target_guided_prompt">%1$d弦 - %2$s</string>
+    <string name="target_guided_prompt">%1$d弦（%2$s）</string>
     <string name="guidance_strum_open_string">開放弦を弾いてください</string>
     <string name="guidance_strum_guided">%1$sの開放弦を弾いてください</string>
     <string name="guidance_play_softer">もっと弱く弾いてください</string>
@@ -24,12 +24,12 @@
     <string name="guidance_allow_mic">チューニングにはマイクへのアクセスを許可してください</string>
     <string name="guidance_open_settings">設定を開き、このアプリのマイクへのアクセスを許可してください。</string>
     <string name="guidance_mic_stolen">別のアプリがマイクを使用している可能性があります。そのアプリを閉じてからもう一度お試しください。</string>
-    <string name="guidance_check_mic_input">スマートフォンの近くで弾いてください。マイクが0のままの場合、Androidのマイク設定を確認してください。</string>
+    <string name="guidance_check_mic_input">スマートフォンの近くで弾いてください。入力が0のままの場合、Androidのマイク設定を確認してください。</string>
     <string name="guidance_tune_up">音を上げる</string>
     <string name="guidance_tune_down">音を下げる</string>
     <string name="guidance_in_tune">チューニング完了</string>
-    <string name="guidance_overshoot">停止 - 音を下げてください。弦が切れる恐れがあります。</string>
-    <string name="guidance_with_turn">%1$s - %2$sに回す</string>
+    <string name="guidance_overshoot">ストップ！弦が切れる前に音を下げてください</string>
+    <string name="guidance_with_turn">%1$s、%2$sに回す</string>
     <string name="action_allow_mic">マイクを許可</string>
     <string name="action_open_settings">設定を開く</string>
     <string name="action_pause">聴き取りを停止</string>
@@ -102,7 +102,7 @@
     <string name="turn_right">右</string>
     <string name="tuning_custom_suffix">%1$s カスタム</string>
     <string name="target_auto_detect_short">--</string>
-    <string name="target_detected_summary">%1$d弦 - %2$s - %3$s Hz</string>
+    <string name="target_detected_summary">%1$d弦、%2$s、%3$s Hz</string>
     <string name="metric_frequency">周波数</string>
     <string name="metric_cents">セント</string>
     <string name="metric_confidence">信頼度</string>
@@ -115,7 +115,7 @@
     <string name="confidence_value">信頼度 %1$s</string>
     <string name="input_level_placeholder">入力 --</string>
     <string name="input_level_value">マイク %1$s / ピーク %2$s</string>
-    <string name="input_source_value">%1$sソース - %2$d Hz</string>
+    <string name="input_source_value">%1$sソース、%2$d Hz</string>
     <string name="file_imported_tunings">%1$d件のカスタムチューニングをインポートしました</string>
     <string name="file_exported_tunings">%1$d件のカスタムチューニングをエクスポートしました</string>
     <string name="file_no_custom_tunings">エクスポートするカスタムチューニングがありません</string>

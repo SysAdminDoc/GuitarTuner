@@ -11,10 +11,10 @@
     <string name="status_high_noise">背景噪音较高</string>
     <string name="status_no_string_detected">未检测到清晰的弦音</string>
     <string name="status_detected">已检测到音高</string>
-    <string name="status_overshoot">过高 - 请调低</string>
+    <string name="status_overshoot">过高，请立即调低</string>
     <string name="target_waiting_for_string">拨响一根空弦</string>
     <string name="target_auto_detect">自动检测</string>
-    <string name="target_guided_prompt">第 %1$d 弦 - %2$s</string>
+    <string name="target_guided_prompt">第 %1$d 弦（%2$s）</string>
     <string name="guidance_strum_open_string">拨响一根空弦</string>
     <string name="guidance_strum_guided">拨响 %1$s 空弦</string>
     <string name="guidance_play_softer">请轻一些弹奏</string>
@@ -24,12 +24,12 @@
     <string name="guidance_allow_mic">请允许麦克风权限以进行调音</string>
     <string name="guidance_open_settings">打开设置并允许此应用使用麦克风。</string>
     <string name="guidance_mic_stolen">其他应用可能正在使用麦克风，请关闭后重试。</string>
-    <string name="guidance_check_mic_input">靠近手机弹奏；如果麦克风一直为 0，请检查 Android 麦克风权限。</string>
+    <string name="guidance_check_mic_input">请靠近手机弹奏。如果输入一直为 0，请检查 Android 麦克风权限。</string>
     <string name="guidance_tune_up">调高</string>
     <string name="guidance_tune_down">调低</string>
     <string name="guidance_in_tune">已调准</string>
-    <string name="guidance_overshoot">停止 - 请调低，弦可能断裂。</string>
-    <string name="guidance_with_turn">%1$s - 转动 %2$s</string>
+    <string name="guidance_overshoot">停！请在断弦前调低</string>
+    <string name="guidance_with_turn">%1$s，%2$s转动</string>
     <string name="action_allow_mic">允许麦克风</string>
     <string name="action_open_settings">打开设置</string>
     <string name="action_pause">停止聆听</string>
@@ -64,7 +64,7 @@
     <string name="meter_style_normal">普通</string>
     <string name="meter_style_strobe">频闪</string>
     <string name="section_tuning_helper">开始聆听前先选择调弦方式。</string>
-    <string name="section_mode_helper">自动模式检测最近的弦；引导模式逐弦调音；半音模式显示任意音符。</string>
+    <string name="section_mode_helper">自动模式检测最近的弦。引导模式逐弦调音。半音模式显示任意音符。</string>
     <string name="section_defaults">默认设置</string>
     <string name="section_defaults_helper">选择启动行为和显示偏好。</string>
     <string name="section_precision">精度</string>
@@ -102,7 +102,7 @@
     <string name="turn_right">向右</string>
     <string name="tuning_custom_suffix">%1$s 自定义</string>
     <string name="target_auto_detect_short">--</string>
-    <string name="target_detected_summary">第 %1$d 弦 - %2$s - %3$s Hz</string>
+    <string name="target_detected_summary">第 %1$d 弦，%2$s，%3$s Hz</string>
     <string name="metric_frequency">频率</string>
     <string name="metric_cents">音分</string>
     <string name="metric_confidence">置信度</string>
@@ -115,7 +115,7 @@
     <string name="confidence_value">%1$s 置信度</string>
     <string name="input_level_placeholder">输入 --</string>
     <string name="input_level_value">麦克风 %1$s / 峰值 %2$s</string>
-    <string name="input_source_value">%1$s 源 - %2$d Hz</string>
+    <string name="input_source_value">%1$s 源，%2$d Hz</string>
     <string name="file_imported_tunings">已导入 %1$d 个自定义调弦</string>
     <string name="file_exported_tunings">已导出 %1$d 个自定义调弦</string>
     <string name="file_no_custom_tunings">没有可导出的自定义调弦</string>

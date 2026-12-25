@@ -8,16 +8,22 @@ Actionable work only. Historical and completed roadmap material is archived in C
   Acceptance: profile generated on a physical phone and bundled in the release; a macrobenchmark shows a measurable cold-start improvement.
   Complexity: S
 
+- [ ] (P2) Solfege note names only show in the wide layout
+  Why: the phone layout never passes the note-name setting to the meter panel, and fullscreen, the guided prompt, the string buttons, the session summary and spoken feedback always use scientific names.
+  Where: ui/TunerScreen.kt, ui/FullscreenTunerView.kt, ui/TunerMeterPanel.kt, ui/TunerComponents.kt, ui/SessionSummaryCard.kt, MainActivity.kt.
+  Acceptance: with Solfege selected, every note shown or spoken on a phone reads Mi2, not E2.
+  Complexity: S
+
+- [ ] (P3) Tuning editor error messages are English only
+  Why: the four validation messages and the Hz field label in ui/TuningEditorScreen.kt are hard-coded, so they ignore the device language.
+  Touches: ui/TuningEditorScreen.kt, strings.xml in all 8 locales.
+  Acceptance: saving an invalid tuning on a German phone shows a German message.
+  Complexity: S
+
 - [ ] (P3) Fullscreen sizing on small phones and tablets
   Why: v0.2.0 caps fullscreen text by height as well as width, but it hasn't been looked at on a small phone or a tablet.
   Where: ui/FullscreenTunerView.kt.
   Acceptance: no clipping or overflow on a 360dp phone and a tablet-sized window.
-  Complexity: S
-
-- [ ] (P3) Plain-voice pass on in-app strings
-  Why: the v0.2.0 device check showed status and hint strings stitched with semicolons and a spaced hyphen ("Mic open; no sound reaching it", "Strum close to the phone; if Mic stays 0, check Android", "Auto detects the nearest string; Guided walks one string at a time; Chromatic shows any note.", "Mic source - 48000 Hz").
-  Touches: app/src/main/res/values*/strings.xml (all 8 locales), any string tests.
-  Acceptance: no semicolon-stitched clauses or spaced hyphens in user-visible strings in any locale; tests still pass.
   Complexity: S
 
 - [ ] (P3) Font scaling to 200%

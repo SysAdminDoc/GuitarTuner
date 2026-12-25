@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Status and hint text reads as plain sentences in all 8 languages. "Mic open; no sound reaching it" is now "Mic is open but hears nothing", and the mode helper is three short sentences instead of one stitched with semicolons.
+- German, Spanish, French and Portuguese have their umlauts and accents back. The text had been typed without them, so German showed "Hoeher stimmen" where it now shows "Höher stimmen".
+- The silent-mic hint points at the Input reading you can see on screen. It used to mention a "Mic" value that isn't shown anywhere.
+- French uses "tu" throughout. A few strings had slipped into "vous".
+- The stretch status shows the pass number and its result on two lines.
+
 ## GuitarTuner v0.2.0 - 2026-11-15
 
 - Tuning files exported by a newer version of the app now import into older ones. Fields the older app doesn't know about are skipped (`ignoreUnknownKeys = true`) instead of failing the import.

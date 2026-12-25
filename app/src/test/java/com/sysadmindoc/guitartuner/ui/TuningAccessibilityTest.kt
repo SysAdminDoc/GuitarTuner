@@ -12,7 +12,7 @@ class TuningAccessibilityTest {
     private val englishStrings = mapOf(
         R.string.a11y_meter_description to "Guitar tuning meter",
         R.string.a11y_state_waiting to "Waiting for a detected guitar string",
-        R.string.a11y_state_clipping to "Input is clipping; play softer",
+        R.string.a11y_state_clipping to "Input is clipping. Play softer.",
         R.string.a11y_state_high_noise to "Background noise is too high",
         R.string.a11y_state_no_string to "No guitar string detected",
         R.string.a11y_in_tune to "In tune",
@@ -82,7 +82,7 @@ class TuningAccessibilityTest {
             tuningMeterAccessibility(TuningMeasurement.waiting(), resolver).stateDescription,
         )
         assertEquals(
-            "Input is clipping; play softer",
+            "Input is clipping. Play softer.",
             tuningMeterAccessibility(TuningMeasurement.signalClipping(), resolver).stateDescription,
         )
         assertEquals(

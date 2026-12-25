@@ -68,7 +68,7 @@ DB:A1:AA:88:E3:7B:90:15:5F:CA:31:35:CA:3B:78:1D:E9:2C:22:51:07:E4:7C:98:06:E7:5B
 
 Tap **Start listening**, pluck one open string and turn the peg the way the tuner says (tune up or tune down). Pick a tuning before you start if you aren't in standard. Long-pressing the launcher icon gives you a Quick tune shortcut that starts listening straight away.
 
-If the level reads `Mic 0.0% / peak 0.0%` while listening, Android is handing the app silence. Check the microphone privacy toggle, the app's microphone permission, and whether another app is holding the mic. If the peak moves but no string shows up, sound is getting through, so move closer, play one string at a time, or lower the noise gate.
+If **Input** stays at `0.0%` while listening, Android is handing the app silence. Check the microphone privacy toggle, the app's microphone permission, and whether another app is holding the mic. If Input moves but no string shows up, sound is getting through, so move closer, play one string at a time, or lower the noise gate.
 
 Emulator audio isn't reliable for this. Test on a real phone.
 
