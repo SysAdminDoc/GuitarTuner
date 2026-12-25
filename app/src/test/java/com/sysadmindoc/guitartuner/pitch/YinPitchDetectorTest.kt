@@ -155,6 +155,31 @@ class YinPitchDetectorTest {
     }
 
     @Test
+    fun lowStringsReadWithinHalfACentOnTheFirstFrame() {
+        // Low E on guitar in a 4,096-sample frame, and low E and low B on bass in 8,192.
+        for ((frequencyHz, frameSize, minHz) in listOf(
+            Triple(82.41, 4_096, 70.0),
+            Triple(41.20, 8_192, 25.0),
+            Triple(30.87, 8_192, 25.0),
+        )) {
+            val estimate = YinPitchDetector(PitchDetectorConfig(minFrequencyHz = minHz, maxFrequencyHz = 450.0))
+                .detect(
+                    guitarLikeSignal(
+                        frequencyHz,
+                        secondHarmonicLevel = 0.64,
+                        fundamentalLevel = 0.4,
+                        sampleRate = SampleRate48k,
+                    )
+                        .copyOf(frameSize),
+                    SampleRate48k,
+                )
+
+            val cents = 1200.0 * kotlin.math.ln(requireNotNull(estimate.frequencyHz) / frequencyHz) / kotlin.math.ln(2.0)
+            assertTrue("$frequencyHz Hz read ${estimate.frequencyHz} ($cents cents)", abs(cents) < 0.5)
+        }
+    }
+
+    @Test
     fun detectsBassLowEWithExtendedRange() {
         val bassDetector = YinPitchDetector(PitchDetectorConfig(minFrequencyHz = 35.0, maxFrequencyHz = 200.0))
         val estimate = bassDetector.detect(

@@ -157,11 +157,15 @@ class YinPitchDetector(
         for (i in 0 until n) {
             energySum += samples[i] * samples[i]
         }
+        // d(tau) sums (x[j] - x[j + tau])^2 over the n - tau pairs that overlap, so both energy
+        // terms cover n - tau samples: the first n - tau and the last n - tau.
+        var headEnergy = energySum
         var tailEnergy = energySum
         yinBuffer[0] = 0.0
         for (tau in 1..maxTau) {
-            tailEnergy -= samples[n - tau] * samples[n - tau]
-            yinBuffer[tau] = energySum + tailEnergy - 2.0 * autocorrelation[tau]
+            headEnergy -= samples[n - tau] * samples[n - tau]
+            tailEnergy -= samples[tau - 1] * samples[tau - 1]
+            yinBuffer[tau] = headEnergy + tailEnergy - 2.0 * autocorrelation[tau]
         }
         return yinBuffer
     }

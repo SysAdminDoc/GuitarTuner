@@ -19,6 +19,7 @@
 - A microphone plugged in while the app is open shows up in the input list, and one you unplug leaves it. Picking a microphone while the tuner is listening switches to it right away.
 - On phones without a raw microphone source, the tuner now switches off the phone's own gain control, noise suppression and echo cancelling while it listens. Noise suppression could swallow a held low note.
 - Ten more presets: full step down, Drop C, double drop D, open D, open E, open A and 7-string standard for guitar, 5-string and Drop D for bass, and baritone ukulele. The tuning picker now lists presets under Guitar, Bass and Ukulele headings, with your own tunings in a group of their own.
+- The first reading after a pluck no longer comes out a few cents sharp on low strings. The detector's first estimate leaned high (about 2 cents on a bass low B) until the next frame corrected it.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 
