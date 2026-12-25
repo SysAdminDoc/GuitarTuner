@@ -17,6 +17,7 @@
 - Importing a tuning file adds its tunings to the ones you've saved. It used to replace the whole list. A tuning with the same id is updated, and the import message has an Undo button that brings the earlier list back.
 - Bass and other low tunings are measured over a longer stretch of sound, so the low E and B strings read steadier. A loud overtone on a low string no longer nudges single readings off by a few cents.
 - A microphone plugged in while the app is open shows up in the input list, and one you unplug leaves it. Picking a microphone while the tuner is listening switches to it right away.
+- On phones without a raw microphone source, the tuner now switches off the phone's own gain control, noise suppression and echo cancelling while it listens. Noise suppression could swallow a held low note.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

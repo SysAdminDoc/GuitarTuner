@@ -28,13 +28,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P2
 
-- [ ] (P2) Phone voice processing stays on when the raw source isn't available
-  Why: on phones without the UNPROCESSED source the app records from MIC or VOICE_RECOGNITION with gain control and noise suppression left as the phone set them. Noise suppression is reported to remove low notes.
-  Evidence: `audio/AudioCaptureController.kt` lines 348 to 357, https://github.com/Marukiee/GuitarTuner, https://github.com/billthefarmer/tuner/issues/39, https://developer.android.com/reference/android/media/audiofx/NoiseSuppressor, https://developer.android.com/reference/android/media/audiofx/AutomaticGainControl
-  Touches: `audio/AudioCaptureController.kt` (`buildAudioRecord`).
-  Acceptance: after a recorder is built on any source other than UNPROCESSED, the gain control, noise suppressor and echo canceller on its session are disabled where the phone offers them, proven by a Robolectric test. A failure to create an effect never stops capture.
-  Complexity: S
-
 - [ ] (P2) More built-in tunings
   Why: seven presets is thin. Requests for common tunings are among the most discussed in other tuners' trackers, and commercial apps charge for them.
   Evidence: `tuning/StandardGuitarTuning.kt`, https://github.com/thetwom/Tuner/issues/77, https://github.com/rohankhayech/Choona, https://github.com/rohankhayech/Choona/issues/65, https://support.yousician.com/hc/en-us/articles/48504694872209-Frequently-Asked-Questions-GuitarTuna, https://github.com/brianhorn/Tunerly/issues/41

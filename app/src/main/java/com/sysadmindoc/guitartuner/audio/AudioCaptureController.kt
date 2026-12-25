@@ -8,6 +8,10 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.media.audiofx.AcousticEchoCanceler
+import android.media.audiofx.AudioEffect
+import android.media.audiofx.AutomaticGainControl
+import android.media.audiofx.NoiseSuppressor
 import android.os.Build
 import android.util.Log
 import com.sysadmindoc.guitartuner.R
@@ -90,6 +94,9 @@ class AudioCaptureController(
 
     @Volatile
     private var activeRecord: AudioRecord? = null
+
+    /** Only the capture thread touches this. */
+    private var voiceEffects: List<AudioEffect> = emptyList()
 
     private val _inputDevices = MutableStateFlow(availableInputDevices())
 
@@ -248,6 +255,7 @@ class AudioCaptureController(
             var retryWithNextSource = false
 
             try {
+                switchOffVoiceProcessing(recorder)
                 recorder.startRecording()
                 val recorderSampleRate = recorder.sampleRate.takeIf { it > 0 } ?: PreferredSampleRate
                 val sourceLabel = recorder.audioSource.audioSourceLabel()
@@ -281,6 +289,7 @@ class AudioCaptureController(
                 }
                 return
             } finally {
+                releaseVoiceEffects()
                 recorder.safeStop()
                 recorder.safeRelease()
                 if (activeRecord === recorder) {
@@ -467,6 +476,40 @@ class AudioCaptureController(
         }
 
         throw IllegalStateException("Could not initialize the microphone.")
+    }
+
+    /**
+     * Phones shape microphone audio for calls: they level the volume, strip steady noise and
+     * cancel echo. Noise suppression in particular eats a held low note. The unprocessed source
+     * skips all of it, and on every other source the effects are switched off here. The handles
+     * stay open until the recorder is released, so the phone can't switch them back on.
+     */
+    private fun switchOffVoiceProcessing(recorder: AudioRecord) {
+        if (recorder.audioSource == MediaRecorder.AudioSource.UNPROCESSED) return
+        val session = recorder.audioSessionId
+        try {
+            voiceEffects = listOfNotNull(
+                if (AutomaticGainControl.isAvailable()) AutomaticGainControl.create(session) else null,
+                if (NoiseSuppressor.isAvailable()) NoiseSuppressor.create(session) else null,
+                if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(session) else null,
+            )
+            for (effect in voiceEffects) {
+                effect.setEnabled(false)
+            }
+        } catch (exception: RuntimeException) {
+            // Capture works without this, it just hears what the phone's call processing leaves.
+            Log.w(LogTag, "Could not switch off voice processing.", exception)
+        }
+    }
+
+    private fun releaseVoiceEffects() {
+        for (effect in voiceEffects) {
+            try {
+                effect.release()
+            } catch (_: RuntimeException) {
+            }
+        }
+        voiceEffects = emptyList()
     }
 
     fun availableInputDevices(): List<InputDeviceInfo> {
