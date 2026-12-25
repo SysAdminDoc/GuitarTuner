@@ -39,6 +39,7 @@
 - New Sound cues setting for tuning without looking: one low beep for flat, one high beep for sharp, two beeps for in tune.
 - The tuner no longer hears its own voice. Readings are dropped while spoken feedback or a sound cue plays and for 400 ms after.
 - The strobe meter now turns with the string's measured phase instead of the cents reading, so it stands still when the string is on pitch and drifts at the true beat rate when it's off, without the jitter it used to pick up from the detector.
+- At large system font sizes (up to 200%), the guidance line, the detected string summary and the input source line now wrap instead of being cut off.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

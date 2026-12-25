@@ -14,12 +14,6 @@ Actionable work only. Historical and completed roadmap material is archived in C
   Acceptance: no clipping or overflow on a 360dp phone and a tablet-sized window.
   Complexity: S
 
-- [ ] (P3) Font scaling to 200%
-  Why: Android lets users scale fonts system-wide up to 200%. The fixed `fontSize = 92.sp` in fullscreen and the compact readout metrics may clip at large scales.
-  Touches: `FullscreenTunerView.kt`, `TunerReadouts.kt`, `TunerMeterPanel.kt`.
-  Acceptance: all text readable and unclipped at font scale 200% on a 360dp phone.
-  Complexity: S
-
 ## Research-Driven Additions
 
 Evidence and sources for each item are in RESEARCH.md. Paths are relative to `app/src/main/java/com/sysadmindoc/guitartuner/` unless they start with `app/` or `gradle/`.

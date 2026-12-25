@@ -104,7 +104,6 @@ internal fun FrequencyReadout(
             fontWeight = FontWeight.SemiBold,
             color = statusColor(measurement.status),
             textAlign = TextAlign.Center,
-            maxLines = 2,
         )
         ReadoutMetrics(
             frequency = frequency,
@@ -133,7 +132,6 @@ internal fun FrequencyReadout(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
-                maxLines = 1,
             )
         }
     }
