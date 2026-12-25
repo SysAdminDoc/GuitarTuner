@@ -237,4 +237,5 @@
     <string name="string_name_high">高音の%1$s</string>
     <string name="accidentals_sharps">シャープ（A#）</string>
     <string name="accidentals_flats">フラット（Bb）</string>
+    <string name="setting_a4_fine">微調整</string>
 </resources>

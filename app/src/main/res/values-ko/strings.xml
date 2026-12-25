@@ -237,4 +237,5 @@
     <string name="string_name_high">높은 %1$s</string>
     <string name="accidentals_sharps">샵(A#)</string>
     <string name="accidentals_flats">플랫(Bb)</string>
+    <string name="setting_a4_fine">미세 조정</string>
 </resources>

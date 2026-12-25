@@ -37,13 +37,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: in Guided mode on a string below 100 Hz, after about 5 seconds of sound with no stable reading, the guidance line suggests the 12th-fret harmonic, and a tone at twice the target reads as that string in tune.
   Complexity: S
 
-- [ ] (P3) A4 can't be set in 0.1 Hz steps by hand
-  Why: README.md says "A4 calibration in 0.1 Hz steps" but the buttons move 0.5 Hz. Only measuring from the microphone lands on a tenth.
-  Evidence: README.md line 35, `ui/TunerPreferenceSettings.kt` lines 167 to 172, https://github.com/thetwom/Tuner/issues/100
-  Touches: `ui/TunerPreferenceSettings.kt`, strings, README.md.
-  Acceptance: A4 can be typed or stepped to 440.1, the cents difference from 440 shows beside it, and the README matches what the control does.
-  Complexity: S
-
 - [ ] (P3) Tuning file import errors are English only
   Why: the codec's error strings are literals, and a failed import shows them as they are.
   Evidence: `tuning/CustomTuningJsonCodec.kt` lines 59 to 136, `ui/TunerStateHolder.kt` (`processImport`).

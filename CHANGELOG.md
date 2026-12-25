@@ -25,6 +25,7 @@
 - Built-in tuning names and the low and high E strings are translated. A German phone shows "Halbton tiefer" and "Tiefes E" in the picker, on the meter and in screen reader labels instead of "Half-step down" and "Low E".
 - The app targets Android 17 and is built with the newest stable Android Gradle Plugin (9.5.3), Kotlin (2.5.0) and Compose (BOM 2026.12.00), plus current AndroidX and serialization libraries.
 - Chromatic mode can name notes with flats. A new Sharps or Flats setting picks A# or Bb (La# or Sib in solfege). Sharps stay the default.
+- A4 can be set in 0.1 Hz steps by hand. The A4 row moves a whole hertz and a new Fine tune row moves 0.1 Hz, showing how many cents the setting sits from 440. The buttons used to move 0.5 Hz.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

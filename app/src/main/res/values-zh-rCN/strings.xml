@@ -237,4 +237,5 @@
     <string name="string_name_high">高音 %1$s</string>
     <string name="accidentals_sharps">升号（A#）</string>
     <string name="accidentals_flats">降号（Bb）</string>
+    <string name="setting_a4_fine">微调</string>
 </resources>

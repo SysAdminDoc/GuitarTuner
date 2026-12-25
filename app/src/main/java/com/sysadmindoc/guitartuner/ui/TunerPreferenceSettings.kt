@@ -193,12 +193,22 @@ internal fun PrecisionSection(
         NumericSettingRow(
             label = stringResource(R.string.setting_a4_calibration),
             value = formatA4Hz(preferences.a4Hz),
-            decreaseLabel = "-0.5",
-            increaseLabel = "+0.5",
+            decreaseLabel = "-1",
+            increaseLabel = "+1",
             canDecrease = preferences.a4Hz > 400.0,
             canIncrease = preferences.a4Hz < 480.0,
-            onDecrease = { onA4CalibrationChanged((preferences.a4Hz - 0.5).coerceAtLeast(400.0)) },
-            onIncrease = { onA4CalibrationChanged((preferences.a4Hz + 0.5).coerceAtMost(480.0)) },
+            onDecrease = { onA4CalibrationChanged(stepA4Hz(preferences.a4Hz, -10)) },
+            onIncrease = { onA4CalibrationChanged(stepA4Hz(preferences.a4Hz, 10)) },
+        )
+        NumericSettingRow(
+            label = stringResource(R.string.setting_a4_fine),
+            value = stringResource(R.string.cents_value, formatSignedOneDecimal(centsFrom440(preferences.a4Hz))),
+            decreaseLabel = "-0.1",
+            increaseLabel = "+0.1",
+            canDecrease = preferences.a4Hz > 400.0,
+            canIncrease = preferences.a4Hz < 480.0,
+            onDecrease = { onA4CalibrationChanged(stepA4Hz(preferences.a4Hz, -1)) },
+            onIncrease = { onA4CalibrationChanged(stepA4Hz(preferences.a4Hz, 1)) },
         )
         OutlinedButton(
             onClick = onMeasureA4,

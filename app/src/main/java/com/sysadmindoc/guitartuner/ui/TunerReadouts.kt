@@ -324,6 +324,14 @@ internal fun formatA4Hz(value: Double): String =
     if (value == kotlin.math.floor(value)) String.format(Locale.US, "%.0f Hz", value)
     else String.format(Locale.US, "%.1f Hz", value)
 
+/** A4 moved by [tenths] tenths of a hertz, kept on the 0.1 Hz grid and within 400 to 480 Hz. */
+internal fun stepA4Hz(current: Double, tenths: Int): Double =
+    ((kotlin.math.round(current * 10.0) + tenths) / 10.0).coerceIn(400.0, 480.0)
+
+/** How far an A4 setting sits from 440 Hz, in cents. */
+internal fun centsFrom440(a4Hz: Double): Double =
+    1200.0 * kotlin.math.ln(a4Hz / 440.0) / kotlin.math.ln(2.0)
+
 internal fun formatWholeNumber(value: Double): String =
     String.format(Locale.US, "%.0f", value)
 
