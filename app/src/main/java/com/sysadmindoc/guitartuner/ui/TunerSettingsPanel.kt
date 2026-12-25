@@ -113,5 +113,6 @@ internal fun TunerSettingsPanel(
             tuningFileMessage = tuningFileMessage,
             onUndoImport = onUndoImport,
         )
+        AboutSection()
     }
 }

@@ -217,4 +217,9 @@
     <string name="editor_cents_offset">Ajuste (cents)</string>
     <string name="editor_error_offset">Cuerda %1$d: el ajuste tiene que estar entre -50 y 50 cents.</string>
     <string name="target_detected_summary_offset">Cuerda %1$d, %2$s, %3$s Hz (%4$s cents)</string>
+    <string name="section_about">Acerca de</string>
+    <string name="section_about_helper">La app nunca busca actualizaciones por su cuenta. El botón abre la página de versiones en tu navegador.</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="action_check_updates">Buscar actualizaciones</string>
+    <string name="about_no_browser">No hay ningún navegador en este teléfono para abrir la página de versiones.</string>
 </resources>

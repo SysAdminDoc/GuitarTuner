@@ -42,13 +42,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: AGP, Kotlin, the Compose BOM, activity, lifecycle, datastore, serialization and the CycloneDX plugin are on their newest stable versions, and `check assembleRelease :app:cyclonedxBom` passes with strict checksums.
   Complexity: M
 
-- [ ] (P2) The app never shows its version or where to get updates
-  Why: the APK is installed by hand, so the app is the only place a user can learn what they're running. A link opened in the browser needs no new permission.
-  Evidence: no `versionName`, `BuildConfig` or `ACTION_VIEW` use under `ui/` (grep, 2026-12-25), README.md (Install), https://github.com/Marukiee/GuitarTuner
-  Touches: `ui/PrivacyScreen.kt` or `ui/TunerSettingsPanel.kt`, strings in 8 locales.
-  Acceptance: settings show the installed version and a button that opens https://github.com/SysAdminDoc/GuitarTuner/releases/latest in the browser. The manifest still asks for `RECORD_AUDIO` only.
-  Complexity: S
-
 - [ ] (P2) Preset and string names stay English in every language
   Why: "Half-step down", "Bass standard" and "Low E" are literals in the tuning catalog and are shown as they are, so 7 of the 8 languages mix in English.
   Evidence: `tuning/StandardGuitarTuning.kt`, `ui/TunerComponents.kt` lines 234 to 238.

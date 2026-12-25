@@ -217,4 +217,9 @@
     <string name="editor_cents_offset">Décalage (cents)</string>
     <string name="editor_error_offset">Corde %1$d : le décalage doit être compris entre -50 et 50 cents.</string>
     <string name="target_detected_summary_offset">Corde %1$d, %2$s, %3$s Hz (%4$s cents)</string>
+    <string name="section_about">À propos</string>
+    <string name="section_about_helper">L’application ne cherche jamais de mises à jour toute seule. Le bouton ouvre la page des versions dans ton navigateur.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="action_check_updates">Chercher des mises à jour</string>
+    <string name="about_no_browser">Aucun navigateur sur ce téléphone ne peut ouvrir la page des versions.</string>
 </resources>

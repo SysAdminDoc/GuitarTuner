@@ -217,4 +217,9 @@
     <string name="editor_cents_offset">오프셋(cents)</string>
     <string name="editor_error_offset">%1$d번 줄: 오프셋은 -50~50 cents 사이여야 합니다.</string>
     <string name="target_detected_summary_offset">%1$d번 줄, %2$s, %3$s Hz(%4$s cents)</string>
+    <string name="section_about">앱 정보</string>
+    <string name="section_about_helper">앱이 스스로 업데이트를 확인하지 않습니다. 버튼을 누르면 브라우저에서 릴리스 페이지가 열립니다.</string>
+    <string name="about_version">버전 %1$s</string>
+    <string name="action_check_updates">업데이트 확인</string>
+    <string name="about_no_browser">이 휴대폰에는 릴리스 페이지를 열 브라우저가 없습니다.</string>
 </resources>

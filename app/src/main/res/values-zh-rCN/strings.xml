@@ -217,4 +217,9 @@
     <string name="editor_cents_offset">偏移（cents）</string>
     <string name="editor_error_offset">第 %1$d 弦：偏移必须在 -50 至 50 cents 之间。</string>
     <string name="target_detected_summary_offset">第 %1$d 弦，%2$s，%3$s Hz（%4$s cents）</string>
+    <string name="section_about">关于</string>
+    <string name="section_about_helper">应用不会自行检查更新。点按按钮会在浏览器中打开版本发布页面。</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="action_check_updates">检查更新</string>
+    <string name="about_no_browser">这部手机上没有可以打开版本发布页面的浏览器。</string>
 </resources>

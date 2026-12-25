@@ -217,4 +217,9 @@
     <string name="editor_cents_offset">オフセット（セント）</string>
     <string name="editor_error_offset">%1$d弦：オフセットは-50〜50セントで入力してください。</string>
     <string name="target_detected_summary_offset">%1$d弦、%2$s、%3$s Hz（%4$sセント）</string>
+    <string name="section_about">アプリについて</string>
+    <string name="section_about_helper">アプリが自動で更新を確認することはありません。ボタンを押すとブラウザでリリースページが開きます。</string>
+    <string name="about_version">バージョン %1$s</string>
+    <string name="action_check_updates">更新を確認</string>
+    <string name="about_no_browser">リリースページを開けるブラウザがこのスマートフォンにありません。</string>
 </resources>

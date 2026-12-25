@@ -21,6 +21,7 @@
 - Ten more presets: full step down, Drop C, double drop D, open D, open E, open A and 7-string standard for guitar, 5-string and Drop D for bass, and baritone ukulele. The tuning picker now lists presets under Guitar, Bass and Ukulele headings, with your own tunings in a group of their own.
 - The first reading after a pluck no longer comes out a few cents sharp on low strings. The detector's first estimate leaned high (about 2 cents on a bass low B) until the next frame corrected it.
 - Custom tunings can move any string up to 50 cents off its nominal pitch, for sweetened tunings. The meter and the reference tone aim at the shifted pitch, the target line shows the offset, and tuning files carry it as an optional `centsOffset`.
+- Settings show the installed version, and a Check for updates button opens the latest release page in your browser. The app still never goes online by itself.
 
 ## GuitarTuner v0.2.0 - 2026-11-15
 

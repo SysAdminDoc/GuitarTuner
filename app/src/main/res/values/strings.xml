@@ -217,4 +217,9 @@
     <string name="editor_cents_offset">Offset (cents)</string>
     <string name="editor_error_offset">String %1$d: the offset has to be between -50 and 50 cents.</string>
     <string name="target_detected_summary_offset">String %1$d, %2$s, %3$s Hz (%4$s cents)</string>
+    <string name="section_about">About</string>
+    <string name="section_about_helper">The app never checks for updates by itself. The button opens the releases page in your browser.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="action_check_updates">Check for updates</string>
+    <string name="about_no_browser">There\'s no browser on this phone to open the releases page.</string>
 </resources>

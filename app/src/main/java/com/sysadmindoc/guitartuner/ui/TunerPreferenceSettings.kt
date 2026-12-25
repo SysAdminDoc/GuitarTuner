@@ -1,5 +1,12 @@
 package com.sysadmindoc.guitartuner.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -11,8 +18,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
@@ -285,6 +294,50 @@ internal fun FilesSection(
         }
         TuningFileMessageBanner(tuningFileMessage, onUndoImport)
     }
+}
+
+internal const val ReleasesUrl = "https://github.com/SysAdminDoc/GuitarTuner/releases/latest"
+
+/** The installed version and a link to the releases page. The app itself never goes online. */
+@Composable
+internal fun AboutSection() {
+    val context = LocalContext.current
+    val versionName = remember(context) { context.installedVersionName() }
+    SettingsSection(
+        title = stringResource(R.string.section_about),
+        helper = stringResource(R.string.section_about_helper),
+    ) {
+        Text(
+            text = stringResource(R.string.about_version, versionName),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        OutlinedButton(
+            onClick = {
+                try {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ReleasesUrl)))
+                } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(context, R.string.about_no_browser, Toast.LENGTH_LONG).show()
+                }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = MinTouchTarget),
+            shape = PanelShape,
+            contentPadding = CompactButtonPadding,
+        ) {
+            Text(stringResource(R.string.action_check_updates))
+        }
+    }
+}
+
+private fun Context.installedVersionName(): String {
+    val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+    } else {
+        @Suppress("DEPRECATION")
+        packageManager.getPackageInfo(packageName, 0)
+    }
+    return info.versionName.orEmpty()
 }
 
 @Composable
