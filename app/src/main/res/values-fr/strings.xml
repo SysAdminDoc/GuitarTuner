@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">Toute la guitare est %1$d demi-tons trop haut</string>
     <string name="tuning_twelve_string">Standard 12 cordes</string>
     <string name="string_name_octave">%1$s à l’octave</string>
+    <string name="intonation_title">Vérifier l’octave</string>
+    <string name="intonation_intro">Pour chaque corde, jouez l’harmonique de la 12e case, puis appuyez sur la 12e case et jouez-la. Les deux doivent correspondre. Si la note frettée s’écarte, il faut déplacer le pontet. Accordez la corde d’abord.</string>
+    <string name="intonation_string">Corde %1$d, %2$s</string>
+    <string name="intonation_step_harmonic">Effleurez la corde au-dessus de la 12e case, pincez-la, puis touchez Enregistrer.</string>
+    <string name="intonation_step_fretted">Appuyez maintenant la corde sur la 12e case, pincez-la, puis touchez Enregistrer.</string>
+    <string name="intonation_no_reading">Pas de mesure stable. Pincez à nouveau et touchez Enregistrer pendant que la corde sonne.</string>
+    <string name="intonation_listening">Écoute…</string>
+    <string name="intonation_mic_off">Le micro est coupé. Autorisez l’accès au micro pour vérifier l’octave.</string>
+    <string name="intonation_result_sharp">La 12e case frettée est %1$s cents trop haute. Éloignez le pontet du manche.</string>
+    <string name="intonation_result_flat">La 12e case frettée est %1$s cents trop basse. Rapprochez le pontet du manche.</string>
+    <string name="intonation_result_good">À moins de %1$s cents. Cette corde est bonne.</string>
+    <string name="action_record">Enregistrer</string>
+    <string name="action_measure_again">Mesurer à nouveau</string>
+    <string name="action_check_intonation">Vérifier l’octave</string>
 </resources>

@@ -40,6 +40,7 @@ internal fun TunerSettingsPanel(
     onNoteNamingSelected: (com.sysadmindoc.guitartuner.settings.NoteNaming) -> Unit,
     onAccidentalsSelected: (com.sysadmindoc.guitartuner.settings.Accidentals) -> Unit = {},
     onShowOverLockScreenChanged: (Boolean) -> Unit = {},
+    onCheckIntonation: () -> Unit = {},
     onMeterStyleSelected: (MeterStyle) -> Unit,
     onMeasureA4: () -> Unit,
     onA4CalibrationChanged: (Double) -> Unit,
@@ -64,7 +65,7 @@ internal fun TunerSettingsPanel(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        TuningSection(activeTuning, tunings, onTuningSelected, onCreateTuning, onEditTuning)
+        TuningSection(activeTuning, tunings, onTuningSelected, onCreateTuning, onEditTuning, onCheckIntonation)
         ModeSection(
             activeTuning = activeTuning,
             tuningMode = tuningMode,

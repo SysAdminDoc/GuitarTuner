@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">Die ganze Gitarre ist %1$d Halbtöne zu hoch</string>
     <string name="tuning_twelve_string">12-Saiter Standard</string>
     <string name="string_name_octave">Oktav-%1$s</string>
+    <string name="intonation_title">Bundreinheit prüfen</string>
+    <string name="intonation_intro">Spiele für jede Saite das Flageolett am 12. Bund, dann greife den 12. Bund und spiele ihn. Beide sollten gleich klingen. Weicht der gegriffene Ton ab, muss der Saitenreiter verschoben werden. Stimme die Saite vorher.</string>
+    <string name="intonation_string">Saite %1$d, %2$s</string>
+    <string name="intonation_step_harmonic">Berühre die Saite leicht über dem 12. Bund, zupfe sie und tippe dann auf Aufnehmen.</string>
+    <string name="intonation_step_fretted">Drücke die Saite jetzt am 12. Bund herunter, zupfe sie und tippe dann auf Aufnehmen.</string>
+    <string name="intonation_no_reading">Kein stabiler Wert. Zupfe noch einmal und tippe auf Aufnehmen, solange die Saite klingt.</string>
+    <string name="intonation_listening">Höre zu…</string>
+    <string name="intonation_mic_off">Das Mikrofon ist aus. Erlaube den Mikrofonzugriff, um die Bundreinheit zu prüfen.</string>
+    <string name="intonation_result_sharp">Der gegriffene 12. Bund ist %1$s Cent zu hoch. Schiebe den Saitenreiter vom Hals weg.</string>
+    <string name="intonation_result_flat">Der gegriffene 12. Bund ist %1$s Cent zu tief. Schiebe den Saitenreiter zum Hals hin.</string>
+    <string name="intonation_result_good">Innerhalb von %1$s Cent. Diese Saite passt.</string>
+    <string name="action_record">Aufnehmen</string>
+    <string name="action_measure_again">Erneut messen</string>
+    <string name="action_check_intonation">Bundreinheit prüfen</string>
 </resources>

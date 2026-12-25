@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">The whole guitar is %1$d semitones high</string>
     <string name="tuning_twelve_string">12-string standard</string>
     <string name="string_name_octave">Octave %1$s</string>
+    <string name="intonation_title">Intonation check</string>
+    <string name="intonation_intro">For each string, play the harmonic at the 12th fret, then fret the 12th and play it. They should match. If the fretted note is off, the saddle needs to move. Tune the string first.</string>
+    <string name="intonation_string">String %1$d, %2$s</string>
+    <string name="intonation_step_harmonic">Touch the string lightly over the 12th fret, pluck it, then tap Record.</string>
+    <string name="intonation_step_fretted">Now press the string down at the 12th fret, pluck it, then tap Record.</string>
+    <string name="intonation_no_reading">No steady reading. Pluck again and tap Record while it rings.</string>
+    <string name="intonation_listening">Listening…</string>
+    <string name="intonation_mic_off">The microphone is off. Allow microphone access to check intonation.</string>
+    <string name="intonation_result_sharp">The fretted 12th is %1$s cents sharp. Move the saddle away from the neck.</string>
+    <string name="intonation_result_flat">The fretted 12th is %1$s cents flat. Move the saddle toward the neck.</string>
+    <string name="intonation_result_good">Within %1$s cents. This string is fine.</string>
+    <string name="action_record">Record</string>
+    <string name="action_measure_again">Measure again</string>
+    <string name="action_check_intonation">Check intonation</string>
 </resources>

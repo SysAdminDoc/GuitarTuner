@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">A guitarra inteira está %1$d semitons acima</string>
     <string name="tuning_twelve_string">Padrão de 12 cordas</string>
     <string name="string_name_octave">%1$s oitava</string>
+    <string name="intonation_title">Verificar a oitava</string>
+    <string name="intonation_intro">Em cada corda, toque o harmônico da 12ª casa e depois pressione a 12ª casa e toque. Os dois devem bater. Se a nota pressionada sair diferente, o rastilho precisa ser movido. Afine a corda antes.</string>
+    <string name="intonation_string">Corda %1$d, %2$s</string>
+    <string name="intonation_step_harmonic">Encoste de leve na corda sobre a 12ª casa, toque e depois toque em Gravar.</string>
+    <string name="intonation_step_fretted">Agora pressione a corda na 12ª casa, toque e depois toque em Gravar.</string>
+    <string name="intonation_no_reading">Sem leitura estável. Toque de novo e toque em Gravar enquanto soa.</string>
+    <string name="intonation_listening">Ouvindo…</string>
+    <string name="intonation_mic_off">O microfone está desligado. Permita o acesso ao microfone para verificar a oitava.</string>
+    <string name="intonation_result_sharp">A 12ª casa pressionada está %1$s cents acima. Afaste o rastilho do braço.</string>
+    <string name="intonation_result_flat">A 12ª casa pressionada está %1$s cents abaixo. Aproxime o rastilho do braço.</string>
+    <string name="intonation_result_good">Dentro de %1$s cents. Esta corda está boa.</string>
+    <string name="action_record">Gravar</string>
+    <string name="action_measure_again">Medir de novo</string>
+    <string name="action_check_intonation">Verificar a oitava</string>
 </resources>

@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">기타 전체가 %1$d반음 높습니다</string>
     <string name="tuning_twelve_string">12현 표준</string>
     <string name="string_name_octave">옥타브 %1$s</string>
+    <string name="intonation_title">인토네이션 확인</string>
+    <string name="intonation_intro">줄마다 12프렛 하모닉스를 친 다음 12프렛을 눌러 쳐 보세요. 두 음이 같아야 합니다. 누른 음이 어긋나면 새들을 옮겨야 합니다. 먼저 줄을 튜닝하세요.</string>
+    <string name="intonation_string">%1$d번 줄, %2$s</string>
+    <string name="intonation_step_harmonic">12프렛 바로 위에서 줄을 살짝 대고 튕긴 다음 기록을 누르세요.</string>
+    <string name="intonation_step_fretted">이제 12프렛을 눌러 줄을 튕긴 다음 기록을 누르세요.</string>
+    <string name="intonation_no_reading">안정된 값이 없습니다. 다시 튕기고 울리는 동안 기록을 누르세요.</string>
+    <string name="intonation_listening">듣는 중…</string>
+    <string name="intonation_mic_off">마이크가 꺼져 있습니다. 인토네이션을 확인하려면 마이크 접근을 허용하세요.</string>
+    <string name="intonation_result_sharp">누른 12프렛이 %1$s센트 높습니다. 새들을 넥에서 멀어지게 옮기세요.</string>
+    <string name="intonation_result_flat">누른 12프렛이 %1$s센트 낮습니다. 새들을 넥 쪽으로 옮기세요.</string>
+    <string name="intonation_result_good">%1$s센트 이내입니다. 이 줄은 괜찮습니다.</string>
+    <string name="action_record">기록</string>
+    <string name="action_measure_again">다시 측정</string>
+    <string name="action_check_intonation">인토네이션 확인</string>
 </resources>

@@ -34,6 +34,7 @@ GuitarTuner is an open-source Android tuner for acoustic guitar. It listens thro
 - A normal or strobe meter, a fullscreen stage view and a pitch history timeline.
 - Capo from fret 0 to 12, A4 calibration in 1 Hz or 0.1 Hz steps (with its distance from 440 in cents), and adjustable cents tolerance and noise gate.
 - Reference tones, spoken feedback, haptic confirmation and a left-handed layout.
+- An intonation check that has you play each string's 12th-fret harmonic and then the fretted 12th, shows the gap in cents and says which way to move the saddle.
 - An optional setting to show the tuner over the lock screen, so you can tune between songs without unlocking. It's off until you turn it on.
 - Scientific (E2) or solfege (Mi2) note names.
 - TalkBack support, with the app translated into English, German, Spanish, Portuguese, French, Japanese, Korean and Simplified Chinese.

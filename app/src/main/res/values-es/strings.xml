@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">Toda la guitarra está %1$d semitonos por encima</string>
     <string name="tuning_twelve_string">Estándar de 12 cuerdas</string>
     <string name="string_name_octave">%1$s de octava</string>
+    <string name="intonation_title">Comprobar la octavación</string>
+    <string name="intonation_intro">En cada cuerda, toca el armónico del traste 12 y después pisa el traste 12 y tócalo. Deberían coincidir. Si la nota pisada se desvía, hay que mover la selleta. Afina la cuerda antes.</string>
+    <string name="intonation_string">Cuerda %1$d, %2$s</string>
+    <string name="intonation_step_harmonic">Toca la cuerda suavemente sobre el traste 12, púlsala y toca Grabar.</string>
+    <string name="intonation_step_fretted">Ahora pisa la cuerda en el traste 12, púlsala y toca Grabar.</string>
+    <string name="intonation_no_reading">No hay una lectura estable. Vuelve a pulsar y toca Grabar mientras suena.</string>
+    <string name="intonation_listening">Escuchando…</string>
+    <string name="intonation_mic_off">El micrófono está apagado. Permite el acceso al micrófono para comprobar la octavación.</string>
+    <string name="intonation_result_sharp">El traste 12 pisado está %1$s cents alto. Aleja la selleta del mástil.</string>
+    <string name="intonation_result_flat">El traste 12 pisado está %1$s cents bajo. Acerca la selleta al mástil.</string>
+    <string name="intonation_result_good">Dentro de %1$s cents. Esta cuerda está bien.</string>
+    <string name="action_record">Grabar</string>
+    <string name="action_measure_again">Medir otra vez</string>
+    <string name="action_check_intonation">Comprobar la octavación</string>
 </resources>

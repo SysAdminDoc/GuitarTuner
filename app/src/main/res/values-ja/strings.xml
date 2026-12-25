@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">ギター全体が%1$d半音高くなっています</string>
     <string name="tuning_twelve_string">12弦 標準</string>
     <string name="string_name_octave">オクターブ%1$s</string>
+    <string name="intonation_title">オクターブ調整チェック</string>
+    <string name="intonation_intro">各弦で12フレットのハーモニクスを弾き、次に12フレットを押さえて弾きます。両方が一致するのが理想です。押さえた音がずれていればサドルを動かします。先に弦をチューニングしてください。</string>
+    <string name="intonation_string">%1$d弦、%2$s</string>
+    <string name="intonation_step_harmonic">12フレットの真上で弦に軽く触れて弾き、「記録」をタップしてください。</string>
+    <string name="intonation_step_fretted">次に12フレットを押さえて弾き、「記録」をタップしてください。</string>
+    <string name="intonation_no_reading">安定した値が取れませんでした。もう一度弾き、鳴っている間に「記録」をタップしてください。</string>
+    <string name="intonation_listening">聞き取り中…</string>
+    <string name="intonation_mic_off">マイクがオフです。チェックするにはマイクへのアクセスを許可してください。</string>
+    <string name="intonation_result_sharp">押さえた12フレットが%1$sセント高いです。サドルをネックから遠ざけてください。</string>
+    <string name="intonation_result_flat">押さえた12フレットが%1$sセント低いです。サドルをネックに近づけてください。</string>
+    <string name="intonation_result_good">%1$sセント以内です。この弦は問題ありません。</string>
+    <string name="action_record">記録</string>
+    <string name="action_measure_again">もう一度測る</string>
+    <string name="action_check_intonation">オクターブ調整をチェック</string>
 </resources>

@@ -31,6 +31,7 @@ internal fun TuningSection(
     onTuningSelected: (TuningDefinition) -> Unit,
     onCreateTuning: () -> Unit = {},
     onEditTuning: (TuningDefinition) -> Unit = {},
+    onCheckIntonation: () -> Unit = {},
 ) {
     SettingsSection(
         title = stringResource(R.string.label_tuning),
@@ -79,6 +80,17 @@ internal fun TuningSection(
             border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
         ) {
             Text(stringResource(R.string.action_create_tuning))
+        }
+        OutlinedButton(
+            onClick = onCheckIntonation,
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = MinTouchTarget),
+            shape = PanelShape,
+            contentPadding = CompactButtonPadding,
+            border = BorderStroke(PanelBorderWidth, MaterialTheme.colorScheme.outlineVariant),
+        ) {
+            Text(stringResource(R.string.action_check_intonation))
         }
     }
 }

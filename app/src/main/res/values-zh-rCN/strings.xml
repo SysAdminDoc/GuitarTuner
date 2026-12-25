@@ -272,4 +272,18 @@
     <string name="guidance_shift_high_many">整把吉他高了 %1$d 个半音</string>
     <string name="tuning_twelve_string">十二弦标准</string>
     <string name="string_name_octave">八度 %1$s</string>
+    <string name="intonation_title">音准检查</string>
+    <string name="intonation_intro">每根弦先弹第 12 品泛音，再按住第 12 品弹一次。两者应该一致。如果按弦的音有偏差，就需要移动琴码鞍座。请先把这根弦调准。</string>
+    <string name="intonation_string">第 %1$d 弦，%2$s</string>
+    <string name="intonation_step_harmonic">在第 12 品正上方轻触琴弦并拨弦，然后点按“记录”。</string>
+    <string name="intonation_step_fretted">现在按住第 12 品并拨弦，然后点按“记录”。</string>
+    <string name="intonation_no_reading">没有稳定的读数。请再拨一次，并在余音中点按“记录”。</string>
+    <string name="intonation_listening">正在聆听…</string>
+    <string name="intonation_mic_off">麦克风已关闭。请允许使用麦克风后再检查音准。</string>
+    <string name="intonation_result_sharp">按住第 12 品的音高了 %1$s 音分。把鞍座往远离琴颈的方向移。</string>
+    <string name="intonation_result_flat">按住第 12 品的音低了 %1$s 音分。把鞍座往琴颈方向移。</string>
+    <string name="intonation_result_good">在 %1$s 音分以内。这根弦没问题。</string>
+    <string name="action_record">记录</string>
+    <string name="action_measure_again">重新测量</string>
+    <string name="action_check_intonation">检查音准</string>
 </resources>

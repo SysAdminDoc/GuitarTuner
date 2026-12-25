@@ -33,6 +33,7 @@ import com.sysadmindoc.guitartuner.tuning.GuitarTunings
 import com.sysadmindoc.guitartuner.tuning.TuningMode
 import com.sysadmindoc.guitartuner.tuning.TuningStatus
 import com.sysadmindoc.guitartuner.ui.PrimaryAction
+import com.sysadmindoc.guitartuner.ui.IntonationScreen
 import com.sysadmindoc.guitartuner.ui.PrivacyScreen
 import com.sysadmindoc.guitartuner.ui.TunerScreen
 import com.sysadmindoc.guitartuner.ui.TuningEditorScreen
@@ -71,6 +72,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
     val spokenFeedback = vm.spokenFeedback
 
     var showPrivacy by rememberSaveable { mutableStateOf(false) }
+    var showIntonation by rememberSaveable { mutableStateOf(false) }
     var editingTuning by remember { mutableStateOf<com.sysadmindoc.guitartuner.tuning.TuningDefinition?>(null) }
     var showCreateEditor by remember { mutableStateOf(false) }
     var tuningFileMessage by remember { mutableStateOf<TuningFileMessage?>(null) }
@@ -101,8 +103,10 @@ private fun TunerRoute(quickTune: Boolean = false) {
         }
     }
 
-    LaunchedEffect(activeTuning) {
-        controller.setTuning(activeTuning.strings, activeTuning.minFrequencyHz, activeTuning.maxFrequencyHz)
+    LaunchedEffect(activeTuning, showIntonation) {
+        // The intonation check listens an octave up, past the tuning's own top string.
+        val maxFrequencyHz = activeTuning.maxFrequencyHz * if (showIntonation) IntonationRangeFactor else 1.0
+        controller.setTuning(activeTuning.strings, activeTuning.minFrequencyHz, maxFrequencyHz)
         vm.preferencesRepository.rememberLastUsedTuning(activeTuning.id)
         if (activeTuning.strings.none { it.stringNumber == vm.guidedStringNumber }) {
             vm.guidedStringNumber = activeTuning.strings.firstOrNull()?.stringNumber ?: vm.guidedStringNumber
@@ -265,6 +269,16 @@ private fun TunerRoute(quickTune: Boolean = false) {
     GuitarTunerTheme(themeMode = preferences.themeMode) {
         if (showPrivacy) {
             PrivacyScreen(onBack = { showPrivacy = false })
+        } else if (showIntonation) {
+            LaunchedEffect(Unit) {
+                if (hasAudioPermission && !state.isListening) controller.start()
+            }
+            IntonationScreen(
+                state = state,
+                strings = activeTuning.strings,
+                noteNaming = preferences.noteNaming,
+                onBack = { showIntonation = false },
+            )
         } else if (showCreateEditor || editingTuning != null) {
             TuningEditorScreen(
                 existingTuning = editingTuning,
@@ -326,6 +340,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
                 onNoteNamingSelected = { naming -> stateHolder.setNoteNaming(naming) },
                 onAccidentalsSelected = { spelling -> stateHolder.setAccidentals(spelling) },
                 onShowOverLockScreenChanged = { enabled -> stateHolder.setShowOverLockScreen(enabled) },
+                onCheckIntonation = { showIntonation = true },
                 onMeterStyleSelected = { style -> stateHolder.setMeterStyle(style) },
                 onMeasureA4 = {
                     val measured = TunerStateHolder.measureA4FromLive(
@@ -412,3 +427,6 @@ internal fun Activity.showOverLockScreen(enabled: Boolean) {
         window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
     }
 }
+
+/** An octave and a little more: the high E's 12th fret is 659 Hz. */
+private const val IntonationRangeFactor = 2.2
