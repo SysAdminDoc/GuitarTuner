@@ -238,4 +238,21 @@
     <string name="accidentals_sharps">샵(A#)</string>
     <string name="accidentals_flats">플랫(Bb)</string>
     <string name="setting_a4_fine">미세 조정</string>
+    <string name="import_problem_invalid_json">올바른 튜닝 JSON 파일이 아닙니다.</string>
+    <string name="import_problem_schema">이 파일의 형식 버전은 %1$d입니다. 이 앱은 버전 1을 읽습니다.</string>
+    <string name="import_problem_no_tunings">파일에 사용자 지정 튜닝이 없습니다.</string>
+    <string name="import_tuning_named">튜닝 “%1$s”</string>
+    <string name="import_tuning_numbered">튜닝 %1$d</string>
+    <string name="import_problem_in_tuning">%1$s: %2$s</string>
+    <string name="import_problem_in_string">%1$s, %2$d번 줄: %3$s</string>
+    <string name="import_issue_id">ID에는 영문 소문자, 숫자, 밑줄, 하이픈만 쓸 수 있습니다.</string>
+    <string name="import_issue_builtin_id">기본 제공 튜닝의 ID입니다.</string>
+    <string name="import_issue_duplicate_id">파일 안의 다른 튜닝과 ID가 같습니다.</string>
+    <string name="import_issue_name_required">이름이 없습니다.</string>
+    <string name="import_issue_string_count">줄은 %1$d개에서 %2$d개 사이여야 합니다.</string>
+    <string name="import_issue_string_number">줄 번호는 1에서 %1$d 사이여야 합니다.</string>
+    <string name="import_issue_duplicate_string">다른 줄과 번호가 같습니다.</string>
+    <string name="import_issue_pitch_required">음이 없습니다(예: E2).</string>
+    <string name="import_issue_frequency">주파수는 %1$s~%2$s Hz 사이여야 합니다.</string>
+    <string name="import_issue_offset">오프셋은 -50~50 cents 사이여야 합니다.</string>
 </resources>

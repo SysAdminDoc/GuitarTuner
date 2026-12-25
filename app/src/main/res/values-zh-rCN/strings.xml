@@ -238,4 +238,21 @@
     <string name="accidentals_sharps">升号（A#）</string>
     <string name="accidentals_flats">降号（Bb）</string>
     <string name="setting_a4_fine">微调</string>
+    <string name="import_problem_invalid_json">这个文件不是有效的调弦 JSON。</string>
+    <string name="import_problem_schema">这个文件的格式版本是 %1$d，本应用读取版本 1。</string>
+    <string name="import_problem_no_tunings">文件中没有自定义调弦。</string>
+    <string name="import_tuning_named">调弦“%1$s”</string>
+    <string name="import_tuning_numbered">调弦 %1$d</string>
+    <string name="import_problem_in_tuning">%1$s：%2$s</string>
+    <string name="import_problem_in_string">%1$s，第 %2$d 弦：%3$s</string>
+    <string name="import_issue_id">ID 只能使用小写字母、数字、下划线和连字符。</string>
+    <string name="import_issue_builtin_id">这个 ID 属于内置调弦。</string>
+    <string name="import_issue_duplicate_id">文件中另一个调弦使用了相同的 ID。</string>
+    <string name="import_issue_name_required">缺少名称。</string>
+    <string name="import_issue_string_count">需要 %1$d 到 %2$d 根弦。</string>
+    <string name="import_issue_string_number">弦号必须在 1 到 %1$d 之间。</string>
+    <string name="import_issue_duplicate_string">另一根弦使用了相同的编号。</string>
+    <string name="import_issue_pitch_required">缺少音名，例如 E2。</string>
+    <string name="import_issue_frequency">频率必须在 %1$s 到 %2$s Hz 之间。</string>
+    <string name="import_issue_offset">偏移必须在 -50 至 50 cents 之间。</string>
 </resources>

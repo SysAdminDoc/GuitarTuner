@@ -238,4 +238,21 @@
     <string name="accidentals_sharps">Sharps (A#)</string>
     <string name="accidentals_flats">Flats (Bb)</string>
     <string name="setting_a4_fine">Fine tune</string>
+    <string name="import_problem_invalid_json">The file isn’t valid tuning JSON.</string>
+    <string name="import_problem_schema">The file uses format version %1$d. This app reads version 1.</string>
+    <string name="import_problem_no_tunings">The file has no custom tunings in it.</string>
+    <string name="import_tuning_named">Tuning “%1$s”</string>
+    <string name="import_tuning_numbered">Tuning %1$d</string>
+    <string name="import_problem_in_tuning">%1$s: %2$s</string>
+    <string name="import_problem_in_string">%1$s, string %2$d: %3$s</string>
+    <string name="import_issue_id">the id can only use lowercase letters, numbers, underscores and hyphens.</string>
+    <string name="import_issue_builtin_id">the id belongs to a built-in tuning.</string>
+    <string name="import_issue_duplicate_id">another tuning in the file has the same id.</string>
+    <string name="import_issue_name_required">it needs a name.</string>
+    <string name="import_issue_string_count">it needs between %1$d and %2$d strings.</string>
+    <string name="import_issue_string_number">the string number has to be between 1 and %1$d.</string>
+    <string name="import_issue_duplicate_string">another string has the same number.</string>
+    <string name="import_issue_pitch_required">it needs a note, like E2.</string>
+    <string name="import_issue_frequency">the frequency has to be between %1$s and %2$s Hz.</string>
+    <string name="import_issue_offset">the offset has to be between -50 and 50 cents.</string>
 </resources>

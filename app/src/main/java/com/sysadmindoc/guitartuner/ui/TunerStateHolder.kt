@@ -114,7 +114,7 @@ class TunerStateHolder(
             if (result.errors.isEmpty()) {
                 TuningFileMessage.Imported(result.tunings.size, previousTunings = before)
             } else {
-                TuningFileMessage.Error(result.errors.joinToString(separator = "\n"))
+                TuningFileMessage.ImportFailed(result.problems)
             }
         } catch (_: Exception) {
             TuningFileMessage.ReadError

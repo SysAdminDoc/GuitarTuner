@@ -238,4 +238,21 @@
     <string name="accidentals_sharps">シャープ（A#）</string>
     <string name="accidentals_flats">フラット（Bb）</string>
     <string name="setting_a4_fine">微調整</string>
+    <string name="import_problem_invalid_json">このファイルは有効なチューニングJSONではありません。</string>
+    <string name="import_problem_schema">このファイルの形式はバージョン%1$dです。このアプリが読めるのはバージョン1です。</string>
+    <string name="import_problem_no_tunings">このファイルにはカスタムチューニングがありません。</string>
+    <string name="import_tuning_named">チューニング「%1$s」</string>
+    <string name="import_tuning_numbered">チューニング%1$d</string>
+    <string name="import_problem_in_tuning">%1$s：%2$s</string>
+    <string name="import_problem_in_string">%1$s、%2$d弦：%3$s</string>
+    <string name="import_issue_id">IDに使えるのは小文字、数字、アンダースコア、ハイフンだけです。</string>
+    <string name="import_issue_builtin_id">このIDは内蔵チューニングのものです。</string>
+    <string name="import_issue_duplicate_id">ファイル内の別のチューニングと同じIDです。</string>
+    <string name="import_issue_name_required">名前がありません。</string>
+    <string name="import_issue_string_count">弦は%1$d〜%2$d本にしてください。</string>
+    <string name="import_issue_string_number">弦番号は1〜%1$dにしてください。</string>
+    <string name="import_issue_duplicate_string">別の弦と同じ番号です。</string>
+    <string name="import_issue_pitch_required">音名がありません（例：E2）。</string>
+    <string name="import_issue_frequency">周波数は%1$s〜%2$s Hzにしてください。</string>
+    <string name="import_issue_offset">オフセットは-50〜50セントにしてください。</string>
 </resources>

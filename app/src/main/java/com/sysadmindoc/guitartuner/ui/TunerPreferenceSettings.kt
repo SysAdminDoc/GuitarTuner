@@ -371,17 +371,25 @@ private fun Context.installedVersionName(): String {
 @Composable
 private fun TuningFileMessageBanner(message: TuningFileMessage?, onUndoImport: () -> Unit) {
     if (message == null) return
+    val resources = LocalContext.current.resources
     val text = when (message) {
         is TuningFileMessage.Imported -> stringResource(R.string.file_imported_tunings, message.count)
         TuningFileMessage.ImportUndone -> stringResource(R.string.file_import_undone)
         is TuningFileMessage.Exported -> stringResource(R.string.file_exported_tunings, message.count)
         TuningFileMessage.NoCustomTunings -> stringResource(R.string.file_no_custom_tunings)
-        is TuningFileMessage.Error -> message.text
+        is TuningFileMessage.ImportFailed -> {
+            val locale = resources.configuration.locales[0]
+            @Suppress("LocalContextGetResourceValueCall")
+            val lines = message.problems.map { problem ->
+                describeImportProblem(problem, locale) { id, args -> resources.getString(id, *args) }
+            }
+            lines.joinToString(separator = "\n")
+        }
         TuningFileMessage.FileTooLarge -> stringResource(R.string.file_error_too_large)
         TuningFileMessage.ReadError -> stringResource(R.string.file_error_read)
         TuningFileMessage.WriteError -> stringResource(R.string.file_error_write)
     }
-    val isError = message is TuningFileMessage.Error ||
+    val isError = message is TuningFileMessage.ImportFailed ||
         message is TuningFileMessage.FileTooLarge ||
         message is TuningFileMessage.ReadError ||
         message is TuningFileMessage.WriteError

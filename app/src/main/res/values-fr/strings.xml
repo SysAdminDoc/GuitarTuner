@@ -238,4 +238,21 @@
     <string name="accidentals_sharps">Dièses (A#)</string>
     <string name="accidentals_flats">Bémols (Bb)</string>
     <string name="setting_a4_fine">Réglage fin</string>
+    <string name="import_problem_invalid_json">Le fichier n’est pas un JSON d’accordages valide.</string>
+    <string name="import_problem_schema">Le fichier utilise la version de format %1$d. Cette application lit la version 1.</string>
+    <string name="import_problem_no_tunings">Le fichier ne contient aucun accordage personnalisé.</string>
+    <string name="import_tuning_named">Accordage « %1$s »</string>
+    <string name="import_tuning_numbered">Accordage %1$d</string>
+    <string name="import_problem_in_tuning">%1$s : %2$s</string>
+    <string name="import_problem_in_string">%1$s, corde %2$d : %3$s</string>
+    <string name="import_issue_id">l’ID ne peut contenir que des minuscules, des chiffres, des tirets bas et des tirets.</string>
+    <string name="import_issue_builtin_id">l’ID appartient à un accordage intégré.</string>
+    <string name="import_issue_duplicate_id">un autre accordage du fichier a le même ID.</string>
+    <string name="import_issue_name_required">il lui faut un nom.</string>
+    <string name="import_issue_string_count">il lui faut entre %1$d et %2$d cordes.</string>
+    <string name="import_issue_string_number">le numéro de corde doit être compris entre 1 et %1$d.</string>
+    <string name="import_issue_duplicate_string">une autre corde a le même numéro.</string>
+    <string name="import_issue_pitch_required">il lui faut une note, comme E2.</string>
+    <string name="import_issue_frequency">la fréquence doit être comprise entre %1$s et %2$s Hz.</string>
+    <string name="import_issue_offset">le décalage doit être compris entre -50 et 50 cents.</string>
 </resources>

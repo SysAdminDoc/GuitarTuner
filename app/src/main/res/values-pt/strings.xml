@@ -238,4 +238,21 @@
     <string name="accidentals_sharps">Sustenidos (A#)</string>
     <string name="accidentals_flats">Bemóis (Bb)</string>
     <string name="setting_a4_fine">Ajuste fino</string>
+    <string name="import_problem_invalid_json">O arquivo não é um JSON de afinações válido.</string>
+    <string name="import_problem_schema">O arquivo usa a versão de formato %1$d. Este app lê a versão 1.</string>
+    <string name="import_problem_no_tunings">O arquivo não tem afinações personalizadas.</string>
+    <string name="import_tuning_named">Afinação “%1$s”</string>
+    <string name="import_tuning_numbered">Afinação %1$d</string>
+    <string name="import_problem_in_tuning">%1$s: %2$s</string>
+    <string name="import_problem_in_string">%1$s, corda %2$d: %3$s</string>
+    <string name="import_issue_id">o ID só pode ter letras minúsculas, números, sublinhados e hifens.</string>
+    <string name="import_issue_builtin_id">o ID pertence a uma afinação embutida.</string>
+    <string name="import_issue_duplicate_id">outra afinação do arquivo tem o mesmo ID.</string>
+    <string name="import_issue_name_required">falta um nome.</string>
+    <string name="import_issue_string_count">precisa ter entre %1$d e %2$d cordas.</string>
+    <string name="import_issue_string_number">o número da corda precisa ficar entre 1 e %1$d.</string>
+    <string name="import_issue_duplicate_string">outra corda tem o mesmo número.</string>
+    <string name="import_issue_pitch_required">falta uma nota, como E2.</string>
+    <string name="import_issue_frequency">a frequência precisa ficar entre %1$s e %2$s Hz.</string>
+    <string name="import_issue_offset">o ajuste precisa ficar entre -50 e 50 cents.</string>
 </resources>

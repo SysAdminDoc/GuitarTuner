@@ -37,13 +37,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: in Guided mode on a string below 100 Hz, after about 5 seconds of sound with no stable reading, the guidance line suggests the 12th-fret harmonic, and a tone at twice the target reads as that string in tune.
   Complexity: S
 
-- [ ] (P3) Tuning file import errors are English only
-  Why: the codec's error strings are literals, and a failed import shows them as they are.
-  Evidence: `tuning/CustomTuningJsonCodec.kt` lines 59 to 136, `ui/TunerStateHolder.kt` (`processImport`).
-  Touches: `tuning/CustomTuningJsonCodec.kt`, `ui/TuningFileMessage.kt`, strings in 8 locales.
-  Acceptance: importing a file with a 5 Hz string on a German phone shows a German message that names the tuning and the string.
-  Complexity: S
-
 - [ ] (P3) Tick the strings already in tune in Auto mode
   Why: Guided mode keeps a result per string and Auto mode forgets each string as soon as the next one sounds.
   Evidence: `ui/TunerScreen.kt` (`sessionResults` is only written for the guided string), https://github.com/wanderwildwood/onsa/releases/tag/v0.1.59, https://github.com/guilhermefeitosa66/open-tuner

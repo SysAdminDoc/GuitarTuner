@@ -238,4 +238,21 @@
     <string name="accidentals_sharps">Kreuz (A#)</string>
     <string name="accidentals_flats">Be (Bb)</string>
     <string name="setting_a4_fine">Feineinstellung</string>
+    <string name="import_problem_invalid_json">Die Datei enthält kein gültiges Stimmungs-JSON.</string>
+    <string name="import_problem_schema">Die Datei hat Formatversion %1$d. Diese App liest Version 1.</string>
+    <string name="import_problem_no_tunings">Die Datei enthält keine eigenen Stimmungen.</string>
+    <string name="import_tuning_named">Stimmung „%1$s“</string>
+    <string name="import_tuning_numbered">Stimmung %1$d</string>
+    <string name="import_problem_in_tuning">%1$s: %2$s</string>
+    <string name="import_problem_in_string">%1$s, Saite %2$d: %3$s</string>
+    <string name="import_issue_id">Die ID darf nur Kleinbuchstaben, Ziffern, Unterstriche und Bindestriche enthalten.</string>
+    <string name="import_issue_builtin_id">Die ID gehört zu einer eingebauten Stimmung.</string>
+    <string name="import_issue_duplicate_id">Eine andere Stimmung in der Datei hat dieselbe ID.</string>
+    <string name="import_issue_name_required">Es fehlt ein Name.</string>
+    <string name="import_issue_string_count">Sie braucht zwischen %1$d und %2$d Saiten.</string>
+    <string name="import_issue_string_number">Die Saitennummer muss zwischen 1 und %1$d liegen.</string>
+    <string name="import_issue_duplicate_string">Eine andere Saite hat dieselbe Nummer.</string>
+    <string name="import_issue_pitch_required">Es fehlt ein Ton, zum Beispiel E2.</string>
+    <string name="import_issue_frequency">Die Frequenz muss zwischen %1$s und %2$s Hz liegen.</string>
+    <string name="import_issue_offset">Der Versatz muss zwischen -50 und 50 Cent liegen.</string>
 </resources>
