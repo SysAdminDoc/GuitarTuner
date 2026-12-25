@@ -28,13 +28,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P2
 
-- [ ] (P2) Bass and low tunings get too short an analysis window
-  Why: every instrument is analyzed in 4,096-sample frames. At 48 kHz that holds about 3.5 periods of a bass low E and 2.6 of a 5-string's low B, and low strings are the most repeated failure in other tuners' trackers.
-  Evidence: `audio/AudioCaptureController.kt` (`FrameSize`), https://codeberg.org/thetwom/Tuner/issues/33, https://github.com/MediaDoge666/BassTuner/blob/HEAD/README.en.md, https://github.com/audiojs/pitch, https://news.ycombinator.com/item?id=47280654
-  Touches: `audio/AudioCaptureController.kt`, `pitch/YinPitchDetector.kt`, `pitch/PhaseRefiner.kt`.
-  Acceptance: the frame length follows the lowest string in play, 8,192 or more when it sits below 50 Hz. Synthesized 41.20 Hz and 30.87 Hz string tones with a second harmonic louder than the fundamental read within 2 cents. Guitar and ukulele tunings keep the 4,096 frame.
-  Complexity: M
-
 - [ ] (P2) Microphones plugged in after launch never appear in the input list
   Why: the list is read once per controller, and choosing a device while listening does nothing until the next start.
   Evidence: `MainActivity.kt:86`, `audio/AudioCaptureController.kt` lines 164 to 166, https://developer.android.com/reference/android/media/AudioDeviceCallback, https://github.com/rohankhayech/Choona/issues/78

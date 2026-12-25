@@ -11,12 +11,17 @@ class PhaseRefiner {
     private var hasPrevious: Boolean = false
     private var previousFrequency: Double = 0.0
 
+    /**
+     * Sharpens a coarse pitch from how far the tone's phase moved since the previous frame.
+     * [hopSamples] is the distance between the starts of the two frames.
+     */
     fun refine(
         samples: FloatArray,
         coarseFrequencyHz: Double,
         sampleRate: Int,
+        hopSamples: Int = samples.size / 2,
     ): Double {
-        val phase = goertzelPhase(samples, coarseFrequencyHz, sampleRate)
+        val phase = centerPhase(samples, coarseFrequencyHz, sampleRate)
 
         if (!hasPrevious || abs(coarseFrequencyHz - previousFrequency) > FrequencyJumpThreshold) {
             previousPhase = phase
@@ -25,7 +30,6 @@ class PhaseRefiner {
             return coarseFrequencyHz
         }
 
-        val hopSamples = samples.size / 2.0
         val expectedAdvance = 2.0 * PI * coarseFrequencyHz * hopSamples / sampleRate
         val rawAdvance = phase - previousPhase
         val deviation = wrapToPi(rawAdvance - expectedAdvance)
@@ -48,13 +52,25 @@ class PhaseRefiner {
         const val FrequencyJumpThreshold = 10.0
         const val MaxCorrectionHz = 5.0
 
-        fun goertzelPhase(samples: FloatArray, frequencyHz: Double, sampleRate: Int): Double {
+        /**
+         * Phase of the tone at the middle of the frame.
+         *
+         * The Hann window keeps a loud overtone from leaking into the fundamental's phase,
+         * which a low string's second harmonic otherwise does. Measuring at the middle of
+         * the frame makes the result independent of small changes in the coarse pitch
+         * between one frame and the next.
+         */
+        fun centerPhase(samples: FloatArray, frequencyHz: Double, sampleRate: Int): Double {
             val omega = 2.0 * PI * frequencyHz / sampleRate
+            val center = (samples.size - 1) / 2.0
+            val windowStep = 2.0 * PI / (samples.size - 1)
             var real = 0.0
             var imag = 0.0
             for (i in samples.indices) {
-                real += samples[i] * cos(omega * i)
-                imag -= samples[i] * sin(omega * i)
+                val weighted = samples[i] * (0.5 - 0.5 * cos(windowStep * i))
+                val angle = omega * (i - center)
+                real += weighted * cos(angle)
+                imag -= weighted * sin(angle)
             }
             return atan2(imag, real)
         }

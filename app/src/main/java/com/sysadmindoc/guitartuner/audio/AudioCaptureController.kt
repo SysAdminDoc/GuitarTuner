@@ -33,6 +33,22 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+/** Samples between the start of one analysis frame and the next. */
+internal const val AnalysisHopSize = 2_048
+
+private const val ShortFrameSize = 4_096
+private const val LongFrameSize = 8_192
+private const val LongFrameBelowHz = 50.0
+
+/**
+ * Samples analyzed at a time. At 48 kHz the short frame holds about three and a half periods
+ * of a bass low E and fewer of a low B, so a tuning with a string below 50 Hz gets the long one.
+ */
+internal fun analysisFrameSize(strings: List<GuitarString>): Int {
+    val lowest = strings.minOfOrNull { it.frequencyHz } ?: return ShortFrameSize
+    return if (lowest < LongFrameBelowHz) LongFrameSize else ShortFrameSize
+}
+
 class AudioCaptureController(
     private val scope: CoroutineScope,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -55,6 +71,9 @@ class AudioCaptureController(
 
     @Volatile
     private var tuningAnalyzer: TuningAnalyzer = TuningAnalyzer(currentStrings, targetSelection)
+
+    @Volatile
+    private var frameSize: Int = analysisFrameSize(initialStrings)
 
     @Volatile
     private var freezeAfterDecay: Boolean = false
@@ -121,6 +140,7 @@ class AudioCaptureController(
 
     fun setTuning(strings: List<GuitarString>, minFrequencyHz: Double = 70.0, maxFrequencyHz: Double = 450.0) {
         currentStrings = strings
+        frameSize = analysisFrameSize(strings)
         pitchDetector = YinPitchDetector(
             PitchDetectorConfig(
                 silenceRms = pitchDetector.config.silenceRms,
@@ -256,8 +276,8 @@ class AudioCaptureController(
     ): Boolean {
         val captureContext = currentCoroutineContext()
         val readBuffer = ShortArray(ReadBufferSize)
-        val frameBuffer = FloatArray(FrameSize)
-        val analysisBuffer = FloatArray(FrameSize)
+        var frameBuffer = FloatArray(frameSize)
+        var analysisBuffer = FloatArray(frameBuffer.size)
         var frameFill = 0
         var startupReads = 0
         var startupHasAudio = false
@@ -307,19 +327,27 @@ class AudioCaptureController(
                 )
             }
 
+            // A tuning change can ask for a different frame length while capture runs.
+            if (frameBuffer.size != frameSize) {
+                frameBuffer = FloatArray(frameSize)
+                analysisBuffer = FloatArray(frameBuffer.size)
+                frameFill = 0
+                phaseRefiner.reset()
+            }
+
             for (index in 0 until read) {
                 frameBuffer[frameFill] = readBuffer[index] / Short.MAX_VALUE.toFloat()
                 frameFill += 1
-                if (frameFill == FrameSize) {
+                if (frameFill == frameBuffer.size) {
                     frameBuffer.copyInto(analysisBuffer)
                     analyzeFrame(analysisBuffer, sampleRate)
                     frameBuffer.copyInto(
                         destination = frameBuffer,
                         destinationOffset = 0,
-                        startIndex = FrameHopSize,
-                        endIndex = FrameSize,
+                        startIndex = AnalysisHopSize,
+                        endIndex = frameBuffer.size,
                     )
-                    frameFill = FrameSize - FrameHopSize
+                    frameFill = frameBuffer.size - AnalysisHopSize
                 }
             }
         }
@@ -335,7 +363,7 @@ class AudioCaptureController(
         var estimate = detector.detect(samples, sampleRate)
         if (estimate.frequencyHz != null && estimate.status == SignalStatus.Detected) {
             val coarse = estimate.frequencyHz
-            val refined = phaseRefiner.refine(samples, coarse, sampleRate)
+            val refined = phaseRefiner.refine(samples, coarse, sampleRate, AnalysisHopSize)
             if (refined > 0 && refined < detector.config.maxFrequencyHz * 2) {
                 estimate = estimate.copy(frequencyHz = refined)
             }
@@ -381,7 +409,7 @@ class AudioCaptureController(
                 continue
             }
 
-            val bufferBytes = maxOf(minimumBuffer, FrameSize * Short.SIZE_BYTES * 2)
+            val bufferBytes = maxOf(minimumBuffer, ShortFrameSize * Short.SIZE_BYTES * 2)
 
             for (source in sources) {
                 val recorder = try {
@@ -488,8 +516,6 @@ class AudioCaptureController(
         const val LogTag = "GuitarTunerAudio"
         const val PreferredSampleRate = 48_000
         const val FallbackSampleRate = 44_100
-        const val FrameSize = 4_096
-        const val FrameHopSize = 2_048
         const val ReadBufferSize = 1_024
         const val ZeroFrameRms = 0.0001
         const val StartupCheckReads = 44
