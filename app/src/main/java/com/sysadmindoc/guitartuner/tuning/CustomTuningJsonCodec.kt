@@ -26,6 +26,7 @@ object CustomTuningJsonCodec {
                                 name = string.name,
                                 scientificPitch = string.scientificPitch,
                                 frequencyHz = string.frequencyHz,
+                                centsOffset = string.centsOffset,
                             )
                         },
                     )
@@ -135,6 +136,9 @@ object CustomTuningJsonCodec {
         if (dto.frequencyHz !in MinFrequencyHz..MaxFrequencyHz) {
             errors += "$prefix.frequencyHz must be between $MinFrequencyHz and $MaxFrequencyHz."
         }
+        if (dto.centsOffset !in MinCentsOffset..MaxCentsOffset) {
+            errors += "$prefix.centsOffset must be between $MinCentsOffset and $MaxCentsOffset."
+        }
 
         return if (errors.any { it.startsWith(prefix) }) {
             null
@@ -144,6 +148,7 @@ object CustomTuningJsonCodec {
                 name = dto.name.trim(),
                 scientificPitch = dto.scientificPitch.trim(),
                 frequencyHz = dto.frequencyHz,
+                centsOffset = dto.centsOffset,
             )
         }
     }
@@ -153,6 +158,8 @@ object CustomTuningJsonCodec {
     private const val MaxStringCount = 12
     private const val MinFrequencyHz = 20.0
     private const val MaxFrequencyHz = 500.0
+    const val MinCentsOffset = -50.0
+    const val MaxCentsOffset = 50.0
     private val IdPattern = Regex("[a-z0-9][a-z0-9_-]{1,48}")
 }
 
@@ -181,4 +188,6 @@ private data class CustomStringDto(
     @SerialName("note")
     val scientificPitch: String,
     val frequencyHz: Double,
+    // Optional, so files written before offsets existed import unchanged.
+    val centsOffset: Double = 0.0,
 )

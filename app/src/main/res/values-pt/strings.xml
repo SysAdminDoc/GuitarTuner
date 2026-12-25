@@ -214,4 +214,7 @@
     <string name="instrument_bass">Baixo</string>
     <string name="instrument_ukulele">Ukulele</string>
     <string name="instrument_custom">Suas afinações</string>
+    <string name="editor_cents_offset">Ajuste (cents)</string>
+    <string name="editor_error_offset">Corda %1$d: o ajuste precisa ficar entre -50 e 50 cents.</string>
+    <string name="target_detected_summary_offset">Corda %1$d, %2$s, %3$s Hz (%4$s cents)</string>
 </resources>

@@ -214,4 +214,7 @@
     <string name="instrument_bass">贝斯</string>
     <string name="instrument_ukulele">尤克里里</string>
     <string name="instrument_custom">自定义调弦</string>
+    <string name="editor_cents_offset">偏移（cents）</string>
+    <string name="editor_error_offset">第 %1$d 弦：偏移必须在 -50 至 50 cents 之间。</string>
+    <string name="target_detected_summary_offset">第 %1$d 弦，%2$s，%3$s Hz（%4$s cents）</string>
 </resources>

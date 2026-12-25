@@ -209,7 +209,7 @@ private fun GuidedModeControls(
             modifier = Modifier.weight(1f),
         )
         OutlinedButton(
-            onClick = { onPlayTone(guidedStep.string.frequencyHz) },
+            onClick = { onPlayTone(guidedStep.string.targetFrequencyHz) },
             shape = PanelShape,
             contentPadding = CompactButtonPadding,
             modifier = Modifier.defaultMinSize(minHeight = MinTouchTarget),

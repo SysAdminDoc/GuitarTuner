@@ -145,6 +145,13 @@ private fun TargetString(
         }
         Text(
             text = when {
+                measurement.target != null && measurement.target.centsOffset != 0.0 -> stringResource(
+                    R.string.target_detected_summary_offset,
+                    measurement.target.stringNumber,
+                    measurement.target.name,
+                    formatOneDecimal(measurement.target.targetFrequencyHz),
+                    formatSignedOneDecimal(measurement.target.centsOffset),
+                )
                 measurement.target != null -> stringResource(
                     R.string.target_detected_summary,
                     measurement.target.stringNumber,

@@ -28,13 +28,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
 
 ### P2
 
-- [ ] (P2) Per-string cents offsets on custom tunings
-  Why: players who sweeten a tuning want a few cents per string. The paid Android strobe app sells fixed presets and its buyers ask for their own.
-  Evidence: https://www.petersontuners.com/products/strobeAndroid/, https://github.com/ChrisRSnow/SkipjackTuner, https://github.com/thetwom/Tuner/issues/19, `tuning/CustomTuningJsonCodec.kt`
-  Touches: `tuning/GuitarString.kt`, `tuning/CustomTuningJsonCodec.kt`, `tuning/TuningAnalyzer.kt`, `ui/TuningEditorScreen.kt`, strings in 8 locales, README.md (custom tuning JSON).
-  Acceptance: a custom string takes an optional offset from -50 to 50 cents, default 0. Files without the field import unchanged. A tone 12 cents flat of the nominal pitch reads in tune on a string with a -12 offset. The offset shows beside the target.
-  Complexity: M
-
 - [ ] (P2) Target Android 17 (API 37)
   Why: API 37 is final and the app compiles and targets 36. None of the changes for apps targeting 37 touch it: the manifest sets no orientation limits and audio only plays while the app is on screen.
   Evidence: `app/build.gradle.kts`, https://developer.android.com/about/versions/17/behavior-changes-17, https://developer.android.com/about/versions/17/changes/bg-audio, https://developer.android.com/build/releases/about-agp

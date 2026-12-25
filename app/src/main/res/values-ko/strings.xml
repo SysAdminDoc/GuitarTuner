@@ -214,4 +214,7 @@
     <string name="instrument_bass">베이스</string>
     <string name="instrument_ukulele">우쿨렐레</string>
     <string name="instrument_custom">사용자 지정 튜닝</string>
+    <string name="editor_cents_offset">오프셋(cents)</string>
+    <string name="editor_error_offset">%1$d번 줄: 오프셋은 -50~50 cents 사이여야 합니다.</string>
+    <string name="target_detected_summary_offset">%1$d번 줄, %2$s, %3$s Hz(%4$s cents)</string>
 </resources>

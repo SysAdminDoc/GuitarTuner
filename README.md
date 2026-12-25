@@ -88,13 +88,15 @@ The Import button takes a file shaped like this:
         { "stringNumber": 5, "name": "G", "note": "G2", "frequencyHz": 98.0 },
         { "stringNumber": 4, "name": "D", "note": "D3", "frequencyHz": 146.83 },
         { "stringNumber": 3, "name": "G", "note": "G3", "frequencyHz": 196.0 },
-        { "stringNumber": 2, "name": "B", "note": "B3", "frequencyHz": 246.94 },
+        { "stringNumber": 2, "name": "B", "note": "B3", "frequencyHz": 246.94, "centsOffset": -3 },
         { "stringNumber": 1, "name": "D", "note": "D4", "frequencyHz": 293.66 }
       ]
     }
   ]
 }
 ```
+
+`centsOffset` is optional. It moves that string's target up to 50 cents either way, for players who sweeten a tuning, and leaving it out means 0. The editor has the same field next to each string's frequency.
 
 ## Privacy
 

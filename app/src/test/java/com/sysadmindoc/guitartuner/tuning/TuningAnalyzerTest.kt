@@ -246,6 +246,23 @@ class TuningAnalyzerTest {
         assertEquals(110.0, measurement.frequencyHz ?: 0.0, 0.0)
     }
 
+    @Test
+    fun aStringWithAnOffsetIsInTuneAtItsShiftedPitch() {
+        val strings = StandardGuitarTuning.strings.map {
+            if (it.stringNumber == 6) it.copy(centsOffset = -12.0) else it
+        }
+        val sweetened = TuningAnalyzer(strings)
+
+        val shifted = sweetened.analyze(detectedPitch(frequencyWithCents(82.41, -12.0)))
+        assertEquals(TuningStatus.InTune, shifted.status)
+        assertEquals(6, shifted.target?.stringNumber)
+        assertEquals(0.0, shifted.cents ?: 99.0, 0.5)
+
+        val nominal = sweetened.analyze(detectedPitch(82.41))
+        assertEquals(TuningStatus.TuneDown, nominal.status)
+        assertEquals(12.0, nominal.cents ?: 99.0, 0.5)
+    }
+
     private fun detectedPitch(frequencyHz: Double): PitchEstimate = PitchEstimate(
         frequencyHz = frequencyHz,
         confidence = 0.95,

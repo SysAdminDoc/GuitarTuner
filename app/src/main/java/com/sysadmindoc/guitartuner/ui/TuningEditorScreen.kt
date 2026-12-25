@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.sysadmindoc.guitartuner.R
+import com.sysadmindoc.guitartuner.tuning.CustomTuningJsonCodec
 import com.sysadmindoc.guitartuner.tuning.GuitarString
 import com.sysadmindoc.guitartuner.tuning.GuitarTunings
 import com.sysadmindoc.guitartuner.tuning.TuningDefinition
@@ -58,7 +59,7 @@ internal fun TuningEditorScreen(
         mutableStateListOf<StringEntry>().apply {
             if (existingTuning != null) {
                 addAll(existingTuning.strings.map {
-                    StringEntry(it.name, it.scientificPitch, it.frequencyHz.toString())
+                    StringEntry(it.name, it.scientificPitch, it.frequencyHz.toString(), it.centsOffset.offsetText())
                 })
             } else {
                 repeat(6) { add(StringEntry()) }
@@ -95,11 +96,18 @@ internal fun TuningEditorScreen(
                 error = EditorError(R.string.editor_error_string, stringNumber = index + 1)
                 return
             }
+            val offsetText = entry.offset.trim().replace(',', '.').removePrefix("+")
+            val offset = if (offsetText.isEmpty()) 0.0 else offsetText.toDoubleOrNull()
+            if (offset == null || offset !in CustomTuningJsonCodec.MinCentsOffset..CustomTuningJsonCodec.MaxCentsOffset) {
+                error = EditorError(R.string.editor_error_offset, stringNumber = index + 1)
+                return
+            }
             GuitarString(
                 stringNumber = stringEntries.size - index,
                 name = entry.note.trim(),
                 scientificPitch = entry.pitch.trim(),
                 frequencyHz = freq,
+                centsOffset = offset,
             )
         }
         if (strings.size != stringEntries.size) return
@@ -191,12 +199,27 @@ internal fun TuningEditorScreen(
                                 singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
                             OutlinedTextField(
                                 value = entry.frequency,
                                 onValueChange = { stringEntries[i] = entry.copy(frequency = it) },
                                 label = { Text(stringResource(R.string.editor_frequency)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                modifier = Modifier.weight(1f),
+                            )
+                            OutlinedTextField(
+                                value = entry.offset,
+                                onValueChange = { stringEntries[i] = entry.copy(offset = it) },
+                                label = { Text(stringResource(R.string.editor_cents_offset)) },
+                                placeholder = { Text("0") },
+                                singleLine = true,
+                                // Plain text so the minus sign is on every keyboard.
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                                 modifier = Modifier.weight(1f),
                             )
                         }
@@ -259,7 +282,15 @@ private data class StringEntry(
     val note: String = "",
     val pitch: String = "",
     val frequency: String = "",
+    val offset: String = "",
 )
+
+/** An empty field for no offset, and no trailing ".0" on whole cents. */
+private fun Double.offsetText(): String = when {
+    this == 0.0 -> ""
+    this == kotlin.math.floor(this) -> toLong().toString()
+    else -> toString()
+}
 
 /** A validation message, kept as a resource id so it follows the device language. */
 private data class EditorError(

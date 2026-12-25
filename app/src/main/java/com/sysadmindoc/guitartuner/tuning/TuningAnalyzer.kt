@@ -125,12 +125,12 @@ class TuningAnalyzer(
     private fun candidateFor(frequencyHz: Double): FrequencyCandidate {
         val candidateStrings = targetSelection.selectedStrings(strings)
         val nearest = candidateStrings.minBy { string ->
-            abs(centsBetween(frequencyHz, string.frequencyHz))
+            abs(centsBetween(frequencyHz, string.targetFrequencyHz))
         }
         return FrequencyCandidate(
             frequencyHz = frequencyHz,
             string = nearest,
-            cents = centsBetween(frequencyHz, nearest.frequencyHz),
+            cents = centsBetween(frequencyHz, nearest.targetFrequencyHz),
         )
     }
 

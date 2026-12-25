@@ -136,6 +136,27 @@ class CustomTuningJsonCodecTest {
         assertEquals(decoded, roundTripped.tunings)
     }
 
+    @Test
+    fun centsOffsetIsOptionalRoundTripsAndStaysWithinFiftyCents() {
+        val withoutOffsets = CustomTuningJsonCodec.decode(validOpenGJson()).tunings.single()
+        assertTrue(withoutOffsets.strings.all { it.centsOffset == 0.0 })
+
+        val sweetened = withoutOffsets.copy(
+            strings = withoutOffsets.strings.map {
+                if (it.stringNumber == 2) it.copy(centsOffset = -12.0) else it
+            },
+        )
+        val roundTripped = CustomTuningJsonCodec.decode(CustomTuningJsonCodec.encode(listOf(sweetened)))
+        assertTrue(roundTripped.errors.toString(), roundTripped.errors.isEmpty())
+        assertEquals(listOf(sweetened), roundTripped.tunings)
+
+        val tooFar = CustomTuningJsonCodec.decode(
+            validOpenGJson().replace("\"frequencyHz\": 246.94", "\"frequencyHz\": 246.94, \"centsOffset\": 60"),
+        )
+        assertTrue(tooFar.tunings.isEmpty())
+        assertTrue(tooFar.errors.toString(), tooFar.errors.single().contains("centsOffset"))
+    }
+
     private fun validOpenGJson(): String = """
         {
           "schemaVersion": 1,

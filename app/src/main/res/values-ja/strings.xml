@@ -214,4 +214,7 @@
     <string name="instrument_bass">ベース</string>
     <string name="instrument_ukulele">ウクレレ</string>
     <string name="instrument_custom">カスタムチューニング</string>
+    <string name="editor_cents_offset">オフセット（セント）</string>
+    <string name="editor_error_offset">%1$d弦：オフセットは-50〜50セントで入力してください。</string>
+    <string name="target_detected_summary_offset">%1$d弦、%2$s、%3$s Hz（%4$sセント）</string>
 </resources>
