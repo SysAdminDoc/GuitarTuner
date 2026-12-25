@@ -255,4 +255,6 @@
     <string name="import_issue_pitch_required">il lui faut une note, comme E2.</string>
     <string name="import_issue_frequency">la fréquence doit être comprise entre %1$s et %2$s Hz.</string>
     <string name="import_issue_offset">le décalage doit être compris entre -50 et 50 cents.</string>
+    <string name="setting_lock_screen">Afficher par-dessus l’écran de verrouillage</string>
+    <string name="setting_lock_screen_helper">Accordez entre deux morceaux sans déverrouiller. Seul l’accordeur s’affiche, le reste du téléphone reste verrouillé.</string>
 </resources>

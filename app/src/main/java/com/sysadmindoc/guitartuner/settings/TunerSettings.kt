@@ -47,6 +47,8 @@ data class StoredTunerPreferences(
     val noteNaming: NoteNaming = NoteNaming.Scientific,
     /** How chromatic mode spells accidentals. Built-in tunings keep their own spelling. */
     val accidentals: Accidentals = Accidentals.Sharps,
+    /** Off by default: the tuner only shows over the lock screen when the player asks for it. */
+    val showOverLockScreen: Boolean = false,
 ) {
     init {
         PitchCalibration(a4Hz)

@@ -86,6 +86,10 @@ class TunerStateHolder(
         scope.launch { preferencesRepository.setAccidentals(accidentals) }
     }
 
+    fun setShowOverLockScreen(enabled: Boolean) {
+        scope.launch { preferencesRepository.setShowOverLockScreen(enabled) }
+    }
+
     fun setCapoFret(fret: Int) {
         scope.launch { preferencesRepository.setCapoFret(fret) }
     }

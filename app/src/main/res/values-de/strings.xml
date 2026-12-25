@@ -255,4 +255,6 @@
     <string name="import_issue_pitch_required">Es fehlt ein Ton, zum Beispiel E2.</string>
     <string name="import_issue_frequency">Die Frequenz muss zwischen %1$s und %2$s Hz liegen.</string>
     <string name="import_issue_offset">Der Versatz muss zwischen -50 und 50 Cent liegen.</string>
+    <string name="setting_lock_screen">Über dem Sperrbildschirm zeigen</string>
+    <string name="setting_lock_screen_helper">Zwischen den Songs stimmen, ohne zu entsperren. Nur der Stimmer ist sichtbar, der Rest des Telefons bleibt gesperrt.</string>
 </resources>

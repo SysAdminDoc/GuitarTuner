@@ -1,13 +1,17 @@
 package com.sysadmindoc.guitartuner
 
 import android.Manifest
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -127,6 +131,11 @@ private fun TunerRoute(quickTune: Boolean = false) {
 
     LaunchedEffect(preferences.accidentals) {
         controller.setUseFlats(preferences.accidentals == Accidentals.Flats)
+    }
+
+    val activity = LocalActivity.current
+    LaunchedEffect(preferences.showOverLockScreen) {
+        activity?.showOverLockScreen(preferences.showOverLockScreen)
     }
 
     LaunchedEffect(preferences.freezeAfterDecay) {
@@ -318,6 +327,7 @@ private fun TunerRoute(quickTune: Boolean = false) {
                 onCapoFretChanged = { fret -> stateHolder.setCapoFret(fret) },
                 onNoteNamingSelected = { naming -> stateHolder.setNoteNaming(naming) },
                 onAccidentalsSelected = { spelling -> stateHolder.setAccidentals(spelling) },
+                onShowOverLockScreenChanged = { enabled -> stateHolder.setShowOverLockScreen(enabled) },
                 onMeterStyleSelected = { style -> stateHolder.setMeterStyle(style) },
                 onMeasureA4 = {
                     val measured = TunerStateHolder.measureA4FromLive(
@@ -391,3 +401,16 @@ private suspend fun Context.writeTextToUri(uri: Uri, text: String) = withContext
 }
 
 private class TuningFileTooLargeException : IOException()
+
+/** Lets the tuner show over the lock screen while it's in front. The rest of the phone stays locked. */
+internal fun Activity.showOverLockScreen(enabled: Boolean) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+        setShowWhenLocked(enabled)
+    } else if (enabled) {
+        @Suppress("DEPRECATION")
+        window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
+    } else {
+        @Suppress("DEPRECATION")
+        window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
+    }
+}

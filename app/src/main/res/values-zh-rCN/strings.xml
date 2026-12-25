@@ -255,4 +255,6 @@
     <string name="import_issue_pitch_required">缺少音名，例如 E2。</string>
     <string name="import_issue_frequency">频率必须在 %1$s 到 %2$s Hz 之间。</string>
     <string name="import_issue_offset">偏移必须在 -50 至 50 cents 之间。</string>
+    <string name="setting_lock_screen">在锁屏上显示</string>
+    <string name="setting_lock_screen_helper">在歌曲之间无需解锁即可调音。只显示调音器，手机其余部分保持锁定。</string>
 </resources>

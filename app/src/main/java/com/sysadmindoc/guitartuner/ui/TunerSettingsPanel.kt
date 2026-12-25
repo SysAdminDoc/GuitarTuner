@@ -39,6 +39,7 @@ internal fun TunerSettingsPanel(
     onCapoFretChanged: (Int) -> Unit,
     onNoteNamingSelected: (com.sysadmindoc.guitartuner.settings.NoteNaming) -> Unit,
     onAccidentalsSelected: (com.sysadmindoc.guitartuner.settings.Accidentals) -> Unit = {},
+    onShowOverLockScreenChanged: (Boolean) -> Unit = {},
     onMeterStyleSelected: (MeterStyle) -> Unit,
     onMeasureA4: () -> Unit,
     onA4CalibrationChanged: (Double) -> Unit,
@@ -93,6 +94,7 @@ internal fun TunerSettingsPanel(
             onNoteNamingSelected = onNoteNamingSelected,
             onAccidentalsSelected = onAccidentalsSelected,
             onMeterStyleSelected = onMeterStyleSelected,
+            onShowOverLockScreenChanged = onShowOverLockScreenChanged,
         )
         PrecisionSection(
             preferences = preferences,

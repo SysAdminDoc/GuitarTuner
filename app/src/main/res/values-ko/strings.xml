@@ -255,4 +255,6 @@
     <string name="import_issue_pitch_required">음이 없습니다(예: E2).</string>
     <string name="import_issue_frequency">주파수는 %1$s~%2$s Hz 사이여야 합니다.</string>
     <string name="import_issue_offset">오프셋은 -50~50 cents 사이여야 합니다.</string>
+    <string name="setting_lock_screen">잠금 화면 위에 표시</string>
+    <string name="setting_lock_screen_helper">곡 사이에 잠금을 풀지 않고 튜닝합니다. 튜너만 보이고 나머지는 잠긴 상태로 유지됩니다.</string>
 </resources>

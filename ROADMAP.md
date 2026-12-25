@@ -72,13 +72,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: after three different strings in a row read the same whole number of semitones from their targets, the guidance line says the guitar is that many semitones low or high.
   Complexity: M
 
-- [ ] (P3) Optional tuner over the lock screen
-  Why: players tuning between songs don't want to get past the lock screen each time. Two open-source tuners offer it as a setting.
-  Evidence: https://github.com/thetwom/Tuner/issues/95, https://codeberg.org/thetwom/Tuner/raw/branch/master/app/src/main/res/values/strings.xml, https://github.com/ChrisRSnow/SkipjackTuner
-  Touches: `MainActivity.kt`, `settings/TunerSettings.kt`, `ui/TunerPreferenceSettings.kt`, strings in 8 locales.
-  Acceptance: with the setting on, the tuner shows over the lock screen while it's the foreground app. The setting is off by default.
-  Complexity: S
-
 - [ ] (P3) Local crash log
   Why: there's no record of a crash that a user could attach to a report, and nothing leaves the phone today. A log kept on the phone keeps it that way.
   Evidence: no uncaught exception handler under `app/src/main` (grep, 2026-12-25).

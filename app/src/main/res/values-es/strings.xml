@@ -255,4 +255,6 @@
     <string name="import_issue_pitch_required">le falta una nota, como E2.</string>
     <string name="import_issue_frequency">la frecuencia tiene que estar entre %1$s y %2$s Hz.</string>
     <string name="import_issue_offset">el ajuste tiene que estar entre -50 y 50 cents.</string>
+    <string name="setting_lock_screen">Mostrar sobre la pantalla de bloqueo</string>
+    <string name="setting_lock_screen_helper">Afina entre canciones sin desbloquear. Solo se ve el afinador y el resto del teléfono sigue bloqueado.</string>
 </resources>

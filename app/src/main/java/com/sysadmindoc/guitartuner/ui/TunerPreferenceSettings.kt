@@ -48,6 +48,7 @@ internal fun DefaultsSection(
     onNoteNamingSelected: (NoteNaming) -> Unit,
     onAccidentalsSelected: (Accidentals) -> Unit,
     onMeterStyleSelected: (MeterStyle) -> Unit,
+    onShowOverLockScreenChanged: (Boolean) -> Unit = {},
 ) {
     SettingsSection(
         title = stringResource(R.string.section_defaults),
@@ -116,6 +117,12 @@ internal fun DefaultsSection(
             helper = stringResource(R.string.setting_left_handed_helper),
             checked = preferences.leftHanded,
             onCheckedChange = onLeftHandedChanged,
+        )
+        ToggleSettingRow(
+            label = stringResource(R.string.setting_lock_screen),
+            helper = stringResource(R.string.setting_lock_screen_helper),
+            checked = preferences.showOverLockScreen,
+            onCheckedChange = onShowOverLockScreenChanged,
         )
         NumericSettingRow(
             label = stringResource(R.string.setting_capo),
