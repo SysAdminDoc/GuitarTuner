@@ -63,13 +63,6 @@ Evidence and sources for each item are in RESEARCH.md. Paths are relative to `ap
   Acceptance: presets exist for full step down, Drop C, Double drop D, Open D, Open E, Open A, 7-string standard, 5-string bass, Drop D bass and baritone ukulele. The picker groups them by instrument. A unit test checks every preset's frequency against its note name at A4 = 440 within 0.05 Hz.
   Complexity: M
 
-- [ ] (P2) Low reference tones are a plain sine
-  Why: the reference tone has no harmonics, and other tuners use harmonic-rich or plucked tones for low strings because a phone speaker reproduces little of a 41 to 82 Hz fundamental.
-  Evidence: `audio/TonePlayer.kt` lines 94 to 102, https://github.com/glamourless/freemium-tuner, https://github.com/MediaDoge666/BassTuner/blob/HEAD/README.en.md
-  Touches: `audio/TonePlayer.kt`.
-  Acceptance: the generated buffer for a 41.20 Hz tone carries measurable energy at 82.4, 123.6 and 164.8 Hz, never clips, and still starts and ends at silence. A unit test measures the partials.
-  Complexity: S
-
 - [ ] (P2) Per-string cents offsets on custom tunings
   Why: players who sweeten a tuning want a few cents per string. The paid Android strobe app sells fixed presets and its buyers ask for their own.
   Evidence: https://www.petersontuners.com/products/strobeAndroid/, https://github.com/ChrisRSnow/SkipjackTuner, https://github.com/thetwom/Tuner/issues/19, `tuning/CustomTuningJsonCodec.kt`
