@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## GuitarTuner v0.3.0 - 2026-12-25 (unreleased)
 
 - Every screen got a design pass. Buttons, chips and panels share one set of corner sizes and borders, the main buttons carry icons, readings use even-width digits so they don't jitter, and colors fade between states instead of jumping.
 - The meter needle springs to each reading and fades out when nothing is heard. The green band in the middle is as wide as your cents tolerance, so you can see what counts as in tune.
